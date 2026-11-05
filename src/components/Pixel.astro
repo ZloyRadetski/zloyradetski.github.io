@@ -1,0 +1,28 @@
+---
+import { spriteRects } from '../lib/pixel';
+
+interface Props {
+  rows: string[];
+  /** буква -> цвет; K по умолчанию currentColor */
+  palette?: Record<string, string>;
+  class?: string;
+  style?: string;
+  label?: string;
+}
+const { rows, palette = {}, class: cls = '', style, label } = Astro.props;
+const { w, h, rects } = spriteRects(rows, { K: 'currentColor', ...palette });
+---
+
+<svg
+  class={`pix ${cls}`}
+  style={style}
+  viewBox={`0 0 ${w} ${h}`}
+  width={w}
+  height={h}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+</svg>

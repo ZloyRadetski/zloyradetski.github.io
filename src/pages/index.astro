@@ -1,6 +1,6 @@
 ---
 import { href } from '../i18n';
-const fallback = href('en/');
+const fallback = href('ru/');
 const base = href('');
 ---
 
@@ -16,7 +16,7 @@ const base = href('');
     <script is:inline define:vars={{ base, fallback }}>
       var saved = null;
       try { saved = localStorage.getItem('skipi-lang'); } catch (e) {}
-      var langs = ['ru', 'en', 'zh', 'fa'];
+      var langs = ['ru'];
       var pick = saved && langs.indexOf(saved) > -1 ? saved : null;
       if (!pick) {
         var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];

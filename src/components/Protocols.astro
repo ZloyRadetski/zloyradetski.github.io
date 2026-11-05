@@ -1,14 +1,15 @@
 ---
+import { edgeStyle } from '../lib/pixel';
 import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).protocols;
 ---
 
-<section id="protocols" class="section">
+<section id="protocols" class="band b-pink" style={edgeStyle(37)}>
   <div class="wrap">
     <header class="sec-head">
       <span class="label" data-reveal>{d.label}</span>
-      <h2 data-scramble>{d.title}</h2>
+      <h2 class="h2" data-scramble>{d.title}</h2>
       <p class="sec-lead" data-reveal>{d.lead}</p>
     </header>
     <ul class="plist" data-reveal>

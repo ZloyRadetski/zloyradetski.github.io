@@ -1,27 +1,32 @@
 ---
-import { href, t, type Lang } from '../i18n';
+import Pixel from './Pixel.astro';
+import { ARROW, SPARK } from '../lib/sprites';
+import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const [l1, l2] = d.hero.title.split('\n');
+const sparks = [
+  [8, 22], [22, 58], [34, 14], [47, 40], [63, 18], [74, 52], [88, 30], [93, 66], [14, 76], [56, 8],
+];
 ---
 
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1 class="title" aria-label={`${l1} ${l2}`}>
-        <span data-scramble data-sc-delay="0" aria-hidden="true">{l1}</span><br />
-        <span class="acc" data-scramble data-sc-delay="350" aria-hidden="true">{l2}</span>
-      </h1>
-      <p class="lead" data-hero>{d.hero.lead}</p>
-      <div class="cta" data-hero>
-        <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
-        <a class="btn btn-ghost" href="#security">{d.hero.ctaSecondary}</a>
-      </div>
-    </div>
-    <div class="hero-shot" data-hero>
-      <div class="frame">
-        <div class="shot"><img src={href('shots/main_classic_view.jpg')} alt="" width="540" height="1205" fetchpriority="high" /></div>
-      </div>
+<section class="hero b-ink" id="top">
+  {sparks.map(([x, y], i) => <Pixel rows={SPARK} class="spark" style={`left:${x}%;top:${y}%;animation-delay:${(i * 0.37).toFixed(2)}s`} />)}
+  <div class="wrap hero-top">
+    <span class="l">Android / Windows / Linux / macOS</span>
+    <span class="r">{d.hero.tagRight}</span>
+  </div>
+  <div class="wrap"><div class="hero-rule"></div></div>
+
+  <div class="wrap hero-body">
+    <h1 class="logo" aria-label={`SKIPI. ${l1} ${l2}`}><span data-scramble aria-hidden="true">SKIPI</span></h1>
+    <p class="tagline" data-hero><mark>{l1}</mark> {l2}</p>
+    <p class="lead" data-hero>{d.hero.lead}</p>
+    <div class="cta" data-hero>
+      <a class="btn" href="#download"><Pixel rows={ARROW} class="btn-ico" />{d.hero.ctaPrimary}</a>
+      <a class="btn btn-ghost" href="#security">{d.hero.ctaSecondary}</a>
     </div>
   </div>
+
+  <canvas class="globe" id="globe" aria-hidden="true"></canvas>
 </section>

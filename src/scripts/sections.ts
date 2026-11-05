@@ -67,7 +67,7 @@ if (reduced) {
 /* ── липкий телефон: шаг -> скриншот ── */
 (() => {
   const steps = $$('.step');
-  const imgs = $$('#phone img');
+  const imgs = $$('.show-sticky .phone img');
   const dots = $$('.dots i');
   if (!steps.length) return;
   let cur = -1;
@@ -84,21 +84,6 @@ if (reduced) {
   );
   steps.forEach((s) => io.observe(s));
   activate(0);
-})();
-
-/* ── темы ── */
-(() => {
-  const btns = $$<HTMLButtonElement>('[data-theme-pick]');
-  const set = (name: string) => {
-    if (name === 'lime') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = name;
-    btns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themePick === name)));
-    try { localStorage.setItem('skipi-theme', name); } catch { /* ignore */ }
-  };
-  let saved = 'lime';
-  try { saved = localStorage.getItem('skipi-theme') || 'lime'; } catch { /* ignore */ }
-  btns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themePick === saved)));
-  btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.themePick!)));
 })();
 
 /* ── скачивание: подсветить свою систему ── */

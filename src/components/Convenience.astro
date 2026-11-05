@@ -1,14 +1,15 @@
 ---
+import { edgeStyle } from '../lib/pixel';
 import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).convenience;
 ---
 
-<section id="convenience" class="section">
+<section id="convenience" class="band b-ink" style={edgeStyle(23)}>
   <div class="wrap">
     <header class="sec-head">
       <span class="label" data-reveal>{d.label}</span>
-      <h2 data-scramble>{d.title}</h2>
+      <h2 class="h2" data-scramble>{d.title}</h2>
     </header>
     <ul class="feat" data-reveal>
       {d.items.map((it) => (

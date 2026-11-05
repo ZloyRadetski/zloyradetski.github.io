@@ -1,24 +1,29 @@
 ---
+import Pixel from './Pixel.astro';
+import { ICONS } from '../lib/sprites';
+import { edgeStyle } from '../lib/pixel';
 import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).security;
+const icons = ['shield', 'lock', 'term', 'globe', 'bug', 'key', 'eye', 'code'];
 ---
 
-<section id="security" class="section">
+<section id="security" class="band b-lime" style={edgeStyle(11)}>
   <div class="wrap">
     <header class="sec-head">
       <span class="label" data-reveal>{d.label}</span>
-      <h2 data-scramble>{d.title}</h2>
+      <h2 class="h2" data-scramble>{d.title}</h2>
       <p class="sec-lead" data-reveal>{d.lead}</p>
     </header>
-    <ul class="audit" data-reveal>
-      {d.rows.map((r) => (
-        <li>
-          <span class="tag">{d.tag}</span>
+    <ul class="pcards">
+      {d.rows.map((r, i) => (
+        <li class="pcard notch" data-reveal>
+          <Pixel rows={ICONS[icons[i]]} class="ic" />
           <div>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
           </div>
+          <span class="ok">{d.tag}</span>
         </li>
       ))}
     </ul>

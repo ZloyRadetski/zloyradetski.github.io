@@ -6,7 +6,8 @@ import fa from './fa';
 export type Lang = 'ru' | 'en' | 'zh' | 'fa';
 export type Dict = typeof ru;
 
-export const LANGS: Lang[] = ['ru', 'en', 'zh', 'fa'];
+/* пока только русский; остальные словари лежат рядом и вернутся позже */
+export const LANGS: Lang[] = ['ru'];
 
 export const META: Record<Lang, { label: string; dir: 'ltr' | 'rtl'; locale: string }> = {
   ru: { label: 'Русский', dir: 'ltr', locale: 'ru_RU' },

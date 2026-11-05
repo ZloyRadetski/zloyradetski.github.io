@@ -2,6 +2,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScramble } from './scramble';
+import { startGlobe } from './globe';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,19 +43,12 @@ if (burger && mnav) {
   addEventListener('resize', () => { if (innerWidth > 960) setMenu(false); });
 }
 
-/* меню языка */
-const lang = document.getElementById('lang')!;
-const langBtn = document.getElementById('lang-btn')!;
-langBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const open = lang.classList.toggle('open');
-  langBtn.setAttribute('aria-expanded', String(open));
-});
-document.addEventListener('click', () => { lang.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') lang.classList.remove('open'); });
-
 /* символы -> буквы */
 initScramble(reduced);
+
+/* пиксельный земной шар */
+const globe = document.getElementById('globe') as HTMLCanvasElement | null;
+if (globe) startGlobe(globe, reduced);
 
 /* hero: остальное проявляется после заголовка */
 if (document.getElementById('top')) {

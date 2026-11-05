@@ -1,4 +1,7 @@
 ---
+import Pixel from './Pixel.astro';
+import { CLOUD, ARROW } from '../lib/sprites';
+import { edgeStyle } from '../lib/pixel';
 import { href, t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
@@ -11,18 +14,19 @@ const rules = [
   ['DOMAIN-KEYWORD', 'tracker', 'REJECT'],
   ['FINAL', '', 'PROXY'],
 ];
-const swatches: [keyof typeof d.themes.names, string][] = [
-  ['lime', '#baf955'], ['emerald', '#2ee59d'], ['cyber', '#00e5ff'],
-  ['nordic', '#88c0d0'], ['sunset', '#ff7a45'], ['stealth', '#b4b4b4'],
-];
 const ids = ['servers', 'routing', 'themes', 'about'];
+const cloudPal = { W: '#ffffff', b: '#cfe9f7' };
 ---
 
-<section id="showcase" class="section story">
+<section id="showcase" class="band b-sky story" style={edgeStyle(53)}>
+  <Pixel rows={CLOUD} palette={cloudPal} class="cloud" style="top:6%;left:0" />
+  <Pixel rows={CLOUD} palette={cloudPal} class="cloud c2" style="top:42%;left:0" />
+  <Pixel rows={CLOUD} palette={cloudPal} class="cloud c3" style="top:76%;left:0" />
+
   <div class="wrap">
     <header class="sec-head">
       <span class="label" data-reveal>{s.label}</span>
-      <h2 data-scramble>{s.title}</h2>
+      <h2 class="h2" data-scramble>{s.title}</h2>
     </header>
 
     <div class="show">
@@ -36,7 +40,7 @@ const ids = ['servers', 'routing', 'themes', 'about'];
 
             {i === 1 && (
               <>
-                <div class="rt-demo" dir="ltr" id="rt">
+                <div class="rt-demo notch" dir="ltr" id="rt">
                   <div class="rt-panel">
                     <div class="rt-title">{d.routing.rulesTitle}</div>
                     <ol class="rt-rules">
@@ -62,34 +66,26 @@ const ids = ['servers', 'routing', 'themes', 'about'];
               </>
             )}
 
-            {i === 2 && (
-              <div class="swatches" role="radiogroup">
-                {swatches.map(([k, c]) => (
-                  <button class="sw" role="radio" aria-checked={k === 'lime'} data-theme-pick={k} style={`--c:${c}`}>
-                    <i></i><span>{d.themes.names[k]}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-
             {i === 3 && (
               <div class="step-cta">
-                <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
+                <a class="btn" href="#download"><Pixel rows={ARROW} class="btn-ico" />{d.hero.ctaPrimary}</a>
                 <a class="btn btn-ghost" href="https://github.com/ZloyRadetski/skipi-box" rel="noopener">{d.nav.source}</a>
               </div>
             )}
 
-            <div class="phone phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={st.title} loading="lazy" width="540" height="1205" /></div>
+            <div class="phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={st.title} loading="lazy" width="540" height="1205" /></div>
           </li>
         ))}
       </ol>
 
       <div class="show-sticky" aria-hidden="true">
         <div class="phone-wrap" id="phone-wrap">
-          <div class="phone" id="phone">
-            {shots.map((sh, i) => (
-              <img src={href(`shots/${sh}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
-            ))}
+          <div class="phone">
+            <div class="scr">
+              {shots.map((sh, i) => (
+                <img src={href(`shots/${sh}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
+              ))}
+            </div>
           </div>
           <div class="dots">{shots.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : ''}></i>)}</div>
         </div>
