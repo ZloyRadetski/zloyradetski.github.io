@@ -23,7 +23,7 @@ const icons = ['shield', 'lock', 'term', 'globe', 'bug', 'key', 'eye', 'code'];
             <h3>{r.title}</h3>
             <p>{r.text}</p>
           </div>
-          <span class="ok">{d.tag}</span>
+          <span class="ok">{String(i + 1).padStart(2, '0')}</span>
         </li>
       ))}
     </ul>

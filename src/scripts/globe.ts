@@ -43,7 +43,7 @@ function fbm(x: number, y: number, z: number): number {
 const NODES: [number, number][] = [
   [52, 13], [60, 25], [40, -74], [35, 139], [-23, -46], [1, 103], [48, -122], [-34, 18],
 ];
-const ROUTE: [number, number][] = [[0, 1], [1, 3], [3, 5], [0, 2], [2, 6], [2, 4], [0, 7]];
+const ROUTE: [number, number][] = [[0, 2], [2, 6], [1, 3], [0, 4]];
 
 const rad = (d: number) => (d * Math.PI) / 180;
 function toVec(lat: number, lon: number): [number, number, number] {
@@ -127,7 +127,7 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
         const u = s / steps;
         if (a.om < 1e-3) continue;
         const sa = Math.sin((1 - u) * a.om) / Math.sin(a.om), sb = Math.sin(u * a.om) / Math.sin(a.om);
-        const lift = 1 + 0.22 * Math.sin(Math.PI * u);
+        const lift = 1.01;
         const v: [number, number, number] = [
           (a.va[0] * sa + a.vb[0] * sb) * lift,
           (a.va[1] * sa + a.vb[1] * sb) * lift,
@@ -136,14 +136,14 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
         const [rx, ry, rz] = project(v, cr, sr);
         if (rz < 0.05) continue;
         const sx = Math.round(N / 2 + rx * R), sy = Math.round(N / 2 - ry * R);
-        if (s % 3 === 0) setPix(sx, sy, [186, 249, 85]);
+        if (s % 3 === 0) setPix(sx, sy, [255, 255, 255]);
         // пакет
         const head = ((time * 0.35 + idx * 0.23) % 1);
         if (Math.abs(u - head) < 0.012) {
           setPix(sx, sy, [255, 255, 255]);
           setPix(sx + 1, sy, [255, 255, 255]);
-          setPix(sx, sy + 1, [186, 249, 85]);
-          setPix(sx + 1, sy + 1, [186, 249, 85]);
+          setPix(sx, sy + 1, [255, 79, 166]);
+          setPix(sx + 1, sy + 1, [255, 79, 166]);
         }
       }
     });
@@ -154,8 +154,7 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
       if (rz < 0.1) return;
       const sx = Math.round(N / 2 + rx * R), sy = Math.round(N / 2 - ry * R);
       const blink = Math.floor(time * 1.5 + i) % 2 === 0;
-      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) setPix(sx + dx, sy + dy, [11, 11, 11]);
-      for (let dx = 0; dx < 2; dx++) for (let dy = 0; dy < 2; dy++) setPix(sx + dx - 0, sy + dy - 0, blink ? [255, 255, 255] : [186, 249, 85]);
+      for (let dx = 0; dx < 2; dx++) for (let dy = 0; dy < 2; dy++) setPix(sx + dx - 0, sy + dy - 0, blink ? [255, 255, 255] : [255, 79, 166]);
     });
 
     ctx.putImageData(img, 0, 0);

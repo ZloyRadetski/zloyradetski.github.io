@@ -17,7 +17,7 @@
 .pcard .ic { width: 48px; height: 48px; color: var(--lime); grid-row: span 2; }
 .pcard h3 { margin: .1rem 0 .5rem; font-family: var(--pix); font-weight: 400; font-size: .72rem; line-height: 1.6; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .pcard p { margin: 0; color: #b9b9ad; font-size: .82rem; line-height: 1.65; text-wrap: pretty; }
-.pcard .ok { position: absolute; top: .9rem; inset-inline-end: 1.1rem; font-family: var(--pix); font-size: .55rem; color: var(--lime); }
+.pcard .ok { position: absolute; top: .9rem; inset-inline-end: 1.1rem; font-family: var(--pix); font-size: .55rem; color: var(--muted); }
 .pcard { transition: transform .12s steps(2); }
 .pcard:hover { transform: translateY(-4px); }
 @media (max-width: 760px) { .pcards { grid-template-columns: minmax(0, 1fr); } .pcard { grid-template-columns: 40px minmax(0, 1fr); } .pcard .ic { width: 40px; height: 40px; } }
