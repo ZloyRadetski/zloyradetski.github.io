@@ -4,7 +4,7 @@ export default {
     description:
       'SKIPI - открытый клиент для прокси и туннелей: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Цепочки серверов, правила маршрутизации, Android, Windows, Linux, macOS.',
   },
-  nav: { features: 'Возможности', protocols: 'Протоколы', themes: 'Темы', download: 'Скачать', source: 'Исходники' },
+  nav: { features: 'Возможности', protocols: 'Протоколы', themes: 'Темы', download: 'Скачать', source: 'Исходники', docs: 'Документация' },
   hero: {
     title: 'Свободный путь\nдля каждого пакета',
     lead: 'VLESS, Hysteria 2, WireGuard и AmneziaWG в одном приложении. Серверы собираются в цепочки, а правила решают, какой трафик идёт через прокси.',
@@ -85,6 +85,25 @@ export default {
     channels: 'Канал stable - проверенные версии. Канал nightly - предварительные сборки.',
     releases: 'Все релизы на GitHub',
     telegram: 'Telegram-канал',
+  },
+  docs: {
+    metaTitle: 'Документация SKIPI',
+    metaDesc: 'Руководства по установке и настройке SKIPI.',
+    title: 'Документация',
+    lead: 'Руководства по установке и настройке SKIPI.',
+    soon: 'Скоро',
+    menu: 'Разделы',
+    overview: 'Обзор',
+    home: 'На главную',
+    sections: [
+      { title: 'Быстрый старт', text: 'Установка и первое подключение' },
+      { title: 'Серверы и подписки', text: 'Импорт по ссылке, форматы подписок' },
+      { title: 'Маршрутизация', text: 'Правила, GeoIP и GeoSite, редактор' },
+      { title: 'Приложения', text: 'Раздельное туннелирование на Android' },
+      { title: 'Windows, Linux, macOS', text: 'TUN, системный прокси, трей' },
+      { title: 'Локальный прокси', text: 'SOCKS и HTTP, авторизация' },
+      { title: 'Вопросы и ответы', text: 'Частые проблемы' },
+    ],
   },
   footer: {
     tagline: 'Открытый клиент для прокси и туннелей.',

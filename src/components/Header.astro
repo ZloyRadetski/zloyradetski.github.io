@@ -1,7 +1,17 @@
 ---
 import { LANGS, META, href, t, type Lang } from '../i18n';
-const { lang } = Astro.props as { lang: Lang };
+interface Props { lang: Lang; page?: 'home' | 'docs' }
+const { lang, page = 'home' } = Astro.props;
 const d = t(lang);
+const home = page === 'home' ? '' : href(`${lang}/`);
+const links = [
+  { href: `${home}#showcase`, label: d.nav.features },
+  { href: `${home}#protocols`, label: d.nav.protocols },
+  { href: `${home}#themes`, label: d.nav.themes },
+  { href: `${home}#download`, label: d.nav.download },
+  { href: href(`${lang}/docs/`), label: d.nav.docs, current: page === 'docs' },
+];
+const sub = page === 'docs' ? 'docs/' : '';
 ---
 
 <header class="header" id="header">
@@ -11,24 +21,27 @@ const d = t(lang);
       <span>SKIPI</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#showcase">{d.nav.features}</a>
-      <a href="#protocols">{d.nav.protocols}</a>
-      <a href="#themes">{d.nav.themes}</a>
-      <a href="#download">{d.nav.download}</a>
+      {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <div class="header-tools">
       <div class="lang" id="lang">
-        <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
+        <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
           {lang.toUpperCase()}
         </button>
         <div class="lang-menu" role="menu">
           {LANGS.map((l) => (
-            <a href={href(`${l}/`)} hreflang={l} lang={l} role="menuitem" aria-current={l === lang}>{META[l].label}</a>
+            <a href={href(`${l}/${sub}`)} hreflang={l} lang={l} role="menuitem" aria-current={l === lang}>{META[l].label}</a>
           ))}
         </div>
       </div>
-      <a class="btn btn-primary" href="#download" style="padding:.55rem 1.1rem;font-size:.9rem">{d.nav.download}</a>
+      <a class="btn btn-primary hide-m" href={`${home}#download`} style="padding:.55rem 1.1rem;font-size:.9rem">{d.nav.download}</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    </div>
+  </nav>
 </header>

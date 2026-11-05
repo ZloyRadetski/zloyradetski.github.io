@@ -1,5 +1,5 @@
 ---
-import { t, type Lang } from '../i18n';
+import { href, t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 ---
@@ -11,6 +11,7 @@ const d = t(lang);
       <small>{d.footer.rights}</small>
     </div>
     <div class="footer-links">
+      <a href={href(`${lang}/docs/`)}>{d.nav.docs}</a>
       <a href="https://github.com/ZloyRadetski/skipi-box" rel="noopener">GitHub</a>
       <a href="https://t.me/skipi_public" rel="noopener">Telegram</a>
       <a href="https://github.com/ZloyRadetski/skipi-box/blob/main/LICENSE" rel="noopener">{d.footer.license}</a>

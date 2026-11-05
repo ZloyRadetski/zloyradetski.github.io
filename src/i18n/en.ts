@@ -6,7 +6,7 @@ const en: typeof ru = {
     description:
       'SKIPI is an open-source client for proxies and tunnels: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Server chains, routing rules, Android, Windows, Linux, macOS.',
   },
-  nav: { features: 'Features', protocols: 'Protocols', themes: 'Themes', download: 'Download', source: 'Source' },
+  nav: { features: 'Features', protocols: 'Protocols', themes: 'Themes', download: 'Download', source: 'Source', docs: 'Docs' },
   hero: {
     title: 'A free path\nfor every packet',
     lead: 'VLESS, Hysteria 2, WireGuard and AmneziaWG in one app. Servers form chains, and rules decide which traffic goes through the proxy.',
@@ -87,6 +87,25 @@ const en: typeof ru = {
     channels: 'Stable has tested versions. Nightly has preview builds.',
     releases: 'All releases on GitHub',
     telegram: 'Telegram channel',
+  },
+  docs: {
+    metaTitle: 'SKIPI documentation',
+    metaDesc: 'Guides for installing and configuring SKIPI.',
+    title: 'Documentation',
+    lead: 'Guides for installing and configuring SKIPI.',
+    soon: 'Soon',
+    menu: 'Sections',
+    overview: 'Overview',
+    home: 'Home',
+    sections: [
+      { title: 'Quick start', text: 'Installation and first connection' },
+      { title: 'Servers and subscriptions', text: 'Import by link, subscription formats' },
+      { title: 'Routing', text: 'Rules, GeoIP and GeoSite, the editor' },
+      { title: 'Apps', text: 'Per-app tunneling on Android' },
+      { title: 'Windows, Linux, macOS', text: 'TUN, system proxy, tray' },
+      { title: 'Local proxy', text: 'SOCKS and HTTP, authentication' },
+      { title: 'FAQ', text: 'Common problems' },
+    ],
   },
   footer: {
     tagline: 'An open client for proxies and tunnels.',

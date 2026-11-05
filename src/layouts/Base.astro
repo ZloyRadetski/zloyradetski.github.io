@@ -2,12 +2,14 @@
 import '../styles/global.css';
 import { LANGS, META, href, t, type Lang } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path?: string }
+const { lang, title, description, path = '' } = Astro.props;
 const d = t(lang);
+const pageTitle = title ?? d.meta.title;
+const pageDesc = description ?? d.meta.description;
 const dir = META[lang].dir;
 const site = Astro.site!.origin;
-const canonical = `${site}${href(`${lang}/`)}`;
+const canonical = `${site}${href(`${lang}/${path}`)}`;
 const ogImage = `${site}${href('shots/main_classic_view.jpg')}`;
 ---
 
@@ -17,15 +19,15 @@ const ogImage = `${site}${href('shots/main_classic_view.jpg')}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0c0e" />
-    <title>{d.meta.title}</title>
-    <meta name="description" content={d.meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
     <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${href(`${l}/`)}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${site}${href('en/')}`} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${href(`${l}/${path}`)}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site}${href(`en/${path}`)}`} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={d.meta.title} />
-    <meta property="og:description" content={d.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={META[lang].locale} />

@@ -43,12 +43,10 @@
 .srv-ms { text-align: end; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .srv-ms b { font-size: 1rem; color: inherit; }
 @media (max-width: 560px) {
-  .chain { flex-direction: column; }
-  .link { flex: none; width: 1px; height: 48px; margin: .3rem 0; }
-  .pkt { inset-inline-start: 50% !important; margin-inline-start: -1px; width: 2px; height: 24px; top: 0; animation-name: travel-v; background: linear-gradient(180deg, transparent, var(--accent)) !important; }
+  .hop-name { font-size: .72rem; }
+  .link { margin-inline: .3rem; }
   .srv { grid-template-columns: 6rem 1fr 4rem; gap: .7rem; }
 }
-@keyframes travel-v { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 24px); opacity: 0; } }
 
 /* ───────── Правила (демо внутри шага) ───────── */
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
@@ -144,4 +142,4 @@
 .dl-note { text-align: center; color: var(--muted); margin: 2rem auto 1.2rem; max-width: 36rem; font-size: .95rem; }
 .dl-links { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
 @media (max-width: 900px) { .dl-grid { grid-template-columns: repeat(2, 1fr); } .dl-card:nth-child(2) { border-inline-end: 0; } .dl-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
-@media (max-width: 460px) { .dl-grid { grid-template-columns: 1fr; } .dl-card { border-inline-end: 0; border-bottom: 1px solid var(--line); } .dl-card:last-child { border-bottom: 0; } }
+@media (max-width: 460px) { .dl-card { padding: 1.3rem 0; } .dl-card svg { margin-bottom: .8rem; } .dl-card p { margin-bottom: 1rem; } .dl-grid { grid-template-columns: 1fr; } .dl-card { border-inline-end: 0; border-bottom: 1px solid var(--line); } .dl-card:last-child { border-bottom: 0; } }

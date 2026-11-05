@@ -1,6 +1,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/vazirmatn';
 @import './sections.css';
+@import './docs.css';
 
 /* ───────── Tokens ───────── */
 :root {
@@ -113,7 +114,24 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lang-menu a:hover { background: var(--surface-2); }
 .lang-menu a[aria-current='true'] { color: var(--accent); }
 
-@media (max-width: 760px) { .nav { display: none; } .header-tools { margin-inline-start: auto; } }
+.nav a[aria-current='page'] { color: var(--text); }
+.burger { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.burger i { position: absolute; inset-inline-start: 12px; width: 14px; height: 1.5px; background: var(--text); transition: transform .35s var(--ease), top .35s var(--ease); }
+.burger i:nth-child(1) { top: 16px; } .burger i:nth-child(2) { top: 22px; }
+.burger[aria-expanded='true'] i:nth-child(1) { top: 19px; transform: rotate(45deg); }
+.burger[aria-expanded='true'] i:nth-child(2) { top: 19px; transform: rotate(-45deg); }
+.mnav { border-top: 1px solid var(--line); background: rgb(11 12 14 / .96); backdrop-filter: blur(18px); }
+.mnav[hidden] { display: none; }
+.mnav .wrap { display: grid; padding-block: .6rem 1.2rem; }
+.mnav a { padding: .95rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 600; }
+.mnav a[aria-current='page'] { color: var(--accent); }
+@media (min-width: 761px) { .mnav { display: none; } }
+@media (max-width: 760px) {
+  .nav, .hide-m { display: none; }
+  .burger { display: block; }
+  .header-tools { margin-inline-start: auto; }
+  .header.menu-open { background: rgb(11 12 14 / .96); }
+}
 
 /* ───────── Hero ───────── */
 .hero { position: relative; display: flex; flex-direction: column; padding: clamp(120px, 17vh, 170px) 0 0; isolation: isolate; }

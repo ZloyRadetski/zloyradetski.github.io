@@ -6,7 +6,7 @@ const zh: typeof ru = {
     description:
       'SKIPI 是开源的代理与隧道客户端，支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。服务器链、路由规则，支持 Android、Windows、Linux、macOS。',
   },
-  nav: { features: '功能', protocols: '协议', themes: '主题', download: '下载', source: '源代码' },
+  nav: { features: '功能', protocols: '协议', themes: '主题', download: '下载', source: '源代码', docs: '文档' },
   hero: {
     title: '为每个数据包\n开辟自由之路',
     lead: 'VLESS、Hysteria 2、WireGuard 和 AmneziaWG 集于一个应用。服务器可以串成链，规则决定哪些流量走代理。',
@@ -87,6 +87,25 @@ const zh: typeof ru = {
     channels: 'stable 为经过测试的版本，nightly 为预览版本。',
     releases: 'GitHub 全部版本',
     telegram: 'Telegram 频道',
+  },
+  docs: {
+    metaTitle: 'SKIPI 文档',
+    metaDesc: 'SKIPI 的安装与配置指南。',
+    title: '文档',
+    lead: 'SKIPI 的安装与配置指南。',
+    soon: '即将推出',
+    menu: '章节',
+    overview: '概览',
+    home: '返回首页',
+    sections: [
+      { title: '快速开始', text: '安装与首次连接' },
+      { title: '服务器与订阅', text: '通过链接导入，订阅格式' },
+      { title: '路由', text: '规则、GeoIP 与 GeoSite、编辑器' },
+      { title: '应用', text: 'Android 上的分应用代理' },
+      { title: 'Windows、Linux、macOS', text: 'TUN、系统代理、托盘' },
+      { title: '本地代理', text: 'SOCKS 与 HTTP，认证' },
+      { title: '常见问题', text: '常见故障' },
+    ],
   },
   footer: {
     tagline: '开源的代理与隧道客户端。',

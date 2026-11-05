@@ -6,7 +6,7 @@ const fa: typeof ru = {
     description:
       'SKIPI یک کلاینت متن‌باز برای پراکسی و تونل است: VLESS Reality، Hysteria 2، WireGuard و AmneziaWG. زنجیره سرورها، قوانین مسیریابی، اندروید، ویندوز، لینوکس و macOS.',
   },
-  nav: { features: 'امکانات', protocols: 'پروتکل‌ها', themes: 'تم‌ها', download: 'دانلود', source: 'سورس' },
+  nav: { features: 'امکانات', protocols: 'پروتکل‌ها', themes: 'تم‌ها', download: 'دانلود', source: 'سورس', docs: 'مستندات' },
   hero: {
     title: 'مسیری آزاد\nبرای هر بسته',
     lead: 'VLESS، Hysteria 2، WireGuard و AmneziaWG در یک برنامه. سرورها زنجیره می‌شوند و قوانین تعیین می‌کنند کدام ترافیک از پراکسی برود.',
@@ -87,6 +87,25 @@ const fa: typeof ru = {
     channels: 'کانال stable نسخه‌های آزمایش‌شده دارد و کانال nightly نسخه‌های پیش‌نمایش.',
     releases: 'همه نسخه‌ها در GitHub',
     telegram: 'کانال تلگرام',
+  },
+  docs: {
+    metaTitle: 'مستندات SKIPI',
+    metaDesc: 'راهنمای نصب و پیکربندی SKIPI.',
+    title: 'مستندات',
+    lead: 'راهنمای نصب و پیکربندی SKIPI.',
+    soon: 'به‌زودی',
+    menu: 'بخش‌ها',
+    overview: 'نمای کلی',
+    home: 'صفحه اصلی',
+    sections: [
+      { title: 'شروع سریع', text: 'نصب و اولین اتصال' },
+      { title: 'سرورها و اشتراک‌ها', text: 'وارد کردن با لینک، قالب‌های اشتراک' },
+      { title: 'مسیریابی', text: 'قوانین، GeoIP و GeoSite، ویرایشگر' },
+      { title: 'برنامه‌ها', text: 'تونل جداگانه برای هر برنامه در اندروید' },
+      { title: 'Windows، Linux، macOS', text: 'TUN، پراکسی سیستم، نوار سیستم' },
+      { title: 'پراکسی محلی', text: 'SOCKS و HTTP، احراز هویت' },
+      { title: 'پرسش‌های متداول', text: 'مشکلات رایج' },
+    ],
   },
   footer: {
     tagline: 'کلاینتی متن‌باز برای پراکسی و تونل.',

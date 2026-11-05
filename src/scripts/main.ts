@@ -27,6 +27,20 @@ const onScroll = () => header.classList.toggle('is-stuck', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+/* мобильное меню */
+const burger = document.getElementById('burger');
+const mnav = document.getElementById('mnav');
+if (burger && mnav) {
+  const setMenu = (open: boolean) => {
+    mnav.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+  };
+  burger.addEventListener('click', () => setMenu(mnav.hidden));
+  mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('resize', () => { if (innerWidth > 760) setMenu(false); });
+}
+
 /* меню языка */
 const lang = document.getElementById('lang')!;
 const langBtn = document.getElementById('lang-btn')!;
@@ -42,10 +56,11 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') lang.classList.remo
 const netEl = document.getElementById('net') as HTMLCanvasElement;
 const net = createNetwork(netEl, () => ({ x: innerWidth / 2, y: innerHeight * 0.38 }));
 net.setEnergy(0.4);
-const dim = () => { netEl.style.opacity = String(Math.max(0.3, 1 - scrollY / (innerHeight * 0.9))); };
+const hasHero = !!document.getElementById('top');
+const dim = () => { netEl.style.opacity = hasHero ? String(Math.max(0.3, 1 - scrollY / (innerHeight * 0.9))) : '0.3'; };
 addEventListener('scroll', dim, { passive: true });
 dim();
-if (!reduced) setTimeout(() => net.burst(), 500);
+if (!reduced && hasHero) setTimeout(() => net.burst(), 500);
 
 /* hero: заголовок печатается по букве, остальное проявляется следом */
 function typeTitle(): number {
@@ -78,7 +93,9 @@ function typeTitle(): number {
   return 350 + units.length * step;
 }
 
-if (!reduced) {
+if (!hasHero) {
+  /* без hero ничего не анимируем */
+} else if (!reduced) {
   const done = typeTitle();
   gsap.fromTo(
     '#top [data-hero]',
