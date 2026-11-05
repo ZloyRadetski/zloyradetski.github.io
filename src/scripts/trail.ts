@@ -3,7 +3,7 @@
  * к концу жизни квадрат уменьшается ступенями. По клику - маленький пиксельный всплеск.
  */
 const CELL = 12; // размер «пикселя» в CSS-пикселях
-const LIFE = 760; // мс
+const LIFE = 420; // мс
 const COLORS = ['#b9f45a', '#ff4fa6', '#ffe94d', '#69c3f0'];
 
 interface Cell { x: number; y: number; born: number; color: string }
@@ -38,7 +38,7 @@ export function startTrail(): void {
     cells.set(key, { x: cx, y: cy, born: now, color: COLORS[Math.floor(counter / 3) % COLORS.length] });
     counter++;
     // изредка искра рядом, чтобы след выглядел живее
-    if (Math.random() < 0.3) {
+    if (Math.random() < 0.2) {
       const nx = cx + (Math.random() < 0.5 ? -1 : 1), ny = cy + (Math.random() < 0.5 ? -1 : 1);
       const nk = nx + ',' + ny;
       if (!cells.has(nk)) cells.set(nk, { x: nx, y: ny, born: now + 120, color: '#f3f0e6' });
