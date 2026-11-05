@@ -1,0 +1,19 @@
+---
+import { edgeStyle } from '../lib/pixel';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const names = [...d.protocols.items.map((p) => p.name), 'SOCKS5', 'HTTP'];
+---
+
+<section class="band b-pink ticker" style={edgeStyle(5)} aria-label={names.join(', ')}>
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      {[0, 1].map(() => (
+        <ul class="mq-list">
+          {names.map((n) => <li>{n}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>

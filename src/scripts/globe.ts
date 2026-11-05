@@ -1,9 +1,12 @@
 /**
- * Пиксельный земной шар: вращается, на нём серверы (точки) и дуги с бегущими пакетами.
- * Рисуется в маленький canvas, масштабируется без сглаживания.
+ * Пиксельный земной шар с трафиком.
+ * На шаре три вида узлов: ВЫ, СЕРВЕР, САЙТ. Между ними поднимаются дуги-вспышки
+ * (как протуберанцы на Солнце): толстые, вложенные друг в друга, с бегущими пакетами.
+ * Шар вращается, дуги и подписи вращаются вместе с ним.
  */
-const N = 80; // размер в «пикселях»
-const R = N / 2 - 2;
+const N = 128;            // размер canvas в «пикселях»
+const R = 44;             // радиус шара, остальное поле для вспышек над краем
+const C = N / 2;
 
 const PAL = {
   deep: [32, 98, 196],
@@ -15,8 +18,13 @@ const PAL = {
   hill: [28, 102, 46],
   cloud: [250, 250, 245],
   rim: [245, 230, 176],
-  night: [10, 18, 40],
 } as const;
+
+type Rgb = readonly [number, number, number];
+const LIME: Rgb = [185, 244, 90];
+const YELLOW: Rgb = [255, 233, 77];
+const PINK: Rgb = [255, 79, 166];
+const WHITE: Rgb = [255, 255, 255];
 
 function hash3(x: number, y: number, z: number): number {
   let h = (x * 374761393 + y * 668265263 + z * 2147483647) | 0;
@@ -35,15 +43,25 @@ function vnoise(x: number, y: number, z: number): number {
     zf,
   );
 }
-function fbm(x: number, y: number, z: number): number {
-  return vnoise(x, y, z) * 0.55 + vnoise(x * 2.1, y * 2.1, z * 2.1) * 0.3 + vnoise(x * 4.3, y * 4.3, z * 4.3) * 0.15;
-}
+const fbm = (x: number, y: number, z: number) =>
+  vnoise(x, y, z) * 0.55 + vnoise(x * 2.1, y * 2.1, z * 2.1) * 0.3 + vnoise(x * 4.3, y * 4.3, z * 4.3) * 0.15;
 
-// серверы: широта, долгота (градусы)
-const NODES: [number, number][] = [
-  [52, 13], [60, 25], [40, -74], [35, 139], [-23, -46], [1, 103], [48, -122], [-34, 18],
+type Kind = 'you' | 'server' | 'site';
+interface Node { kind: Kind; lat: number; lon: number }
+
+const NODES: Node[] = [
+  { kind: 'you', lat: 52, lon: 13 },       // 0
+  { kind: 'server', lat: 60, lon: 25 },    // 1
+  { kind: 'server', lat: 40, lon: -74 },   // 2
+  { kind: 'server', lat: 1, lon: 103 },    // 3
+  { kind: 'site', lat: 35, lon: 139 },     // 4
+  { kind: 'site', lat: -23, lon: -46 },    // 5
+  { kind: 'site', lat: -34, lon: 18 },     // 6
 ];
-const ROUTE: [number, number][] = [[0, 2], [2, 6], [1, 3], [0, 4]];
+// ВЫ -> СЕРВЕР -> САЙТ
+const ROUTES: [number, number][] = [[0, 1], [1, 4], [0, 2], [2, 5], [0, 3], [3, 6]];
+
+const KIND_COLOR: Record<Kind, Rgb> = { you: YELLOW, server: LIME, site: PINK };
 
 const rad = (d: number) => (d * Math.PI) / 180;
 function toVec(lat: number, lon: number): [number, number, number] {
@@ -58,52 +76,71 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
   const img = ctx.createImageData(N, N);
   const data = img.data;
 
-  // нормали пикселей диска
+  // подписи узлов - обычный HTML поверх canvas, чтобы текст оставался чётким
+  const wrap = canvas.parentElement as HTMLElement;
+  const text: Record<Kind, string> = {
+    you: wrap.dataset.lYou ?? 'YOU',
+    server: wrap.dataset.lServer ?? 'SERVER',
+    site: wrap.dataset.lSite ?? 'SITE',
+  };
+  const labels = NODES.map((n) => {
+    const el = document.createElement('span');
+    el.className = `gl gl-${n.kind}`;
+    el.textContent = text[n.kind];
+    el.hidden = true;
+    wrap.appendChild(el);
+    return el;
+  });
+
   const px: { i: number; nx: number; ny: number; nz: number; edge: boolean }[] = [];
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
-      const dx = (x + 0.5 - N / 2) / R, dy = -(y + 0.5 - N / 2) / R;
+      const dx = (x + 0.5 - C) / R, dy = -(y + 0.5 - C) / R;
       const d2 = dx * dx + dy * dy;
       if (d2 > 1) continue;
       px.push({ i: (y * N + x) * 4, nx: dx, ny: dy, nz: Math.sqrt(1 - d2), edge: d2 > 0.93 });
     }
   }
 
-  const arcs = ROUTE.map(([a, b]) => {
-    const va = toVec(...NODES[a]), vb = toVec(...NODES[b]);
+  const arcs = ROUTES.map(([a, b]) => {
+    const va = toVec(NODES[a].lat, NODES[a].lon), vb = toVec(NODES[b].lat, NODES[b].lon);
     const dot = Math.max(-1, Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2]));
-    return { va, vb, om: Math.acos(dot) };
+    const om = Math.acos(dot);
+    return { va, vb, om, peak: 1 + Math.min(0.36, 0.13 + 0.12 * om) };
   });
 
-  let rot = 0;
+  let rot = 0.6;
   let last = performance.now();
   let raf = 0;
   let visible = true;
 
-  function setPix(x: number, y: number, c: readonly number[]) {
+  const setPix = (x: number, y: number, c: Rgb) => {
     if (x < 0 || y < 0 || x >= N || y >= N) return;
     const i = (y * N + x) * 4;
     data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2]; data[i + 3] = 255;
-  }
+  };
+  const block = (x: number, y: number, s: number, c: Rgb) => {
+    for (let dx = 0; dx < s; dx++) for (let dy = 0; dy < s; dy++) setPix(x + dx, y + dy, c);
+  };
 
-  function project(v: [number, number, number], cr: number, sr: number): [number, number, number] {
-    // поворот вокруг оси Y
+  /** Видима ли точка: на передней стороне или выше края диска. */
+  const project = (v: [number, number, number], cr: number, sr: number) => {
     const x = v[0] * cr + v[2] * sr;
     const z = -v[0] * sr + v[2] * cr;
-    return [x, v[1], z];
-  }
+    return { x, y: v[1], z, seen: z > 0 || x * x + v[1] * v[1] > 1.03 };
+  };
 
   function frame(t: number) {
     const cr = Math.cos(rot), sr = Math.sin(rot);
     data.fill(0);
+
     for (const p of px) {
-      // обратный поворот: нормаль экрана -> координаты на сфере
       const x = p.nx * cr - p.nz * sr;
       const z = p.nx * sr + p.nz * cr;
       const y = p.ny;
       const h = fbm(x * 2.4 + 5, y * 2.4 + 5, z * 2.4 + 5);
       const cl = fbm(x * 3.1 + 40, y * 3.1 + 12, z * 3.1 + 77);
-      let c: readonly number[];
+      let c: Rgb;
       if (h < 0.4) c = PAL.deep;
       else if (h < 0.5) c = PAL.ocean;
       else if (h < 0.54) c = PAL.shallow;
@@ -112,49 +149,77 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
       else if (h < 0.72) c = PAL.forest;
       else c = PAL.hill;
       if (cl > 0.6) c = PAL.cloud;
-      // свет слева сверху, три ступени
       const light = p.nx * -0.45 + p.ny * 0.5 + p.nz * 0.75;
       const k = light > 0.45 ? 1 : light > 0.1 ? 0.78 : 0.55;
       if (p.edge) c = PAL.rim;
       data[p.i] = c[0] * k; data[p.i + 1] = c[1] * k; data[p.i + 2] = c[2] * k; data[p.i + 3] = 255;
     }
 
-    // дуги и пакеты
     const time = t / 1000;
+    const phase = Math.floor(time * 12);
+
+    // вспышки: три вложенные полосы разной высоты
     arcs.forEach((a, idx) => {
-      const steps = 46;
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        if (a.om < 1e-3) continue;
-        const sa = Math.sin((1 - u) * a.om) / Math.sin(a.om), sb = Math.sin(u * a.om) / Math.sin(a.om);
-        const lift = 1.01;
-        const v: [number, number, number] = [
-          (a.va[0] * sa + a.vb[0] * sb) * lift,
-          (a.va[1] * sa + a.vb[1] * sb) * lift,
-          (a.va[2] * sa + a.vb[2] * sb) * lift,
-        ];
-        const [rx, ry, rz] = project(v, cr, sr);
-        if (rz < 0.05) continue;
-        const sx = Math.round(N / 2 + rx * R), sy = Math.round(N / 2 - ry * R);
-        if (s % 3 === 0) setPix(sx, sy, [255, 255, 255]);
-        // пакет
-        const head = ((time * 0.35 + idx * 0.23) % 1);
-        if (Math.abs(u - head) < 0.012) {
-          setPix(sx, sy, [255, 255, 255]);
-          setPix(sx + 1, sy, [255, 255, 255]);
-          setPix(sx, sy + 1, [255, 79, 166]);
-          setPix(sx + 1, sy + 1, [255, 79, 166]);
+      if (a.om < 1e-3) return;
+      const steps = Math.max(28, Math.floor(a.om * 70));
+      const bands: { k: number; color: Rgb; size: number }[] = [
+        { k: 1, color: YELLOW, size: 2 },
+        { k: 0.78, color: LIME, size: 2 },
+        { k: 0.56, color: PINK, size: 1 },
+      ];
+      for (const band of bands) {
+        const peak = 1 + (a.peak - 1) * band.k;
+        for (let s = 0; s <= steps; s++) {
+          const u = s / steps;
+          // бегущие разрывы дают ощущение потока, внешняя полоса остаётся цельной
+          if (band.color === LIME && (s + phase + idx * 3) % 7 === 6) continue;
+          const sa = Math.sin((1 - u) * a.om) / Math.sin(a.om), sb = Math.sin(u * a.om) / Math.sin(a.om);
+          const lift = 1 + (peak - 1) * Math.pow(Math.sin(Math.PI * u), 0.85);
+          const v: [number, number, number] = [
+            (a.va[0] * sa + a.vb[0] * sb) * lift,
+            (a.va[1] * sa + a.vb[1] * sb) * lift,
+            (a.va[2] * sa + a.vb[2] * sb) * lift,
+          ];
+          const pr = project(v, cr, sr);
+          if (!pr.seen) continue;
+          block(Math.round(C + pr.x * R) - 1, Math.round(C - pr.y * R) - 1, band.size, band.color);
         }
       }
+      // пакет бежит по верхней полосе
+      const head = (time * 0.32 + idx * 0.19) % 1;
+      const sa = Math.sin((1 - head) * a.om) / Math.sin(a.om), sb = Math.sin(head * a.om) / Math.sin(a.om);
+      const lift = 1 + (a.peak - 1) * Math.pow(Math.sin(Math.PI * head), 0.85);
+      const pv: [number, number, number] = [
+        (a.va[0] * sa + a.vb[0] * sb) * lift,
+        (a.va[1] * sa + a.vb[1] * sb) * lift,
+        (a.va[2] * sa + a.vb[2] * sb) * lift,
+      ];
+      const pp = project(pv, cr, sr);
+      if (pp.seen) block(Math.round(C + pp.x * R) - 1, Math.round(C - pp.y * R) - 1, 3, WHITE);
     });
 
-    // узлы
+    // узлы и подписи
     NODES.forEach((n, i) => {
-      const [rx, ry, rz] = project(toVec(n[0], n[1]), cr, sr);
-      if (rz < 0.1) return;
-      const sx = Math.round(N / 2 + rx * R), sy = Math.round(N / 2 - ry * R);
-      const blink = Math.floor(time * 1.5 + i) % 2 === 0;
-      for (let dx = 0; dx < 2; dx++) for (let dy = 0; dy < 2; dy++) setPix(sx + dx - 0, sy + dy - 0, blink ? [255, 255, 255] : [255, 79, 166]);
+      const pr = project(toVec(n.lat, n.lon), cr, sr);
+      const shown = pr.z > 0.12;
+      labels[i].hidden = !shown;
+      if (!shown) return;
+      const sx = Math.round(C + pr.x * R), sy = Math.round(C - pr.y * R);
+      const color = KIND_COLOR[n.kind];
+      const blink = Math.floor(time * 2 + i) % 2 === 0;
+      block(sx - 2, sy - 2, 5, [11, 11, 11]);
+      block(sx - 1, sy - 1, 3, color);
+      if (blink) setPix(sx, sy, WHITE);
+      if (n.kind === 'you') {
+        // расходящееся кольцо вокруг ВАС
+        const r = 4 + ((time * 7) % 7);
+        for (let a = 0; a < 40; a++) {
+          const ang = (a / 40) * Math.PI * 2;
+          setPix(Math.round(sx + Math.cos(ang) * r), Math.round(sy + Math.sin(ang) * r), color);
+        }
+      }
+      labels[i].style.left = `${((sx + 0.5) / N) * 100}%`;
+      labels[i].style.top = `${(sy / N) * 100}%`;
     });
 
     ctx.putImageData(img, 0, 0);
@@ -164,7 +229,7 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
     raf = requestAnimationFrame(loop);
     if (!visible) { last = now; return; }
     if (now - last < 55) return; // ~18 кадров/с: ретро-ощущение
-    rot += (now - last) / 1000 * 0.18;
+    rot += ((now - last) / 1000) * 0.16;
     last = now;
     frame(now);
   };
@@ -175,5 +240,5 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
   if (reduced) frame(0);
   else raf = requestAnimationFrame(loop);
 
-  return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  return () => { cancelAnimationFrame(raf); io.disconnect(); labels.forEach((l) => l.remove()); };
 }

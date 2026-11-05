@@ -1,0 +1,39 @@
+---
+import Pixel from './Pixel.astro';
+import { HOW } from '../lib/sprites';
+import { edgeStyle } from '../lib/pixel';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+const h = d.how;
+const icons = [HOW.server, HOW.tunnel, HOW.fork];
+---
+
+<section id="how" class="band b-ink" style={edgeStyle(17)}>
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="label" data-reveal>{h.label}</span>
+      <h2 class="h2" data-scramble>{h.title}</h2>
+    </header>
+    <ol class="how" data-reveal>
+      {h.steps.map((s, i) => (
+        <>
+          <li class="how-step">
+            <span class="how-n">{String(i + 1).padStart(2, '0')}</span>
+            <Pixel rows={icons[i]} class="how-ic" />
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {i === 2 && (
+              <div class="how-lanes">
+                <span class="hl hl-direct">{d.routing.lanes.DIRECT}</span>
+                <span class="hl hl-proxy">{d.routing.lanes.PROXY}</span>
+                <span class="hl hl-reject">{d.routing.lanes.REJECT}</span>
+              </div>
+            )}
+          </li>
+          {i < h.steps.length - 1 && <li class="how-arrow" aria-hidden="true"></li>}
+        </>
+      ))}
+    </ol>
+  </div>
+</section>

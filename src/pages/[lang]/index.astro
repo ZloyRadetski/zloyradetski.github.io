@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import Ticker from '../../components/Ticker.astro';
+import How from '../../components/How.astro';
 import Security from '../../components/Security.astro';
 import Convenience from '../../components/Convenience.astro';
 import Protocols from '../../components/Protocols.astro';
@@ -20,6 +22,8 @@ const { lang } = Astro.params as { lang: Lang };
   <Header lang={lang} />
   <main>
     <Hero lang={lang} />
+    <Ticker lang={lang} />
+    <How lang={lang} />
     <Security lang={lang} />
     <Convenience lang={lang} />
     <Protocols lang={lang} />
