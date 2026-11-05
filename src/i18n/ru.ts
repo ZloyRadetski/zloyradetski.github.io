@@ -6,14 +6,12 @@ export default {
   },
   nav: { features: 'Возможности', protocols: 'Протоколы', themes: 'Темы', download: 'Скачать', source: 'Исходники' },
   hero: {
-    eyebrow: 'Открытый клиент · Android · Windows · Linux · macOS',
     title: 'Свободный путь\nдля каждого пакета',
     lead: 'VLESS, Hysteria 2, WireGuard и AmneziaWG в одном приложении. Серверы собираются в цепочки, а правила решают, какой трафик идёт через прокси.',
     ctaPrimary: 'Скачать SKIPI',
     ctaSecondary: 'Что внутри',
   },
   protocols: {
-    eyebrow: 'Протоколы',
     title: 'Семь протоколов, один клиент',
     lead: 'Серверы импортируются по ссылке или из подписки, дальше с ними работаешь одинаково, каким бы ни был протокол.',
     items: [
@@ -28,7 +26,6 @@ export default {
     extra: 'Также SOCKS5, HTTP и произвольные конфигурации Xray в JSON.',
   },
   chains: {
-    eyebrow: 'Цепочки и группы',
     title: 'Сервер за сервером, а выбор за группой',
     lead: 'Серверы объединяются в цепочки: трафик проходит через несколько узлов подряд. Группа сама выбирает сервер с минимальной задержкой.',
     you: 'Ты',
@@ -50,7 +47,6 @@ export default {
     ],
   },
   showcase: {
-    eyebrow: 'В приложении',
     title: 'Как это выглядит',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -64,7 +60,6 @@ export default {
     names: { lime: 'Лайм', emerald: 'Изумруд', cyber: 'Кибер', nordic: 'Нордик', sunset: 'Закат', stealth: 'Стелс' },
   },
   more: {
-    eyebrow: 'Ещё',
     title: 'Что умеет кроме подключения',
     items: [
       { title: 'Только выбранные приложения', text: 'На Android через прокси идут те приложения, которые отметил ты.' },
@@ -76,7 +71,6 @@ export default {
     ],
   },
   download: {
-    eyebrow: 'Скачать',
     title: 'Скачать SKIPI',
     lead: 'Бесплатно, без регистрации. Сборки лежат в релизах на GitHub.',
     platforms: { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' },

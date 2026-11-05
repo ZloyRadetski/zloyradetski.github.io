@@ -8,14 +8,12 @@ const en: typeof ru = {
   },
   nav: { features: 'Features', protocols: 'Protocols', themes: 'Themes', download: 'Download', source: 'Source' },
   hero: {
-    eyebrow: 'Open source · Android · Windows · Linux · macOS',
     title: 'A free path\nfor every packet',
     lead: 'VLESS, Hysteria 2, WireGuard and AmneziaWG in one app. Servers form chains, and rules decide which traffic goes through the proxy.',
     ctaPrimary: 'Download SKIPI',
     ctaSecondary: "What's inside",
   },
   protocols: {
-    eyebrow: 'Protocols',
     title: 'Seven protocols, one client',
     lead: 'Servers are imported from a link or a subscription. After that you work with them the same way, whatever the protocol.',
     items: [
@@ -30,7 +28,6 @@ const en: typeof ru = {
     extra: 'Also SOCKS5, HTTP and arbitrary Xray JSON configs.',
   },
   chains: {
-    eyebrow: 'Chains and groups',
     title: 'Server after server, and a group does the choosing',
     lead: 'Servers can be chained: traffic passes through several nodes in a row. A group picks the server with the lowest latency on its own.',
     you: 'You',
@@ -52,7 +49,6 @@ const en: typeof ru = {
     ],
   },
   showcase: {
-    eyebrow: 'In the app',
     title: 'What it looks like',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -66,7 +62,6 @@ const en: typeof ru = {
     names: { lime: 'Lime', emerald: 'Emerald', cyber: 'Cyber', nordic: 'Nordic', sunset: 'Sunset', stealth: 'Stealth' },
   },
   more: {
-    eyebrow: 'More',
     title: 'What it does besides connecting',
     items: [
       { title: 'Selected apps only', text: 'On Android, only the apps you tick go through the proxy.' },
@@ -78,7 +73,6 @@ const en: typeof ru = {
     ],
   },
   download: {
-    eyebrow: 'Download',
     title: 'Download SKIPI',
     lead: 'Free, no sign-up. Builds are published in GitHub releases.',
     platforms: { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' },

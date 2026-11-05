@@ -7,21 +7,17 @@ const d = t(lang).protocols;
 <section id="protocols" class="section">
   <div class="wrap">
     <header class="sec-head" data-reveal>
-      <span class="kicker">{d.eyebrow}</span>
       <h2>{d.title}</h2>
       <p class="sec-lead">{d.lead}</p>
     </header>
-    <div class="proto-grid" data-spot>
-      {d.items.map((p, i) => (
-        <article class="proto" data-reveal>
-          <span class="proto-n">{String(i + 1).padStart(2, '0')}</span>
+    <ul class="plist" data-reveal>
+      {d.items.map((p) => (
+        <li>
           <h3>{p.name}</h3>
           <p>{p.note}</p>
-        </article>
+        </li>
       ))}
-      <article class="proto proto-extra" data-reveal>
-        <p>{d.extra}</p>
-      </article>
-    </div>
+    </ul>
+    <p class="plist-extra" data-reveal>{d.extra}</p>
   </div>
 </section>

@@ -8,14 +8,12 @@ const fa: typeof ru = {
   },
   nav: { features: 'امکانات', protocols: 'پروتکل‌ها', themes: 'تم‌ها', download: 'دانلود', source: 'سورس' },
   hero: {
-    eyebrow: 'متن‌باز · اندروید · ویندوز · لینوکس · macOS',
     title: 'مسیری آزاد\nبرای هر بسته',
     lead: 'VLESS، Hysteria 2، WireGuard و AmneziaWG در یک برنامه. سرورها زنجیره می‌شوند و قوانین تعیین می‌کنند کدام ترافیک از پراکسی برود.',
     ctaPrimary: 'دانلود SKIPI',
     ctaSecondary: 'داخلش چیست',
   },
   protocols: {
-    eyebrow: 'پروتکل‌ها',
     title: 'هفت پروتکل، یک کلاینت',
     lead: 'سرورها با لینک یا اشتراک وارد می‌شوند. بعد از آن، با هر پروتکلی که باشند، یکسان با آن‌ها کار می‌کنید.',
     items: [
@@ -30,7 +28,6 @@ const fa: typeof ru = {
     extra: 'همچنین SOCKS5، HTTP و پیکربندی‌های دلخواه Xray با JSON.',
   },
   chains: {
-    eyebrow: 'زنجیره و گروه',
     title: 'سرور پشت سرور، و انتخاب با گروه',
     lead: 'سرورها را می‌توان زنجیره کرد: ترافیک پشت سر هم از چند گره می‌گذرد. گروه خودش سروری با کمترین تأخیر را انتخاب می‌کند.',
     you: 'شما',
@@ -52,7 +49,6 @@ const fa: typeof ru = {
     ],
   },
   showcase: {
-    eyebrow: 'در برنامه',
     title: 'ظاهر برنامه',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -66,7 +62,6 @@ const fa: typeof ru = {
     names: { lime: 'لیمویی', emerald: 'زمرد', cyber: 'سایبر', nordic: 'نوردیک', sunset: 'غروب', stealth: 'استیلث' },
   },
   more: {
-    eyebrow: 'بیشتر',
     title: 'جز اتصال چه کار دیگری می‌کند',
     items: [
       { title: 'فقط برنامه‌های انتخابی', text: 'در اندروید فقط برنامه‌هایی که علامت بزنید از پراکسی می‌گذرند.' },
@@ -78,7 +73,6 @@ const fa: typeof ru = {
     ],
   },
   download: {
-    eyebrow: 'دانلود',
     title: 'دانلود SKIPI',
     lead: 'رایگان و بدون ثبت‌نام. نسخه‌ها در بخش Releases گیت‌هاب منتشر می‌شوند.',
     platforms: { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' },

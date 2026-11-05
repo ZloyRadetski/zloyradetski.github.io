@@ -22,7 +22,6 @@ const ids = ['servers', 'routing', 'themes', 'about'];
 <section id="showcase" class="section story">
   <div class="wrap">
     <header class="sec-head" data-reveal>
-      <span class="kicker">{s.eyebrow}</span>
       <h2>{s.title}</h2>
     </header>
 
@@ -30,7 +29,6 @@ const ids = ['servers', 'routing', 'themes', 'about'];
       <ol class="show-steps">
         {s.steps.map((st, i) => (
           <li class="step" id={ids[i]} data-i={i}>
-            <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
             <h3>{st.title}</h3>
             <p>{st.text}</p>
 

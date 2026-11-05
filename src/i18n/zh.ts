@@ -8,14 +8,12 @@ const zh: typeof ru = {
   },
   nav: { features: '功能', protocols: '协议', themes: '主题', download: '下载', source: '源代码' },
   hero: {
-    eyebrow: '开源 · Android · Windows · Linux · macOS',
     title: '为每个数据包\n开辟自由之路',
     lead: 'VLESS、Hysteria 2、WireGuard 和 AmneziaWG 集于一个应用。服务器可以串成链，规则决定哪些流量走代理。',
     ctaPrimary: '下载 SKIPI',
     ctaSecondary: '看看有什么',
   },
   protocols: {
-    eyebrow: '协议',
     title: '七种协议，一个客户端',
     lead: '服务器通过链接或订阅导入，之后无论哪种协议，用法都一样。',
     items: [
@@ -30,7 +28,6 @@ const zh: typeof ru = {
     extra: '另支持 SOCKS5、HTTP 以及任意 Xray JSON 配置。',
   },
   chains: {
-    eyebrow: '服务器链与分组',
     title: '服务器依次相连，由分组来选择',
     lead: '服务器可以串成链，流量依次经过多个节点。分组会自动选择延迟最低的服务器。',
     you: '你',
@@ -52,7 +49,6 @@ const zh: typeof ru = {
     ],
   },
   showcase: {
-    eyebrow: '应用内',
     title: '界面一览',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -66,7 +62,6 @@ const zh: typeof ru = {
     names: { lime: '青柠', emerald: '翡翠', cyber: '赛博', nordic: '北欧', sunset: '落日', stealth: '隐匿' },
   },
   more: {
-    eyebrow: '更多',
     title: '除了连接，还能做什么',
     items: [
       { title: '仅选定的应用', text: '在 Android 上，只有你勾选的应用走代理。' },
@@ -78,7 +73,6 @@ const zh: typeof ru = {
     ],
   },
   download: {
-    eyebrow: '下载',
     title: '下载 SKIPI',
     lead: '免费，无需注册。安装包发布在 GitHub Releases。',
     platforms: { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS' },

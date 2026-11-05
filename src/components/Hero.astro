@@ -8,7 +8,6 @@ const shot = (n: string) => href(`shots/${n}.jpg`);
 
 <section class="hero" id="top">
   <div class="wrap hero-in">
-    <span class="eyebrow" data-hero>{d.hero.eyebrow}</span>
     <h1 class="title" data-hero>{l1}<br /><span class="grad">{l2}</span></h1>
     <p class="lead" data-hero>{d.hero.lead}</p>
     <div class="cta" data-hero>
@@ -18,8 +17,8 @@ const shot = (n: string) => href(`shots/${n}.jpg`);
   </div>
 
   <div class="fan" id="fan" aria-hidden="true">
-    <div class="fp fp-l" data-depth="0.5"><img src={shot('routing_rules')} alt="" width="540" height="1205" /></div>
-    <div class="fp fp-r" data-depth="0.5"><img src={shot('full_app_customization')} alt="" width="540" height="1205" /></div>
-    <div class="fp fp-c" data-depth="1"><img src={shot('main_classic_view')} alt="" width="540" height="1205" /></div>
+    <div class="fp fp-l"><img src={shot('routing_rules')} alt="" width="540" height="1205" /></div>
+    <div class="fp fp-r"><img src={shot('full_app_customization')} alt="" width="540" height="1205" /></div>
+    <div class="fp fp-c"><img src={shot('main_classic_view')} alt="" width="540" height="1205" /></div>
   </div>
 </section>
