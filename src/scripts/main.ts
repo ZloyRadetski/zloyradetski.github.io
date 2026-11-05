@@ -47,8 +47,8 @@ if (burger && mnav) {
 /* символы -> буквы */
 initScramble(reduced);
 
-/* пиксельный след за курсором: только мышь и без reduced-motion */
-if (!reduced && finePointer) startTrail();
+/* пиксельный след за курсором и пальцем (без reduced-motion) */
+if (!reduced) startTrail();
 
 /* пиксельный земной шар */
 const globe = document.getElementById('globe') as HTMLCanvasElement | null;

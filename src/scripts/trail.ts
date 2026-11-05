@@ -1,6 +1,9 @@
 /**
- * Пиксельный след за курсором: квадраты по сетке, цвета палитры чередуются,
- * к концу жизни квадрат уменьшается ступенями. По клику - маленький пиксельный всплеск.
+ * Пиксельный след за курсором или пальцем: квадраты по сетке, цвета палитры чередуются,
+ * к концу жизни квадрат уменьшается ступенями. По клику или касанию - маленький пиксельный всплеск.
+ *
+ * Мышь слушаем через pointer-события. Палец - через touch-события: во время прокрутки браузер
+ * отменяет pointer-события (pointercancel), а touchmove продолжают приходить.
  */
 const CELL = 12; // размер «пикселя» в CSS-пикселях
 const LIFE = 260; // мс
@@ -45,40 +48,59 @@ export function startTrail(): void {
     }
   };
 
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  const move = (x: number, y: number) => {
     const now = performance.now();
-    const cx = Math.floor(e.clientX / CELL), cy = Math.floor(e.clientY / CELL);
+    const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
     if (cx === lastX && cy === lastY) return;
-    if (lastX < 0) { push(cx, cy, now); }
+    if (lastX < 0) push(cx, cy, now);
     else {
       // линия между прошлой и текущей ячейкой, чтобы не было дыр при быстром движении
-      let x = lastX, y = lastY;
-      const dx = Math.abs(cx - x), dy = Math.abs(cy - y);
-      const sx = x < cx ? 1 : -1, sy = y < cy ? 1 : -1;
+      let px = lastX, py = lastY;
+      const dx = Math.abs(cx - px), dy = Math.abs(cy - py);
+      const sx = px < cx ? 1 : -1, sy = py < cy ? 1 : -1;
       let err = dx - dy;
       for (let i = 0; i < 80; i++) {
-        push(x, y, now);
-        if (x === cx && y === cy) break;
+        push(px, py, now);
+        if (px === cx && py === cy) break;
         const e2 = 2 * err;
-        if (e2 > -dy) { err -= dy; x += sx; }
-        if (e2 < dx) { err += dx; y += sy; }
+        if (e2 > -dy) { err -= dy; px += sx; }
+        if (e2 < dx) { err += dx; py += sy; }
       }
     }
     lastX = cx; lastY = cy;
-    if (!raf) raf = requestAnimationFrame(frame);
-  }, { passive: true });
+    wake();
+  };
 
-  addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse') return;
+  const burst = (x: number, y: number) => {
     const now = performance.now();
     for (let i = 0; i < 14; i++) {
       const a = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
       const sp = 0.1 + Math.random() * 0.12;
-      shards.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, born: now, color: COLORS[i % COLORS.length] });
+      shards.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, born: now, color: COLORS[i % COLORS.length] });
     }
-    if (!raf) raf = requestAnimationFrame(frame);
+    wake();
+  };
+
+  // мышь
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') move(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') burst(e.clientX, e.clientY); }, { passive: true });
+
+  // палец
+  addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    lastX = lastY = -1; // новый жест: не тянуть линию от прошлого касания
+    burst(t.clientX, t.clientY);
+    move(t.clientX, t.clientY);
   }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (t) move(t.clientX, t.clientY);
+  }, { passive: true });
+  addEventListener('touchend', () => { lastX = lastY = -1; }, { passive: true });
+  addEventListener('touchcancel', () => { lastX = lastY = -1; }, { passive: true });
 
   const draw = (x: number, y: number, size: number, color: string) => {
     const s = Math.max(1, Math.round(size * dpr));
