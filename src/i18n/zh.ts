@@ -2,19 +2,44 @@ import type ru from './ru';
 
 const zh: typeof ru = {
   meta: {
-    title: 'SKIPI - 代理与隧道客户端',
-    description:
-      'SKIPI 是开源的代理与隧道客户端，支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。服务器链、路由规则，支持 Android、Windows、Linux、macOS。',
+    title: 'SKIPI - 安全的代理与隧道客户端',
+    description: 'SKIPI 是开源的代理与隧道客户端。链接未经你同意无法操控应用，订阅会经过校验，源代码公开。支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。支持 Android、Windows、Linux、macOS。',
   },
-  nav: { features: '功能', protocols: '协议', themes: '主题', download: '下载', source: '源代码', docs: '文档' },
-  hero: {
-    title: '为每个数据包\n开辟自由之路',
-    lead: 'VLESS、Hysteria 2、WireGuard 和 AmneziaWG 集于一个应用。服务器可以串成链，规则决定哪些流量走代理。',
-    ctaPrimary: '下载 SKIPI',
-    ctaSecondary: '看看有什么',
+  nav: { security: '安全', convenience: '便捷', protocols: '协议', app: '应用', download: '下载', docs: '文档', source: '源代码' },
+  hero: { title: '安全的客户端\n用于代理与隧道', lead: '链接未经你同意无法操控应用，订阅会经过校验，源代码公开。一条链接即可添加服务器，规则按域名和应用生效。', ctaPrimary: '下载', ctaSecondary: '防护如何运作' },
+  security: {
+    label: '~/安全',
+    title: '保护什么',
+    lead: '只写客户端目前确实做到的事，不承诺"完全匿名"。',
+    rows: [
+      { title: 'IPv6 不泄漏', text: '在 Android 上，所有 IPv6 都进入隧道。关闭时数据包会被丢弃，而不是绕过 VPN。' },
+      { title: 'Kill switch', text: '在 Android 上，网络切换时旧隧道会等新隧道就绪后才关闭。若恢复失败，流量会被拦截，而不是直接发出。' },
+      { title: '链接不能操控客户端', text: '通过链接添加服务器和配置需要确认。通过链接连接或断开默认关闭。' },
+      { title: '订阅校验', text: '下载订阅时的重定向会被检查：https 不会降级为 http，除非你自己指定该地址，否则不能跳转到内网。' },
+      { title: '外来 Xray 配置', text: '导入的配置会被移除 api、metrics 和 reverse 部分，这些部分会绕过应用打开套接字。' },
+      { title: '本地代理密码', text: 'SOCKS 与 HTTP 分别保护：密码可自动生成、手动输入、取自 JSON 或关闭。' },
+      { title: '应用内检测', text: '可直接在客户端中检测 DNS 泄漏和外网 IP。' },
+      { title: '开源', text: 'GPL-3.0。源代码在 GitHub 上，行为可以对照代码验证。' },
+    ],
+    tag: 'OK',
+  },
+  convenience: {
+    label: '~/便捷',
+    title: '省时的功能',
+    items: [
+      { title: '一条链接导入', text: '通过链接添加服务器或订阅。订阅格式：v2rayNG、Clash、Clash Meta、Base64。' },
+      { title: '自动更新', text: '订阅和地理数据库按计划更新。' },
+      { title: '分组与链', text: '服务器可组成链和分组。分组会自动选择延迟最低的服务器。' },
+      { title: '规则', text: 'Shadowrocket 格式、GeoIP 与 GeoSite、可视化编辑器、AND 与 OR 规则。' },
+      { title: '只代理需要的应用', text: '在 Android 上，只有你勾选的应用走代理。' },
+      { title: '按网络自动连接', text: '根据当前网络自动开启连接。' },
+      { title: '桌面端', text: 'TUN 或系统代理，可从托盘控制。' },
+      { title: '备份', text: '备份并恢复你的数据。' },
+    ],
   },
   protocols: {
-    title: '七种协议，一个客户端',
+    label: '~/协议',
+    title: '七种协议',
     lead: '服务器通过链接或订阅导入，之后无论哪种协议，用法都一样。',
     items: [
       { name: 'VLESS', note: 'Reality、XTLS Vision、TLS' },
@@ -27,17 +52,6 @@ const zh: typeof ru = {
     ],
     extra: '另支持 SOCKS5、HTTP 以及任意 Xray JSON 配置。',
   },
-  chains: {
-    title: '服务器链与自动选择',
-    lead: '服务器可以串成链，流量依次经过多个节点。分组会自动选择延迟最低的服务器。',
-    you: '你',
-    hop1: '服务器 A',
-    hop2: '服务器 B',
-    site: '网站',
-    groupTitle: '分组"自动"',
-    groupNote: '按延迟选择',
-    unit: '毫秒',
-  },
   routing: {
     rulesTitle: '规则',
     trafficTitle: '请求',
@@ -49,6 +63,7 @@ const zh: typeof ru = {
     ],
   },
   showcase: {
+    label: '~/应用',
     title: '界面一览',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -60,17 +75,6 @@ const zh: typeof ru = {
   },
   themes: {
     names: { lime: '青柠', emerald: '翡翠', cyber: '赛博', nordic: '北欧', sunset: '落日', stealth: '隐匿' },
-  },
-  more: {
-    title: '除了连接，还能做什么',
-    items: [
-      { title: '仅选定的应用', text: '在 Android 上，只有你勾选的应用走代理。' },
-      { title: 'TUN 或系统代理', text: '在 Windows、Linux 和 macOS 上，流量通过 TUN 接口或系统代理。可从托盘连接。' },
-      { title: '检测', text: '服务器延迟、速度、DNS 泄漏和外网 IP。' },
-      { title: '自动化', text: '按网络自动连接，按计划更新订阅和地理数据库。' },
-      { title: '本地代理', text: 'SOCKS 和 HTTP 使用各自的端口，各有独立的认证模式。' },
-      { title: '备份', text: '备份并恢复你的数据。' },
-    ],
   },
   download: {
     title: '下载 SKIPI',

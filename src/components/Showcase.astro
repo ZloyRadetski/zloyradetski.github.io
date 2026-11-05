@@ -4,7 +4,6 @@ const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const s = d.showcase;
 const shots = ['main_classic_view', 'routing_rules', 'full_app_customization', 'about_program'];
-const REL = 'https://github.com/ZloyRadetski/skipi-box/releases/latest';
 const rules = [
   ['DOMAIN-SUFFIX', 'lan', 'DIRECT'],
   ['DOMAIN-KEYWORD', 'intranet', 'DIRECT'],
@@ -21,8 +20,9 @@ const ids = ['servers', 'routing', 'themes', 'about'];
 
 <section id="showcase" class="section story">
   <div class="wrap">
-    <header class="sec-head" data-reveal>
-      <h2>{s.title}</h2>
+    <header class="sec-head">
+      <span class="label" data-reveal>{s.label}</span>
+      <h2 data-scramble>{s.title}</h2>
     </header>
 
     <div class="show">
@@ -32,14 +32,11 @@ const ids = ['servers', 'routing', 'themes', 'about'];
             <h3>{st.title}</h3>
             <p>{st.text}</p>
 
-            {i === 0 && (
-              <ul class="tags">{s.tags.map((tg) => <li>{tg}</li>)}</ul>
-            )}
+            {i === 0 && <ul class="tags">{s.tags.map((tg) => <li>{tg}</li>)}</ul>}
 
             {i === 1 && (
               <>
-                <div class="rt-demo" dir="ltr" id="rt"
-                  data-direct={d.routing.lanes.DIRECT} data-proxy={d.routing.lanes.PROXY} data-reject={d.routing.lanes.REJECT}>
+                <div class="rt-demo" dir="ltr" id="rt">
                   <div class="rt-panel">
                     <div class="rt-title">{d.routing.rulesTitle}</div>
                     <ol class="rt-rules">

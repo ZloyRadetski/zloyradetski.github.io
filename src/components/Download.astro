@@ -2,6 +2,7 @@
 import { t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).download;
+const nav = t(lang).nav;
 const REL = 'https://github.com/ZloyRadetski/skipi-box/releases/latest';
 const os = ['android', 'windows', 'linux', 'macos'] as const;
 const icons: Record<(typeof os)[number], string> = {
@@ -12,16 +13,17 @@ const icons: Record<(typeof os)[number], string> = {
 };
 ---
 
-<section id="download" class="section dl">
+<section id="download" class="section">
   <div class="wrap">
-    <header class="sec-head center" data-reveal>
-      <h2>{d.title}</h2>
-      <p class="sec-lead">{d.lead}</p>
+    <header class="sec-head">
+      <span class="label" data-reveal>~/{nav.download}</span>
+      <h2 data-scramble>{d.title}</h2>
+      <p class="sec-lead" data-reveal>{d.lead}</p>
     </header>
 
-    <div class="dl-grid" id="dl-grid" data-reco={d.recommended}>
+    <div class="dl-grid" id="dl-grid" data-reco={d.recommended} data-reveal>
       {os.map((k) => (
-        <a class="dl-card" data-os={k} href={REL} rel="noopener" data-reveal>
+        <a class="dl-card" data-os={k} href={REL} rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} />
           <h3>{d.platforms[k]}</h3>
           <p>{d.notes[k]}</p>

@@ -17,8 +17,8 @@ const ogImage = `${site}${href('shots/main_classic_view.jpg')}`;
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090a09" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
@@ -41,7 +41,6 @@ const ogImage = `${site}${href('shots/main_classic_view.jpg')}`;
     </script>
   </head>
   <body>
-    <canvas id="net" aria-hidden="true"></canvas>
     <slot />
   </body>
 </html>

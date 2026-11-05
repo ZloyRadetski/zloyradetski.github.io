@@ -2,19 +2,61 @@ import type ru from './ru';
 
 const en: typeof ru = {
   meta: {
-    title: 'SKIPI - a client for proxies and tunnels',
-    description:
-      'SKIPI is an open-source client for proxies and tunnels: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Server chains, routing rules, Android, Windows, Linux, macOS.',
+    title: 'SKIPI - a secure client for proxies and tunnels',
+    description: 'SKIPI is an open-source client for proxies and tunnels. Links cannot drive the app without your consent, subscriptions are vetted, the source is open. VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Android, Windows, Linux, macOS.',
   },
-  nav: { features: 'Features', protocols: 'Protocols', themes: 'Themes', download: 'Download', source: 'Source', docs: 'Docs' },
+  nav: { security: 'security', convenience: 'convenience', protocols: 'protocols', app: 'app', download: 'download', docs: 'docs', source: 'source' },
   hero: {
-    title: 'A free path\nfor every packet',
-    lead: 'VLESS, Hysteria 2, WireGuard and AmneziaWG in one app. Servers form chains, and rules decide which traffic goes through the proxy.',
-    ctaPrimary: 'Download SKIPI',
-    ctaSecondary: "What's inside",
+    title: 'A secure client\nfor proxies and tunnels',
+    lead: 'Links cannot drive the app without your consent, subscriptions are vetted, the source is open. Servers are added with one link, and rules work by domain and by app.',
+    ctaPrimary: 'Download',
+    ctaSecondary: 'How protection works',
+  },
+  security: {
+    label: '~/security',
+    title: 'What it protects',
+    lead: 'Only what the client does today. No promises of "complete anonymity".',
+    rows: [
+      { title: 'No IPv6 leaks', text: 'On Android all IPv6 enters the tunnel. When it is turned off, packets are dropped instead of bypassing the VPN.' },
+      {
+        title: 'Kill switch',
+        text: 'On Android, when the network changes the old tunnel closes only once the new one is ready. If recovery fails, traffic is blocked instead of going out directly.',
+      },
+      {
+        title: 'Links do not command the client',
+        text: 'Adding servers and configs from a link asks for confirmation. Connect and disconnect by link are off by default.',
+      },
+      {
+        title: 'Subscription vetting',
+        text: 'Redirects while fetching a subscription are checked: https is never downgraded to http, and a jump to an internal network is blocked unless you chose that address.',
+      },
+      { title: 'Foreign Xray configs', text: 'Imported configs lose their api, metrics and reverse sections: they open sockets outside the app.' },
+      {
+        title: 'Local proxy passwords',
+        text: 'SOCKS and HTTP are protected separately: the password is generated, typed by hand, taken from JSON or turned off.',
+      },
+      { title: 'Checks in the app', text: 'DNS leaks and your external IP are checked from the client itself.' },
+      { title: 'Open source', text: 'GPL-3.0. The source is on GitHub, so the behavior can be verified in code.' },
+    ],
+    tag: 'OK',
+  },
+  convenience: {
+    label: '~/convenience',
+    title: 'What saves time',
+    items: [
+      { title: 'Import with one link', text: 'A server or subscription is added from a link. Subscription formats: v2rayNG, Clash, Clash Meta, Base64.' },
+      { title: 'Auto-update', text: 'Subscriptions and geo databases update on a schedule.' },
+      { title: 'Groups and chains', text: 'Servers form chains and groups. A group picks the server with the lowest latency on its own.' },
+      { title: 'Rules', text: 'Shadowrocket format, GeoIP and GeoSite, a visual editor, AND and OR rules.' },
+      { title: 'Only the apps you need', text: 'On Android only the apps you tick go through the proxy.' },
+      { title: 'Auto-connect by network', text: 'The connection turns on automatically depending on the network.' },
+      { title: 'Desktop', text: 'TUN or system proxy, control from the tray.' },
+      { title: 'Backups', text: 'Back up and restore your data.' },
+    ],
   },
   protocols: {
-    title: 'Seven protocols, one client',
+    label: '~/protocols',
+    title: 'Seven protocols',
     lead: 'Servers are imported from a link or a subscription. After that you work with them the same way, whatever the protocol.',
     items: [
       { name: 'VLESS', note: 'Reality, XTLS Vision, TLS' },
@@ -27,17 +69,6 @@ const en: typeof ru = {
     ],
     extra: 'Also SOCKS5, HTTP and arbitrary Xray JSON configs.',
   },
-  chains: {
-    title: 'Server chains and automatic selection',
-    lead: 'Servers can be chained: traffic passes through several nodes in a row. A group picks the server with the lowest latency on its own.',
-    you: 'You',
-    hop1: 'Server A',
-    hop2: 'Server B',
-    site: 'Site',
-    groupTitle: 'Group "Auto"',
-    groupNote: 'Picks by latency',
-    unit: 'ms',
-  },
   routing: {
     rulesTitle: 'Rules',
     trafficTitle: 'Requests',
@@ -49,6 +80,7 @@ const en: typeof ru = {
     ],
   },
   showcase: {
+    label: '~/app',
     title: 'What it looks like',
     tags: ['v2rayNG', 'Clash', 'Clash Meta', 'Base64'],
     steps: [
@@ -60,17 +92,6 @@ const en: typeof ru = {
   },
   themes: {
     names: { lime: 'Lime', emerald: 'Emerald', cyber: 'Cyber', nordic: 'Nordic', sunset: 'Sunset', stealth: 'Stealth' },
-  },
-  more: {
-    title: 'What it does besides connecting',
-    items: [
-      { title: 'Selected apps only', text: 'On Android, only the apps you tick go through the proxy.' },
-      { title: 'TUN or system proxy', text: 'On Windows, Linux and macOS traffic goes through a TUN interface or the system proxy. Connect from the tray.' },
-      { title: 'Checks', text: 'Server latency, speed, DNS leaks and your external IP.' },
-      { title: 'Automation', text: 'Auto-connect by network, and scheduled updates of subscriptions and geo databases.' },
-      { title: 'Local proxy', text: 'SOCKS and HTTP on their own ports, each with its own auth mode.' },
-      { title: 'Backups', text: 'Back up and restore your data.' },
-    ],
   },
   download: {
     title: 'Download SKIPI',

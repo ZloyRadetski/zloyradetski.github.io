@@ -6,9 +6,10 @@ const d = t(lang).protocols;
 
 <section id="protocols" class="section">
   <div class="wrap">
-    <header class="sec-head" data-reveal>
-      <h2>{d.title}</h2>
-      <p class="sec-lead">{d.lead}</p>
+    <header class="sec-head">
+      <span class="label" data-reveal>{d.label}</span>
+      <h2 data-scramble>{d.title}</h2>
+      <p class="sec-lead" data-reveal>{d.lead}</p>
     </header>
     <ul class="plist" data-reveal>
       {d.items.map((p) => (

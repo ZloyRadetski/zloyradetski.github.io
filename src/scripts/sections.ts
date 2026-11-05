@@ -7,49 +7,16 @@ const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 
 /* ── появление блоков при прокрутке ── */
-const reveal = $$('[data-reveal]').filter((el) => !el.closest('#top'));
+const reveal = $$('[data-reveal]');
 if (reduced) {
   reveal.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
-} else {
+} else if (reveal.length) {
   ScrollTrigger.batch(reveal, {
-    start: 'top 88%',
+    start: 'top 90%',
     once: true,
-    onEnter: (els) =>
-      gsap.fromTo(els, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 }),
+    onEnter: (els) => gsap.fromTo(els, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.07 }),
   });
 }
-
-/* ── подсветка карточек под курсором ── */
-$$('[data-spot]').forEach((grid) => {
-  grid.addEventListener('pointermove', (e) => {
-    for (const card of grid.children as unknown as HTMLElement[]) {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${(e as PointerEvent).clientX - r.left}px`);
-      card.style.setProperty('--my', `${(e as PointerEvent).clientY - r.top}px`);
-    }
-  });
-});
-
-/* ── группа серверов: автовыбор по задержке ── */
-(() => {
-  const rows = $$('.srv');
-  if (!rows.length) return;
-  const base: Record<string, number> = { Amsterdam: 59, Helsinki: 48, Frankfurt: 91 };
-  const paint = () => {
-    const ms = rows.map((r) => {
-      const c = r.dataset.city!;
-      return Math.max(18, Math.round(base[c] + (Math.random() - 0.5) * 50));
-    });
-    const best = ms.indexOf(Math.min(...ms));
-    rows.forEach((r, i) => {
-      r.classList.toggle('best', i === best);
-      $('.srv-ms b', r)!.textContent = String(ms[i]);
-      $<HTMLElement>('.srv-bar i', r)!.style.width = `${Math.max(12, 100 - ms[i] * 0.75)}%`;
-    });
-  };
-  paint();
-  if (!reduced) setInterval(() => !document.hidden && paint(), 2400);
-})();
 
 /* ── демо маршрутизации ── */
 (() => {
@@ -71,13 +38,10 @@ $$('[data-spot]').forEach((grid) => {
     const el = document.createElement('span');
     el.className = 'req';
     el.textContent = d;
-    el.style.top = `${6 + Math.floor(Math.random() * 3) * 36}px`;
+    el.style.top = `${4 + Math.floor(Math.random() * 3) * 32}px`;
     flow!.appendChild(el);
     const w = flow!.clientWidth;
-    gsap.fromTo(el, { x: -el.offsetWidth }, {
-      x: w, duration: 3.4, ease: 'none', onComplete: () => el.remove(),
-    });
-    // в середине пути запрос "проходит" правило
+    gsap.fromTo(el, { x: -el.offsetWidth }, { x: w, duration: 3.4, ease: 'none', onComplete: () => el.remove() });
     gsap.delayedCall(1.5, () => {
       lis.forEach((li, i) => li.classList.toggle('hit', i === idx));
       el.classList.add(action);
@@ -100,12 +64,11 @@ $$('[data-spot]').forEach((grid) => {
   });
 })();
 
-/* ── липкий телефон: шаг → скриншот ── */
+/* ── липкий телефон: шаг -> скриншот ── */
 (() => {
   const steps = $$('.step');
   const imgs = $$('#phone img');
   const dots = $$('.dots i');
-  const phone = $('#phone');
   if (!steps.length) return;
   let cur = -1;
   const activate = (i: number) => {
@@ -114,28 +77,13 @@ $$('[data-spot]').forEach((grid) => {
     steps.forEach((s, k) => s.classList.toggle('on', k === i));
     imgs.forEach((im, k) => im.classList.toggle('on', k === i));
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    if (phone && !reduced) { phone.classList.remove('swap'); void phone.offsetWidth; phone.classList.add('swap'); }
   };
   const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.i));
-    },
+    (entries) => { for (const e of entries) if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.i)); },
     { rootMargin: '-40% 0px -40% 0px' },
   );
   steps.forEach((s) => io.observe(s));
   activate(0);
-
-  // лёгкий наклон телефона за курсором
-  const wrap = $('#phone-wrap');
-  if (wrap && !reduced) {
-    addEventListener('pointermove', (e) => {
-      const r = wrap.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
-      const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-      wrap.style.setProperty('--ry', `${dx * 14}deg`);
-      wrap.style.setProperty('--rx', `${-dy * 10}deg`);
-    }, { passive: true });
-  }
 })();
 
 /* ── темы ── */

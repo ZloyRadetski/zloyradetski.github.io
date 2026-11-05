@@ -5,9 +5,10 @@ const { lang, page = 'home' } = Astro.props;
 const d = t(lang);
 const home = page === 'home' ? '' : href(`${lang}/`);
 const links = [
-  { href: `${home}#showcase`, label: d.nav.features },
+  { href: `${home}#security`, label: d.nav.security },
+  { href: `${home}#convenience`, label: d.nav.convenience },
   { href: `${home}#protocols`, label: d.nav.protocols },
-  { href: `${home}#themes`, label: d.nav.themes },
+  { href: `${home}#showcase`, label: d.nav.app },
   { href: `${home}#download`, label: d.nav.download },
   { href: href(`${lang}/docs/`), label: d.nav.docs, current: page === 'docs' },
 ];
@@ -17,7 +18,7 @@ const sub = page === 'docs' ? 'docs/' : '';
 <header class="header" id="header">
   <div class="wrap header-in">
     <a class="brand" href={href(`${lang}/`)} aria-label="SKIPI">
-      <img src={href('brand/icon.svg')} alt="" width="34" height="34" />
+      <img src={href('brand/icon.svg')} alt="" width="28" height="28" />
       <span>SKIPI</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -26,7 +27,6 @@ const sub = page === 'docs' ? 'docs/' : '';
     <div class="header-tools">
       <div class="lang" id="lang">
         <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
           {lang.toUpperCase()}
         </button>
         <div class="lang-menu" role="menu">
@@ -35,7 +35,7 @@ const sub = page === 'docs' ? 'docs/' : '';
           ))}
         </div>
       </div>
-      <a class="btn btn-primary hide-m" href={`${home}#download`} style="padding:.55rem 1.1rem;font-size:.9rem">{d.nav.download}</a>
+      <a class="btn btn-primary hide-m" href={`${home}#download`}>{d.nav.download}</a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
     </div>
   </div>

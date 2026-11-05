@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import Security from '../../components/Security.astro';
+import Convenience from '../../components/Convenience.astro';
 import Protocols from '../../components/Protocols.astro';
-import Chains from '../../components/Chains.astro';
 import Showcase from '../../components/Showcase.astro';
-import More from '../../components/More.astro';
 import Download from '../../components/Download.astro';
 import Footer from '../../components/Footer.astro';
 import { LANGS, type Lang } from '../../i18n';
@@ -20,10 +20,10 @@ const { lang } = Astro.params as { lang: Lang };
   <Header lang={lang} />
   <main>
     <Hero lang={lang} />
+    <Security lang={lang} />
+    <Convenience lang={lang} />
     <Protocols lang={lang} />
-    <Chains lang={lang} />
     <Showcase lang={lang} />
-    <More lang={lang} />
     <Download lang={lang} />
   </main>
   <Footer lang={lang} />

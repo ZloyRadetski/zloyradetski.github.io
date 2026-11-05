@@ -1,0 +1,26 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).security;
+---
+
+<section id="security" class="section">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="label" data-reveal>{d.label}</span>
+      <h2 data-scramble>{d.title}</h2>
+      <p class="sec-lead" data-reveal>{d.lead}</p>
+    </header>
+    <ul class="audit" data-reveal>
+      {d.rows.map((r) => (
+        <li>
+          <span class="tag">{d.tag}</span>
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

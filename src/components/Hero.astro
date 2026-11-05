@@ -3,22 +3,25 @@ import { href, t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const [l1, l2] = d.hero.title.split('\n');
-const shot = (n: string) => href(`shots/${n}.jpg`);
 ---
 
 <section class="hero" id="top">
-  <div class="wrap hero-in">
-    <h1 class="title" aria-label={`${l1} ${l2}`}><span data-tw aria-hidden="true">{l1}</span><br /><span class="grad" data-tw aria-hidden="true">{l2}</span></h1>
-    <p class="lead" data-hero>{d.hero.lead}</p>
-    <div class="cta" data-hero>
-      <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
-      <a class="btn btn-ghost" href="#showcase">{d.hero.ctaSecondary}</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="title" aria-label={`${l1} ${l2}`}>
+        <span data-scramble data-sc-delay="0" aria-hidden="true">{l1}</span><br />
+        <span class="acc" data-scramble data-sc-delay="350" aria-hidden="true">{l2}</span>
+      </h1>
+      <p class="lead" data-hero>{d.hero.lead}</p>
+      <div class="cta" data-hero>
+        <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
+        <a class="btn btn-ghost" href="#security">{d.hero.ctaSecondary}</a>
+      </div>
     </div>
-  </div>
-
-  <div class="fan" id="fan" aria-hidden="true">
-    <div class="fp fp-l"><img src={shot('routing_rules')} alt="" width="540" height="1205" /></div>
-    <div class="fp fp-r"><img src={shot('full_app_customization')} alt="" width="540" height="1205" /></div>
-    <div class="fp fp-c"><img src={shot('main_classic_view')} alt="" width="540" height="1205" /></div>
+    <div class="hero-shot" data-hero>
+      <div class="frame">
+        <div class="shot"><img src={href('shots/main_classic_view.jpg')} alt="" width="540" height="1205" fetchpriority="high" /></div>
+      </div>
+    </div>
   </div>
 </section>
