@@ -83,6 +83,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .b-sky { --bg: var(--sky); --fg: var(--ink); --muted: rgba(11, 11, 11, .72); --line: rgba(11, 11, 11, .35); --o: var(--ink); --spark-color: #fff; }
 .b-yellow { --bg: var(--yellow); --fg: var(--ink); --muted: rgba(11, 11, 11, .72); --line: rgba(11, 11, 11, .35); --o: var(--ink); --spark-color: var(--pink); }
 @media (max-width: 700px) { :root { --px: 9px; } }
+@media (min-width: 1500px) { :root { --max: 1320px; } }
+@media (min-width: 1900px) { :root { --max: 1560px; } }
 
 /* ───────── Кнопки ───────── */
 .btn {
@@ -133,7 +135,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ───────── Hero ───────── */
 .hero { --gw: min(130vw, 860px); position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 64px 0 calc(var(--gw) * .34); overflow: hidden; isolation: isolate; }
 .hero-body { position: relative; z-index: 2; padding-top: clamp(2.5rem, 9vh, 5rem); }
-h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp(3.1rem, 16vw, 9.5rem); line-height: 1; letter-spacing: -.02em; color: var(--paper); text-shadow: .05em .05em 0 var(--lime); }
+h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp(3.1rem, 16vw, calc(var(--max) * .1)); line-height: 1; letter-spacing: -.02em; color: var(--paper); text-shadow: .05em .05em 0 var(--lime); }
 .tagline { margin: 1.6rem 0 0; font-family: var(--pix); font-weight: 400; font-size: clamp(.78rem, 2.2vw, 1.2rem); line-height: 1.8; text-transform: uppercase; max-width: 34ch; }
 .tagline mark { display: inline-block; background: var(--pink); color: var(--ink); padding: .5em .7em .6em; margin-bottom: .5em; line-height: 1; }
 .lead { margin: 1.2rem 0 1.8rem; max-width: 34rem; color: var(--muted); font-size: clamp(.9rem, 1.6vw, 1rem); text-wrap: pretty; }
@@ -141,6 +143,11 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
 .globe { position: absolute; z-index: 1; left: 50%; bottom: 0; width: var(--gw); aspect-ratio: 1; transform: translate(-50%, 67%); image-rendering: pixelated; pointer-events: none; }
 .spark { position: absolute; z-index: 1; width: 15px; height: 15px; color: var(--paper); animation: twinkle 2.4s steps(1) infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@media (min-width: 1100px) {
+  .hero { padding-bottom: 0; justify-content: center; }
+  .hero-body { padding-top: 0; max-width: calc(var(--max) * .56); margin-inline: auto; margin-inline-start: max(var(--gutter), calc((100% - var(--max)) / 2)); }
+  .globe { left: calc(50% + var(--max) * .3); top: 50%; bottom: auto; width: calc(var(--max) * .58); transform: translate(-50%, -50%); }
+}
 @media (max-width: 700px) {
   .hero { --gw: 170vw; }
 }

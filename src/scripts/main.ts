@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScramble } from './scramble';
 import { startGlobe } from './globe';
+import { startTrail } from './trail';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,6 +46,9 @@ if (burger && mnav) {
 
 /* символы -> буквы */
 initScramble(reduced);
+
+/* пиксельный след за курсором: только мышь и без reduced-motion */
+if (!reduced && finePointer) startTrail();
 
 /* пиксельный земной шар */
 const globe = document.getElementById('globe') as HTMLCanvasElement | null;
