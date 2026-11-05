@@ -2,7 +2,7 @@ import type ru from './ru';
 
 const zh: typeof ru = {
   meta: {
-    title: 'SKIPI — 代理与隧道客户端',
+    title: 'SKIPI - 代理与隧道客户端',
     description:
       'SKIPI 是开源的代理与隧道客户端，支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。服务器链、路由规则，支持 Android、Windows、Linux、macOS。',
   },
@@ -28,13 +28,13 @@ const zh: typeof ru = {
     extra: '另支持 SOCKS5、HTTP 以及任意 Xray JSON 配置。',
   },
   chains: {
-    title: '服务器依次相连，由分组来选择',
+    title: '服务器链与自动选择',
     lead: '服务器可以串成链，流量依次经过多个节点。分组会自动选择延迟最低的服务器。',
     you: '你',
     hop1: '服务器 A',
     hop2: '服务器 B',
     site: '网站',
-    groupTitle: '分组“自动”',
+    groupTitle: '分组"自动"',
     groupNote: '按延迟选择',
     unit: '毫秒',
   },

@@ -8,7 +8,7 @@ const shot = (n: string) => href(`shots/${n}.jpg`);
 
 <section class="hero" id="top">
   <div class="wrap hero-in">
-    <h1 class="title" data-hero>{l1}<br /><span class="grad">{l2}</span></h1>
+    <h1 class="title" aria-label={`${l1} ${l2}`}><span data-tw aria-hidden="true">{l1}</span><br /><span class="grad" data-tw aria-hidden="true">{l2}</span></h1>
     <p class="lead" data-hero>{d.hero.lead}</p>
     <div class="cta" data-hero>
       <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>

@@ -12,7 +12,7 @@
   --text: #edeef0;
   --muted: #9ea3ae;
 
-  /* акцент по умолчанию — лайм из логотипа */
+  /* акцент по умолчанию - лайм из логотипа */
   --accent: #baf955;
   --accent-rgb: 186 249 85;
   --accent-deep: #5e9e00;
@@ -91,7 +91,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .brand img { width: 34px; height: 34px; border-radius: 10px; }
 .nav { display: flex; gap: 1.8rem; margin-inline-start: auto; color: var(--muted); font-size: .95rem; }
 .nav a { transition: color .25s; }
-.nav a:hover { color: var(--text); }
+.nav a:hover, .nav a.active { color: var(--text); }
 .header-tools { display: flex; align-items: center; gap: .6rem; }
 
 .lang { position: relative; }
@@ -162,8 +162,17 @@ h1.title .grad { color: var(--accent); }
 /* reveal (включается скриптом) */
 .js [data-reveal] { opacity: 0; transform: translateY(26px); }
 .js [data-hero] { opacity: 0; }
+.js [data-tw] { visibility: hidden; }
+.tw-c { opacity: 0; transition: opacity .12s; }
+.tw-c.on { opacity: 1; }
+.caret { display: inline-block; position: relative; width: 0; }
+.caret::after { content: ''; position: absolute; inset-inline-start: .05em; bottom: -.1em; width: .055em; height: .86em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+.caret.done::after { animation: blink 1s steps(1) 2, fade .4s 2s forwards; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes fade { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-reveal], .js [data-hero] { opacity: 1; transform: none; }
+  .js [data-tw] { visibility: visible; }
 }

@@ -2,7 +2,7 @@ import type ru from './ru';
 
 const en: typeof ru = {
   meta: {
-    title: 'SKIPI — a client for proxies and tunnels',
+    title: 'SKIPI - a client for proxies and tunnels',
     description:
       'SKIPI is an open-source client for proxies and tunnels: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Server chains, routing rules, Android, Windows, Linux, macOS.',
   },
@@ -28,13 +28,13 @@ const en: typeof ru = {
     extra: 'Also SOCKS5, HTTP and arbitrary Xray JSON configs.',
   },
   chains: {
-    title: 'Server after server, and a group does the choosing',
+    title: 'Server chains and automatic selection',
     lead: 'Servers can be chained: traffic passes through several nodes in a row. A group picks the server with the lowest latency on its own.',
     you: 'You',
     hop1: 'Server A',
     hop2: 'Server B',
     site: 'Site',
-    groupTitle: 'Group “Auto”',
+    groupTitle: 'Group "Auto"',
     groupNote: 'Picks by latency',
     unit: 'ms',
   },

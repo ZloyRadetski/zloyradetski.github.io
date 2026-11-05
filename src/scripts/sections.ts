@@ -77,7 +77,7 @@ $$('[data-spot]').forEach((grid) => {
     gsap.fromTo(el, { x: -el.offsetWidth }, {
       x: w, duration: 3.4, ease: 'none', onComplete: () => el.remove(),
     });
-    // в середине пути запрос «проходит» правило
+    // в середине пути запрос "проходит" правило
     gsap.delayedCall(1.5, () => {
       lis.forEach((li, i) => li.classList.toggle('hit', i === idx));
       el.classList.add(action);
@@ -161,4 +161,24 @@ $$('[data-spot]').forEach((grid) => {
   const os = /android/i.test(ua) ? 'android' : /windows/i.test(ua) ? 'windows' : /macintosh|mac os/i.test(ua) && !/iphone|ipad/i.test(ua) ? 'macos' : /linux|x11/i.test(ua) ? 'linux' : '';
   const card = os && $(`[data-os="${os}"]`, grid);
   if (card) { card.classList.add('reco'); card.dataset.badge = grid.dataset.reco ?? ''; }
+})();
+
+/* ── меню: подсветка текущего раздела ── */
+(() => {
+  const links = $$<HTMLAnchorElement>('.nav a[href^="#"]');
+  const targets = links.map((a) => $(a.getAttribute('href')!));
+  if (!links.length) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    let best = -1, bestTop = -Infinity;
+    targets.forEach((t, i) => {
+      if (!t) return;
+      const top = t.getBoundingClientRect().top;
+      if (top <= innerHeight * 0.45 && top > bestTop) { best = i; bestTop = top; }
+    });
+    links.forEach((a, i) => a.classList.toggle('active', i === best));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();

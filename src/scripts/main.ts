@@ -47,12 +47,43 @@ addEventListener('scroll', dim, { passive: true });
 dim();
 if (!reduced) setTimeout(() => net.burst(), 500);
 
-/* hero: текст и веер телефонов */
+/* hero: заголовок печатается по букве, остальное проявляется следом */
+function typeTitle(): number {
+  const lines = [...document.querySelectorAll<HTMLElement>('[data-tw]')];
+  const word = document.documentElement.lang === 'fa'; // персидские буквы соединяются, поэтому печатаем словами
+  const units: HTMLElement[] = [];
+  for (const el of lines) {
+    const text = el.textContent ?? '';
+    el.textContent = '';
+    const parts = word ? text.split(/(s+)/) : Array.from(text);
+    for (const p of parts) {
+      const s = document.createElement('span');
+      s.textContent = p;
+      if (/^s+$/.test(p)) { el.append(s); continue; }
+      s.className = 'tw-c';
+      el.append(s);
+      units.push(s);
+    }
+    el.style.visibility = 'visible';
+  }
+  const caret = document.createElement('i');
+  caret.className = 'caret';
+  const step = word ? 150 : 52;
+  units.forEach((u, i) => setTimeout(() => {
+    u.classList.add('on');
+    u.after(caret);
+    if (i === units.length - 1) caret.classList.add('done');
+  }, 350 + i * step));
+  setTimeout(() => caret.remove(), 350 + units.length * step + 2600);
+  return 350 + units.length * step;
+}
+
 if (!reduced) {
+  const done = typeTitle();
   gsap.fromTo(
     '#top [data-hero]',
-    { y: 30, opacity: 0 },
-    { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.1, delay: 0.1 },
+    { y: 24, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: Math.min(done, 1800) / 1000 - 0.2 },
   );
 } else {
   document.querySelectorAll<HTMLElement>('[data-hero]').forEach((el) => (el.style.opacity = '1'));

@@ -1,6 +1,6 @@
 /**
  * Живая сеть узлов для hero: дрейфующие узлы, связи по близости,
- * световые пакеты, реакция на курсор и «вспышка» при включении.
+ * световые пакеты, реакция на курсор и "вспышка" при включении.
  */
 interface Node { x: number; y: number; vx: number; vy: number; glow: number }
 interface Packet { a: number; b: number; t: number; speed: number }
@@ -28,7 +28,7 @@ export function createNetwork(canvas: HTMLCanvasElement, origin: () => { x: numb
   let energy = 0.25, target = 0.25;
   let rgb = accentRgb();
   let mx = -9999, my = -9999;
-  let ring = -1; // радиус вспышки, <0 — нет
+  let ring = -1; // радиус вспышки, <0 - нет
   let raf = 0, visible = true, last = performance.now();
   let linkDist = 150;
 
@@ -131,7 +131,7 @@ export function createNetwork(canvas: HTMLCanvasElement, origin: () => { x: numb
       ctx.fill();
     }
 
-    // пакеты — светящиеся точки с хвостом
+    // пакеты - светящиеся точки с хвостом
     for (const p of packets) {
       const A = nodes[p.a], B = nodes[p.b];
       const x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;

@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: 'SKIPI — клиент для прокси и туннелей',
+    title: 'SKIPI - клиент для прокси и туннелей',
     description:
-      'SKIPI — открытый клиент для прокси и туннелей: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Цепочки серверов, правила маршрутизации, Android, Windows, Linux, macOS.',
+      'SKIPI - открытый клиент для прокси и туннелей: VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Цепочки серверов, правила маршрутизации, Android, Windows, Linux, macOS.',
   },
   nav: { features: 'Возможности', protocols: 'Протоколы', themes: 'Темы', download: 'Скачать', source: 'Исходники' },
   hero: {
@@ -26,13 +26,13 @@ export default {
     extra: 'Также SOCKS5, HTTP и произвольные конфигурации Xray в JSON.',
   },
   chains: {
-    title: 'Сервер за сервером, а выбор за группой',
+    title: 'Цепочки серверов и автовыбор',
     lead: 'Серверы объединяются в цепочки: трафик проходит через несколько узлов подряд. Группа сама выбирает сервер с минимальной задержкой.',
     you: 'Ты',
     hop1: 'Сервер A',
     hop2: 'Сервер B',
     site: 'Сайт',
-    groupTitle: 'Группа «Авто»',
+    groupTitle: 'Группа "Авто"',
     groupNote: 'Выбирает по задержке',
     unit: 'мс',
   },
@@ -82,7 +82,7 @@ export default {
     },
     recommended: 'Для твоей системы',
     get: 'Скачать',
-    channels: 'Канал stable — проверенные версии. Канал nightly — предварительные сборки.',
+    channels: 'Канал stable - проверенные версии. Канал nightly - предварительные сборки.',
     releases: 'Все релизы на GitHub',
     telegram: 'Telegram-канал',
   },

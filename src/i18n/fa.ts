@@ -2,7 +2,7 @@ import type ru from './ru';
 
 const fa: typeof ru = {
   meta: {
-    title: 'SKIPI — کلاینت پراکسی و تونل',
+    title: 'SKIPI - کلاینت پراکسی و تونل',
     description:
       'SKIPI یک کلاینت متن‌باز برای پراکسی و تونل است: VLESS Reality، Hysteria 2، WireGuard و AmneziaWG. زنجیره سرورها، قوانین مسیریابی، اندروید، ویندوز، لینوکس و macOS.',
   },
@@ -28,13 +28,13 @@ const fa: typeof ru = {
     extra: 'همچنین SOCKS5، HTTP و پیکربندی‌های دلخواه Xray با JSON.',
   },
   chains: {
-    title: 'سرور پشت سرور، و انتخاب با گروه',
+    title: 'زنجیره سرورها و انتخاب خودکار',
     lead: 'سرورها را می‌توان زنجیره کرد: ترافیک پشت سر هم از چند گره می‌گذرد. گروه خودش سروری با کمترین تأخیر را انتخاب می‌کند.',
     you: 'شما',
     hop1: 'سرور A',
     hop2: 'سرور B',
     site: 'سایت',
-    groupTitle: 'گروه «خودکار»',
+    groupTitle: 'گروه "خودکار"',
     groupNote: 'انتخاب بر اساس تأخیر',
     unit: 'ms',
   },
