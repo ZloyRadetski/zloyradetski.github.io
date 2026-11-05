@@ -1,0 +1,35 @@
+---
+import { href, t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).showcase;
+const shots = ['main_classic_view', 'routing_rules', 'full_app_customization', 'about_program'];
+---
+
+<section id="showcase" class="section">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="kicker">{d.eyebrow}</span>
+      <h2>{d.title}</h2>
+    </header>
+
+    <div class="show">
+      <ol class="show-steps">
+        {d.steps.map((s, i) => (
+          <li class="step" data-i={i} data-reveal>
+            <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <div class="phone phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={s.title} loading="lazy" width="540" height="1205" /></div>
+          </li>
+        ))}
+      </ol>
+      <div class="show-sticky" aria-hidden="true">
+        <div class="phone" id="phone">
+          {shots.map((s, i) => (
+            <img src={href(`shots/${s}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

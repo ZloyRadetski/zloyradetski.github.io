@@ -1,0 +1,48 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).chains;
+const nodes = [d.you, d.hop1, d.hop2, d.site];
+---
+
+<section id="features" class="section">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="kicker">{d.eyebrow}</span>
+      <h2>{d.title}</h2>
+      <p class="sec-lead">{d.lead}</p>
+    </header>
+
+    <div class="chain" data-reveal>
+      {nodes.map((n, i) => (
+        <>
+          <div class="hop" data-i={i}>
+            <span class="hop-dot"></span>
+            <span class="hop-name">{n}</span>
+          </div>
+          {i < nodes.length - 1 && (
+            <div class="link" style={`--d:${i * 0.55}s`}>
+              <i class="pkt"></i><i class="pkt" style="animation-delay:calc(var(--d) + 1.1s)"></i>
+            </div>
+          )}
+        </>
+      ))}
+    </div>
+
+    <div class="group" data-reveal id="group" data-unit={d.unit}>
+      <div class="group-head">
+        <strong>{d.groupTitle}</strong>
+        <span>{d.groupNote}</span>
+      </div>
+      <ul class="group-list">
+        {['Amsterdam', 'Helsinki', 'Frankfurt'].map((c) => (
+          <li class="srv" data-city={c}>
+            <span class="srv-name">{c}</span>
+            <span class="srv-bar"><i></i></span>
+            <span class="srv-ms"><b>0</b> {d.unit}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

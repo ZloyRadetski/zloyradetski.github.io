@@ -1,0 +1,27 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).protocols;
+---
+
+<section id="protocols" class="section">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="kicker">{d.eyebrow}</span>
+      <h2>{d.title}</h2>
+      <p class="sec-lead">{d.lead}</p>
+    </header>
+    <div class="proto-grid" data-spot>
+      {d.items.map((p, i) => (
+        <article class="proto" data-reveal>
+          <span class="proto-n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.name}</h3>
+          <p>{p.note}</p>
+        </article>
+      ))}
+      <article class="proto proto-extra" data-reveal>
+        <p>{d.extra}</p>
+      </article>
+    </div>
+  </div>
+</section>

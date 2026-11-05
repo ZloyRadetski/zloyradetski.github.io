@@ -43,9 +43,15 @@ const hero = document.getElementById('top')!;
 const power = document.getElementById('power') as HTMLButtonElement;
 const label = document.getElementById('status-label')!;
 const net = createNetwork(document.getElementById('net') as HTMLCanvasElement, () => {
-  const hr = hero.getBoundingClientRect(), pr = power.getBoundingClientRect();
-  return { x: pr.left + pr.width / 2 - hr.left, y: pr.top + pr.height / 2 - hr.top };
+  const pr = power.getBoundingClientRect();
+  return { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 };
 });
+
+/* сеть остаётся фоном всей страницы, дальше от hero она тише */
+const netEl = document.getElementById('net') as HTMLCanvasElement;
+const dim = () => { netEl.style.opacity = String(Math.max(0.32, 1 - scrollY / (innerHeight * 0.85))); };
+addEventListener('scroll', dim, { passive: true });
+dim();
 
 let state: 'off' | 'connecting' | 'on' = 'off';
 let timer = 0;

@@ -1,0 +1,51 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).routing;
+const rules = [
+  ['DOMAIN-SUFFIX', 'lan', 'DIRECT'],
+  ['DOMAIN-KEYWORD', 'intranet', 'DIRECT'],
+  ['DOMAIN-SUFFIX', 'doubleclick.net', 'REJECT'],
+  ['DOMAIN-KEYWORD', 'tracker', 'REJECT'],
+  ['FINAL', '', 'PROXY'],
+];
+---
+
+<section id="routing" class="section">
+  <div class="wrap routing">
+    <div class="routing-copy">
+      <header class="sec-head" data-reveal>
+        <span class="kicker">{d.eyebrow}</span>
+        <h2>{d.title}</h2>
+        <p class="sec-lead">{d.lead}</p>
+      </header>
+      <ul class="ticks" data-reveal>
+        {d.points.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+
+    <div class="rt-demo" data-reveal dir="ltr" id="rt"
+      data-direct={d.lanes.DIRECT} data-proxy={d.lanes.PROXY} data-reject={d.lanes.REJECT}>
+      <div class="rt-panel">
+        <div class="rt-title">{d.rulesTitle}</div>
+        <ol class="rt-rules">
+          {rules.map(([k, v, a]) => (
+            <li data-action={a}>
+              <code>{k}{v && <>,<span class="rt-val">{v}</span></>},</code>
+              <em class={`act act-${a}`}>{a}</em>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="rt-panel">
+        <div class="rt-title">{d.trafficTitle}</div>
+        <div class="rt-flow" id="rt-flow" aria-hidden="true"></div>
+        <div class="rt-lanes">
+          <div class="lane lane-DIRECT"><b>{d.lanes.DIRECT}</b><span id="c-DIRECT">0</span></div>
+          <div class="lane lane-PROXY"><b>{d.lanes.PROXY}</b><span id="c-PROXY">0</span></div>
+          <div class="lane lane-REJECT"><b>{d.lanes.REJECT}</b><span id="c-REJECT">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

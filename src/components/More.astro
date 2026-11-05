@@ -1,0 +1,22 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).more;
+---
+
+<section id="more" class="section">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="kicker">{d.eyebrow}</span>
+      <h2>{d.title}</h2>
+    </header>
+    <div class="more-grid" data-spot>
+      {d.items.map((it) => (
+        <article class="more-card" data-reveal>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

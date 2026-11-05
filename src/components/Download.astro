@@ -1,0 +1,40 @@
+---
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).download;
+const REL = 'https://github.com/ZloyRadetski/skipi-box/releases/latest';
+const os = ['android', 'windows', 'linux', 'macos'] as const;
+const icons: Record<(typeof os)[number], string> = {
+  android: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  windows: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  linux: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  macos: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/>',
+};
+---
+
+<section id="download" class="section dl">
+  <div class="wrap">
+    <header class="sec-head center" data-reveal>
+      <span class="kicker">{d.eyebrow}</span>
+      <h2>{d.title}</h2>
+      <p class="sec-lead">{d.lead}</p>
+    </header>
+
+    <div class="dl-grid" id="dl-grid" data-reco={d.recommended}>
+      {os.map((k) => (
+        <a class="dl-card" data-os={k} href={REL} rel="noopener" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[k]} />
+          <h3>{d.platforms[k]}</h3>
+          <p>{d.notes[k]}</p>
+          <span class="dl-get">{d.get} <i aria-hidden="true">→</i></span>
+        </a>
+      ))}
+    </div>
+
+    <p class="dl-note" data-reveal>{d.channels}</p>
+    <div class="dl-links" data-reveal>
+      <a class="btn btn-ghost" href={REL} rel="noopener">{d.releases}</a>
+      <a class="btn btn-ghost" href="https://t.me/skipi_public" rel="noopener">{d.telegram}</a>
+    </div>
+  </div>
+</section>
