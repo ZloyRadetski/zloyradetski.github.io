@@ -1,0 +1,34 @@
+---
+import { LANGS, META, href, t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang);
+---
+
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="brand" href={href(`${lang}/`)} aria-label="SKIPI">
+      <img src={href('brand/icon.svg')} alt="" width="34" height="34" />
+      <span>SKIPI</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">{d.nav.features}</a>
+      <a href="#protocols">{d.nav.protocols}</a>
+      <a href="#themes">{d.nav.themes}</a>
+      <a href="#download">{d.nav.download}</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          {lang.toUpperCase()}
+        </button>
+        <div class="lang-menu" role="menu">
+          {LANGS.map((l) => (
+            <a href={href(`${l}/`)} hreflang={l} lang={l} role="menuitem" aria-current={l === lang}>{META[l].label}</a>
+          ))}
+        </div>
+      </div>
+      <a class="btn btn-primary" href="#download" style="padding:.55rem 1.1rem;font-size:.9rem">{d.nav.download}</a>
+    </div>
+  </div>
+</header>

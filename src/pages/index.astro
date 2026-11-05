@@ -1,0 +1,32 @@
+---
+import { href } from '../i18n';
+const fallback = href('en/');
+const base = href('');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SKIPI</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${fallback}`} />
+    <link rel="canonical" href={fallback} />
+    <script is:inline define:vars={{ base, fallback }}>
+      var saved = null;
+      try { saved = localStorage.getItem('skipi-lang'); } catch (e) {}
+      var langs = ['ru', 'en', 'zh', 'fa'];
+      var pick = saved && langs.indexOf(saved) > -1 ? saved : null;
+      if (!pick) {
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < list.length && !pick; i++) {
+          var code = String(list[i]).slice(0, 2).toLowerCase();
+          if (langs.indexOf(code) > -1) pick = code;
+        }
+      }
+      location.replace(pick ? base + pick + '/' : fallback);
+    </script>
+  </head>
+  <body style="background:#0b0c0e"></body>
+</html>
