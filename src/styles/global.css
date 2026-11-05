@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 760px) { .nav { display: none; } .header-tools { margin-inline-start: auto; } }
 
 /* ───────── Hero ───────── */
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 110px 0 70px; isolation: isolate; overflow: clip; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 110px 0 0; isolation: isolate; overflow: clip; }
 #net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
 .hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -128,9 +128,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     radial-gradient(90% 60% at 50% -10%, rgb(11 12 14 / .9), transparent 60%);
   transition: --glow .8s;
 }
-.hero[data-on='true'] { --glow: .14; }
 
-.hero-in { display: grid; justify-items: center; text-align: center; gap: 1.6rem; }
+.hero-in { margin-bottom: clamp(1.8rem, 5vh, 3rem); display: grid; justify-items: center; text-align: center; gap: 1.6rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .4rem .95rem; border: 1px solid var(--line); border-radius: 999px;
@@ -152,49 +151,26 @@ h1.title .grad {
 .lead { margin: 0; max-width: 40rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
 .cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 
-/* power */
-.power-zone { display: grid; justify-items: center; gap: 1rem; margin-block: .6rem; }
-.power {
-  --s: clamp(104px, 18vw, 132px);
-  position: relative; width: var(--s); height: var(--s); border-radius: 50%;
-  display: grid; place-items: center;
-  background: radial-gradient(circle at 35% 30%, var(--surface-2), var(--surface));
-  border: 1px solid var(--line);
-  color: var(--muted);
-  transition: transform .5s var(--ease), background .6s, color .5s, box-shadow .6s;
+/* веер телефонов */
+.fan {
+  position: relative; flex: none; margin-top: auto; width: min(100%, 1040px); margin-inline: auto;
+  height: clamp(240px, 40vh, 440px);
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 100%); mask-image: linear-gradient(#000 52%, transparent 100%);
 }
-.power:hover { transform: scale(1.05); }
-.power:active { transform: scale(.96); }
-.power svg { width: 42%; height: 42%; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; transition: filter .5s; }
-.power::before, .power::after {
-  content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; pointer-events: none;
+.fp {
+  --x: 0%; --y: 0px; --r: 0deg;
+  position: absolute; top: 0; left: 50%; width: clamp(150px, 23vw, 275px); aspect-ratio: 540 / 1205;
+  border-radius: 34px; overflow: hidden; border: 7px solid #1c1d21; background: #000;
+  transform: translate(calc(-50% + var(--x) + var(--mx, 0px)), calc(var(--y) + var(--my, 0px) + var(--sc, 0px))) rotate(var(--r));
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 40px 90px -20px rgb(0 0 0 / .85), 0 0 80px -10px rgb(var(--accent-rgb) / .22);
+  animation: rise 1.3s var(--ease) both; animation-delay: var(--d, 0s);
 }
-.hero[data-state='connecting'] .power { color: var(--accent); box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / .5), 0 0 40px rgb(var(--accent-rgb) / .3); }
-.hero[data-state='connecting'] .power::before { animation: ring 1.2s var(--ease) infinite; }
-.hero[data-state='on'] .power {
-  background: radial-gradient(circle at 35% 30%, var(--accent), var(--accent-deep));
-  color: var(--on-accent); border-color: transparent;
-  box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / .1), 0 0 80px rgb(var(--accent-rgb) / .55);
-}
-.hero[data-state='on'] .power::before { animation: ring 3.2s var(--ease) infinite; }
-.hero[data-state='on'] .power::after  { animation: ring 3.2s var(--ease) 1.6s infinite; }
-@keyframes ring { 0% { transform: scale(.85); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
-
-.status { min-height: 3.2rem; display: grid; justify-items: center; gap: .55rem; }
-.status-label { font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; transition: color .4s; }
-.hero[data-state='on'] .status-label { color: var(--accent); }
-.status-hint { font-size: .85rem; color: var(--muted); }
-.chips { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s var(--ease); pointer-events: none; position: absolute; }
-.hero[data-state='on'] .chips { opacity: 1; transform: none; position: static; }
-.hero[data-state='on'] .status-hint { display: none; }
-.chip { padding: .3rem .75rem; border-radius: 999px; font-size: .78rem; border: 1px solid rgb(var(--accent-rgb) / .35); color: var(--accent); background: rgb(var(--accent-rgb) / .08); font-variant-numeric: tabular-nums; }
-
-/* stats */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 2.2rem; width: min(100%, 760px); background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.stat { background: rgb(16 17 20 / .8); backdrop-filter: blur(10px); padding: 1.1rem .6rem; text-align: center; }
-.stat b { display: block; font-size: 1.5rem; letter-spacing: -.03em; }
-.stat span { font-size: .8rem; color: var(--muted); }
-@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.fp img { width: 100%; height: 100%; object-fit: cover; }
+.fp-c { z-index: 3; --d: .25s; }
+.fp-l { z-index: 2; --x: -84%; --y: 34px; --r: -7deg; --d: .45s; }
+.fp-r { z-index: 2; --x: 84%; --y: 34px; --r: 7deg; --d: .55s; }
+@keyframes rise { from { opacity: 0; translate: 0 150px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 640px) { .fp { width: 38vw; border-width: 5px; border-radius: 24px; } .fp-l { --x: -66%; } .fp-r { --x: 66%; } }
 
 /* ───────── Download / footer (временные блоки этапа 1) ───────── */
 .section { padding: clamp(4rem, 10vw, 8rem) 0; }
@@ -206,8 +182,9 @@ h1.title .grad {
 
 /* reveal (включается скриптом) */
 .js [data-reveal] { opacity: 0; transform: translateY(26px); }
+.js [data-hero] { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal], .js [data-hero] { opacity: 1; transform: none; }
 }

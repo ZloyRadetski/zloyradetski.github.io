@@ -100,24 +100,42 @@ $$('[data-spot]').forEach((grid) => {
   });
 })();
 
-/* ── скриншоты: активный шаг ── */
+/* ── липкий телефон: шаг → скриншот ── */
 (() => {
   const steps = $$('.step');
   const imgs = $$('#phone img');
+  const dots = $$('.dots i');
+  const phone = $('#phone');
   if (!steps.length) return;
+  let cur = -1;
+  const activate = (i: number) => {
+    if (i === cur) return;
+    cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    if (phone && !reduced) { phone.classList.remove('swap'); void phone.offsetWidth; phone.classList.add('swap'); }
+  };
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const i = Number((e.target as HTMLElement).dataset.i);
-        steps.forEach((s, k) => s.classList.toggle('on', k === i));
-        imgs.forEach((im, k) => im.classList.toggle('on', k === i));
-      }
+      for (const e of entries) if (e.isIntersecting) activate(Number((e.target as HTMLElement).dataset.i));
     },
-    { rootMargin: '-45% 0px -45% 0px' },
+    { rootMargin: '-40% 0px -40% 0px' },
   );
   steps.forEach((s) => io.observe(s));
-  steps[0].classList.add('on');
+  activate(0);
+
+  // лёгкий наклон телефона за курсором
+  const wrap = $('#phone-wrap');
+  if (wrap && !reduced) {
+    addEventListener('pointermove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      wrap.style.setProperty('--ry', `${dx * 14}deg`);
+      wrap.style.setProperty('--rx', `${-dy * 10}deg`);
+    }, { passive: true });
+  }
 })();
 
 /* ── темы ── */

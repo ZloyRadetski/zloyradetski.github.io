@@ -1,39 +1,25 @@
 ---
-import { t, type Lang } from '../i18n';
+import { href, t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang);
 const [l1, l2] = d.hero.title.split('\n');
+const shot = (n: string) => href(`shots/${n}.jpg`);
 ---
 
-<section class="hero" id="top" data-state="off" data-on="false"
-  data-l-off={d.hero.off} data-l-on={d.hero.on} data-l-connecting={d.hero.connecting}>
+<section class="hero" id="top">
   <div class="wrap hero-in">
-    <span class="eyebrow" data-reveal>{d.hero.eyebrow}</span>
-    <h1 class="title" data-reveal>{l1}<br /><span class="grad">{l2}</span></h1>
-    <p class="lead" data-reveal>{d.hero.lead}</p>
-
-    <div class="power-zone" data-reveal>
-      <button class="power" id="power" type="button" aria-pressed="false" aria-label="Connect">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
-      </button>
-      <div class="status" aria-live="polite">
-        <span class="status-label" id="status-label">{d.hero.off}</span>
-        <span class="status-hint">{d.hero.hint}</span>
-        <div class="chips">
-          <span class="chip">{d.hero.chipProto}</span>
-          <span class="chip">{d.hero.chipPing}</span>
-          <span class="chip">{d.hero.chipRoute}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta" data-reveal>
+    <span class="eyebrow" data-hero>{d.hero.eyebrow}</span>
+    <h1 class="title" data-hero>{l1}<br /><span class="grad">{l2}</span></h1>
+    <p class="lead" data-hero>{d.hero.lead}</p>
+    <div class="cta" data-hero>
       <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
-      <a class="btn btn-ghost" href="#features">{d.hero.ctaSecondary}</a>
+      <a class="btn btn-ghost" href="#showcase">{d.hero.ctaSecondary}</a>
     </div>
+  </div>
 
-    <div class="stats" data-reveal>
-      {d.stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
-    </div>
+  <div class="fan" id="fan" aria-hidden="true">
+    <div class="fp fp-l" data-depth="0.5"><img src={shot('routing_rules')} alt="" width="540" height="1205" /></div>
+    <div class="fp fp-r" data-depth="0.5"><img src={shot('full_app_customization')} alt="" width="540" height="1205" /></div>
+    <div class="fp fp-c" data-depth="1"><img src={shot('main_classic_view')} alt="" width="540" height="1205" /></div>
   </div>
 </section>

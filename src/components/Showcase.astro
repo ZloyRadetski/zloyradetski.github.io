@@ -1,33 +1,102 @@
 ---
 import { href, t, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
-const d = t(lang).showcase;
+const d = t(lang);
+const s = d.showcase;
 const shots = ['main_classic_view', 'routing_rules', 'full_app_customization', 'about_program'];
+const REL = 'https://github.com/ZloyRadetski/skipi-box/releases/latest';
+const rules = [
+  ['DOMAIN-SUFFIX', 'lan', 'DIRECT'],
+  ['DOMAIN-KEYWORD', 'intranet', 'DIRECT'],
+  ['DOMAIN-SUFFIX', 'doubleclick.net', 'REJECT'],
+  ['DOMAIN-KEYWORD', 'tracker', 'REJECT'],
+  ['FINAL', '', 'PROXY'],
+];
+const swatches: [keyof typeof d.themes.names, string][] = [
+  ['lime', '#baf955'], ['emerald', '#2ee59d'], ['cyber', '#00e5ff'],
+  ['nordic', '#88c0d0'], ['sunset', '#ff7a45'], ['stealth', '#b4b4b4'],
+];
+const ids = ['servers', 'routing', 'themes', 'about'];
 ---
 
-<section id="showcase" class="section">
+<section id="showcase" class="section story">
   <div class="wrap">
     <header class="sec-head" data-reveal>
-      <span class="kicker">{d.eyebrow}</span>
-      <h2>{d.title}</h2>
+      <span class="kicker">{s.eyebrow}</span>
+      <h2>{s.title}</h2>
     </header>
 
     <div class="show">
       <ol class="show-steps">
-        {d.steps.map((s, i) => (
-          <li class="step" data-i={i} data-reveal>
+        {s.steps.map((st, i) => (
+          <li class="step" id={ids[i]} data-i={i}>
             <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-            <div class="phone phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={s.title} loading="lazy" width="540" height="1205" /></div>
+            <h3>{st.title}</h3>
+            <p>{st.text}</p>
+
+            {i === 0 && (
+              <ul class="tags">{s.tags.map((tg) => <li>{tg}</li>)}</ul>
+            )}
+
+            {i === 1 && (
+              <>
+                <div class="rt-demo" dir="ltr" id="rt"
+                  data-direct={d.routing.lanes.DIRECT} data-proxy={d.routing.lanes.PROXY} data-reject={d.routing.lanes.REJECT}>
+                  <div class="rt-panel">
+                    <div class="rt-title">{d.routing.rulesTitle}</div>
+                    <ol class="rt-rules">
+                      {rules.map(([k, v, a]) => (
+                        <li data-action={a}>
+                          <code>{k}{v && <>,<span class="rt-val">{v}</span></>}</code>
+                          <em class={`act act-${a}`}>{a}</em>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div class="rt-panel">
+                    <div class="rt-title">{d.routing.trafficTitle}</div>
+                    <div class="rt-flow" id="rt-flow" aria-hidden="true"></div>
+                    <div class="rt-lanes">
+                      <div class="lane lane-DIRECT"><b>{d.routing.lanes.DIRECT}</b><span id="c-DIRECT">0</span></div>
+                      <div class="lane lane-PROXY"><b>{d.routing.lanes.PROXY}</b><span id="c-PROXY">0</span></div>
+                      <div class="lane lane-REJECT"><b>{d.routing.lanes.REJECT}</b><span id="c-REJECT">0</span></div>
+                    </div>
+                  </div>
+                </div>
+                <ul class="ticks">{d.routing.points.map((p) => <li>{p}</li>)}</ul>
+              </>
+            )}
+
+            {i === 2 && (
+              <div class="swatches" role="radiogroup">
+                {swatches.map(([k, c]) => (
+                  <button class="sw" role="radio" aria-checked={k === 'lime'} data-theme-pick={k} style={`--c:${c}`}>
+                    <i></i><span>{d.themes.names[k]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {i === 3 && (
+              <div class="step-cta">
+                <a class="btn btn-primary" href="#download">{d.hero.ctaPrimary}</a>
+                <a class="btn btn-ghost" href="https://github.com/ZloyRadetski/skipi-box" rel="noopener">{d.nav.source}</a>
+              </div>
+            )}
+
+            <div class="phone phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={st.title} loading="lazy" width="540" height="1205" /></div>
           </li>
         ))}
       </ol>
+
       <div class="show-sticky" aria-hidden="true">
-        <div class="phone" id="phone">
-          {shots.map((s, i) => (
-            <img src={href(`shots/${s}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
-          ))}
+        <div class="phone-wrap" id="phone-wrap">
+          <div class="phone" id="phone">
+            {shots.map((sh, i) => (
+              <img src={href(`shots/${sh}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
+            ))}
+          </div>
+          <div class="dots">{shots.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : ''}></i>)}</div>
         </div>
       </div>
     </div>

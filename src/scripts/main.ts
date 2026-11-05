@@ -38,46 +38,39 @@ langBtn.addEventListener('click', (e) => {
 document.addEventListener('click', () => { lang.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') lang.classList.remove('open'); });
 
-/* hero: сеть + кнопка питания */
-const hero = document.getElementById('top')!;
-const power = document.getElementById('power') as HTMLButtonElement;
-const label = document.getElementById('status-label')!;
-const net = createNetwork(document.getElementById('net') as HTMLCanvasElement, () => {
-  const pr = power.getBoundingClientRect();
-  return { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 };
-});
-
-/* сеть остаётся фоном всей страницы, дальше от hero она тише */
+/* фон: сеть узлов на всю страницу, дальше от hero она тише */
 const netEl = document.getElementById('net') as HTMLCanvasElement;
-const dim = () => { netEl.style.opacity = String(Math.max(0.32, 1 - scrollY / (innerHeight * 0.85))); };
+const net = createNetwork(netEl, () => ({ x: innerWidth / 2, y: innerHeight * 0.38 }));
+net.setEnergy(0.7);
+const dim = () => { netEl.style.opacity = String(Math.max(0.3, 1 - scrollY / (innerHeight * 0.9))); };
 addEventListener('scroll', dim, { passive: true });
 dim();
+if (!reduced) setTimeout(() => net.burst(), 500);
 
-let state: 'off' | 'connecting' | 'on' = 'off';
-let timer = 0;
-function setState(s: typeof state) {
-  state = s;
-  hero.dataset.state = s;
-  hero.dataset.on = String(s === 'on');
-  power.setAttribute('aria-pressed', String(s === 'on'));
-  label.textContent = hero.dataset[s === 'off' ? 'lOff' : s === 'on' ? 'lOn' : 'lConnecting'] ?? '';
-  net.setEnergy(s === 'on' ? 1 : s === 'connecting' ? 0.6 : 0.25);
-}
-power.addEventListener('click', () => {
-  clearTimeout(timer);
-  if (state === 'off') {
-    setState('connecting');
-    timer = window.setTimeout(() => { setState('on'); net.burst(); }, 1100);
-  } else {
-    setState('off');
-  }
-});
-
-/* появление hero */
+/* hero: текст и веер телефонов */
 if (!reduced) {
   gsap.fromTo(
-    '#top [data-reveal]',
+    '#top [data-hero]',
     { y: 30, opacity: 0 },
-    { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.1 },
+    { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.1, delay: 0.1 },
   );
+  const fps = [...document.querySelectorAll<HTMLElement>('.fp')];
+  // телефоны слегка следят за курсором
+  addEventListener('pointermove', (e) => {
+    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+    for (const p of fps) {
+      const k = Number(p.dataset.depth ?? 1);
+      p.style.setProperty('--mx', `${nx * -26 * k}px`);
+      p.style.setProperty('--my', `${ny * -14 * k}px`);
+    }
+  }, { passive: true });
+  // при прокрутке боковые телефоны уходят вверх быстрее центрального
+  gsap.set(fps, { '--sc': '0px' });
+  gsap.to(fps, {
+    '--sc': (i: number, el: HTMLElement) => (el.classList.contains('fp-c') ? -70 : -150) + 'px',
+    ease: 'none',
+    scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 },
+  });
+} else {
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((el) => (el.style.opacity = '1'));
 }
