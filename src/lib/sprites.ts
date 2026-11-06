@@ -170,7 +170,7 @@ export const ARROW: string[] = [
 export const DEVICES: Record<string, string[]> = {
   android: [
     '...KKKKKK...',
-    '..KKKKKKKK..',
+    '..KK....KK..',
     '..K......K..',
     '..K......K..',
     '..K......K..',
@@ -178,7 +178,7 @@ export const DEVICES: Record<string, string[]> = {
     '..K......K..',
     '..K......K..',
     '..K......K..',
-    '..K..KK..K..',
+    '..K......K..',
     '..KKKKKKKK..',
     '............',
   ],
@@ -248,8 +248,8 @@ export const HOW: Record<string, string[]> = {
     '.KK......KK.',
     'KK..KKKK..KK',
     'K..K....K..K',
-    'K.K..KK..K.K',
-    'K.K..KK..K.K',
+    'K.K......K.K',
+    'K.K......K.K',
     'K.K......K.K',
     'KKK......KKK',
     '............',

@@ -1,22 +1,27 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 
-/* ── появление блоков при прокрутке ── */
-const reveal = $$('[data-reveal]');
-if (reduced) {
-  reveal.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
-} else if (reveal.length) {
-  ScrollTrigger.batch(reveal, {
-    start: 'top 90%',
-    once: true,
-    onEnter: (els) => gsap.fromTo(els, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.07 }),
-  });
-}
+/* ── появление блоков при прокрутке (IntersectionObserver + CSS-переход) ── */
+(() => {
+  const els = $$('[data-reveal]');
+  if (!els.length) return;
+  if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(
+    (entries) => {
+      let n = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        el.style.transitionDelay = `${n++ * 70}ms`;
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  els.forEach((e) => io.observe(e));
+})();
 
 /* ── демо маршрутизации ── */
 (() => {
@@ -40,28 +45,31 @@ if (reduced) {
     el.textContent = d;
     el.style.top = `${4 + Math.floor(Math.random() * 3) * 32}px`;
     flow!.appendChild(el);
-    const w = flow!.clientWidth;
-    gsap.fromTo(el, { x: -el.offsetWidth }, { x: w, duration: 3.4, ease: 'none', onComplete: () => el.remove() });
-    gsap.delayedCall(1.5, () => {
+    // Web Animations API: анимация идёт на композиторе, без покадрового JS
+    const anim = el.animate(
+      [{ transform: `translateX(${-el.offsetWidth}px)` }, { transform: `translateX(${flow!.clientWidth}px)` }],
+      { duration: 3400, easing: 'linear' },
+    );
+    anim.onfinish = () => el.remove();
+    setTimeout(() => {
       lis.forEach((li, i) => li.classList.toggle('hit', i === idx));
       el.classList.add(action);
       counts[action]++;
       const c = $(`#c-${action}`)!;
       c.textContent = String(counts[action]);
-      c.parentElement!.classList.remove('pulse');
-      void (c.parentElement as HTMLElement).offsetWidth;
-      c.parentElement!.classList.add('pulse');
-    });
+      const lane = c.parentElement as HTMLElement;
+      lane.classList.remove('pulse');
+      void lane.offsetWidth;
+      lane.classList.add('pulse');
+    }, 1500);
   }
 
   if (reduced) { lis[4]?.classList.add('hit'); return; }
-  ScrollTrigger.create({
-    trigger: root, start: 'top 90%', end: 'bottom 5%',
-    onToggle: (self) => {
-      clearInterval(timer);
-      if (self.isActive) { spawn(); timer = window.setInterval(spawn, 900); }
-    },
-  });
+  // работает только пока демо на экране
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting) { spawn(); timer = window.setInterval(spawn, 900); }
+  }, { threshold: 0.15 }).observe(root);
 })();
 
 /* ── липкий телефон: шаг -> скриншот ── */

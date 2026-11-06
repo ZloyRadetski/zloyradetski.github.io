@@ -10,7 +10,7 @@ const sparks = [
 ];
 ---
 
-<section class="hero b-ink" id="top">
+<section class="hero b-ink" id="top" data-anim>
   {sparks.map(([x, y], i) => <Pixel rows={SPARK} class="spark" style={`left:${x}%;top:${y}%;animation-delay:${(i * 0.37).toFixed(2)}s`} />)}
   <div class="wrap hero-body">
     <h1 class="logo" aria-label={`SKIPI. ${l1} ${l2}`}><span data-scramble aria-hidden="true">SKIPI</span></h1>

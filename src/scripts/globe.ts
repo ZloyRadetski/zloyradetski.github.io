@@ -69,10 +69,36 @@ function toVec(lat: number, lon: number): [number, number, number] {
   return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
 }
 
+
+// Текстура планеты (равнопромежуточная) считается один раз.
+// В каждом кадре остаётся только поиск по таблице, поэтому вращение почти ничего не стоит.
+const TW = 256, TH = 128;
+const PAL_LIST: Rgb[] = [PAL.deep, PAL.ocean, PAL.shallow, PAL.sand, PAL.grass, PAL.forest, PAL.hill, PAL.cloud];
+function buildTexture(): Uint8Array {
+  const tex = new Uint8Array(TW * TH);
+  for (let j = 0; j < TH; j++) {
+    const phi = ((j + 0.5) / TH - 0.5) * Math.PI;
+    const cp = Math.cos(phi), sp = Math.sin(phi);
+    for (let i = 0; i < TW; i++) {
+      const lam = ((i + 0.5) / TW) * Math.PI * 2;
+      const x = cp * Math.sin(lam), y = sp, z = cp * Math.cos(lam);
+      const h = fbm(x * 2.4 + 5, y * 2.4 + 5, z * 2.4 + 5);
+      const cl = fbm(x * 3.1 + 40, y * 3.1 + 12, z * 3.1 + 77);
+      let k = 6;
+      if (h < 0.4) k = 0; else if (h < 0.5) k = 1; else if (h < 0.54) k = 2; else if (h < 0.57) k = 3;
+      else if (h < 0.64) k = 4; else if (h < 0.72) k = 5;
+      if (cl > 0.6) k = 7;
+      tex[j * TW + i] = k;
+    }
+  }
+  return tex;
+}
+
 export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => void {
   canvas.width = N;
   canvas.height = N;
   const ctx = canvas.getContext('2d')!;
+  const tex = buildTexture();
   const img = ctx.createImageData(N, N);
   const data = img.data;
 
@@ -92,13 +118,20 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
     return el;
   });
 
-  const px: { i: number; nx: number; ny: number; nz: number; edge: boolean }[] = [];
+  const px: { i: number; nx: number; ny: number; nz: number; edge: boolean; u0: number; row: number; k: number }[] = [];
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
       const dx = (x + 0.5 - C) / R, dy = -(y + 0.5 - C) / R;
       const d2 = dx * dx + dy * dy;
       if (d2 > 1) continue;
-      px.push({ i: (y * N + x) * 4, nx: dx, ny: dy, nz: Math.sqrt(1 - d2), edge: d2 > 0.93 });
+      const nz = Math.sqrt(1 - d2);
+      const light = dx * -0.45 + dy * 0.5 + nz * 0.75;
+      px.push({
+        i: (y * N + x) * 4, nx: dx, ny: dy, nz, edge: d2 > 0.93,
+        u0: Math.atan2(dx, nz) / (Math.PI * 2),
+        row: Math.min(TH - 1, Math.max(0, Math.floor((Math.asin(dy) / Math.PI + 0.5) * TH))),
+        k: light > 0.45 ? 1 : light > 0.1 ? 0.78 : 0.55, // три ступени света, не зависит от вращения
+      });
     }
   }
 
@@ -134,24 +167,12 @@ export function startGlobe(canvas: HTMLCanvasElement, reduced: boolean): () => v
     const cr = Math.cos(rot), sr = Math.sin(rot);
     data.fill(0);
 
+    const shift = rot / (Math.PI * 2);
     for (const p of px) {
-      const x = p.nx * cr - p.nz * sr;
-      const z = p.nx * sr + p.nz * cr;
-      const y = p.ny;
-      const h = fbm(x * 2.4 + 5, y * 2.4 + 5, z * 2.4 + 5);
-      const cl = fbm(x * 3.1 + 40, y * 3.1 + 12, z * 3.1 + 77);
-      let c: Rgb;
-      if (h < 0.4) c = PAL.deep;
-      else if (h < 0.5) c = PAL.ocean;
-      else if (h < 0.54) c = PAL.shallow;
-      else if (h < 0.57) c = PAL.sand;
-      else if (h < 0.64) c = PAL.grass;
-      else if (h < 0.72) c = PAL.forest;
-      else c = PAL.hill;
-      if (cl > 0.6) c = PAL.cloud;
-      const light = p.nx * -0.45 + p.ny * 0.5 + p.nz * 0.75;
-      const k = light > 0.45 ? 1 : light > 0.1 ? 0.78 : 0.55;
-      if (p.edge) c = PAL.rim;
+      let u = p.u0 - shift;
+      u -= Math.floor(u);
+      const c = p.edge ? PAL.rim : PAL_LIST[tex[p.row * TW + ((u * TW) | 0)]];
+      const k = p.k;
       data[p.i] = c[0] * k; data[p.i + 1] = c[1] * k; data[p.i + 2] = c[2] * k; data[p.i + 3] = 255;
     }
 

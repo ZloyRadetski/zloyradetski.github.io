@@ -16,14 +16,14 @@ export function startTrail(): void {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, {
-    position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '200', pointerEvents: 'none',
+    position: 'fixed', inset: '0', width: '100%', height: '100%', zIndex: '200', pointerEvents: 'none', imageRendering: 'pixelated',
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d')!;
   let dpr = 1;
 
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1; // квадраты 12 px и так крупные: лишние точки ретина-экрана только съедают память
     canvas.width = Math.round(innerWidth * dpr);
     canvas.height = Math.round(innerHeight * dpr);
   };

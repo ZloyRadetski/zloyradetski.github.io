@@ -1,28 +1,8 @@
-import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initScramble } from './scramble';
 import { startGlobe } from './globe';
 import { startTrail } from './trail';
 
-gsap.registerPlugin(ScrollTrigger);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-/* плавный скролл только с мышью: на телефоне работает родной скролл */
-if (!reduced && finePointer) {
-  const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.95 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href')!;
-      const el = id.length > 1 ? document.querySelector<HTMLElement>(id) : null;
-      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70, duration: 1.2 }); }
-    }),
-  );
-}
 
 /* шапка */
 const header = document.getElementById('header')!;
@@ -54,11 +34,21 @@ if (!reduced) startTrail();
 const globe = document.getElementById('globe') as HTMLCanvasElement | null;
 if (globe) startGlobe(globe, reduced);
 
-/* hero: остальное проявляется после заголовка */
-if (document.getElementById('top')) {
-  if (reduced) {
-    document.querySelectorAll<HTMLElement>('[data-hero]').forEach((el) => (el.style.opacity = '1'));
-  } else {
-    gsap.fromTo('#top [data-hero]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.12, delay: 0.9 });
+/* бесконечные CSS-анимации идут только в видимых секциях */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) (e.target as HTMLElement).classList.toggle('off', !e.isIntersecting);
+  }, { rootMargin: '80px' });
+  document.querySelectorAll('[data-anim]').forEach((el) => io.observe(el));
+}
+
+/* hero: остальное проявляется после заголовка (CSS-переходы вместо библиотеки анимаций) */
+const hero = document.getElementById('top');
+if (hero) {
+  const items = [...hero.querySelectorAll<HTMLElement>('[data-hero]')];
+  if (reduced) items.forEach((el) => el.classList.add('in'));
+  else {
+    items.forEach((el, i) => (el.style.transitionDelay = `${i * 120}ms`));
+    setTimeout(() => items.forEach((el) => el.classList.add('in')), 900);
   }
 }

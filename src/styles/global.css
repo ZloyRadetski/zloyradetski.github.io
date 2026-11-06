@@ -1,5 +1,6 @@
-@import '@fontsource/press-start-2p';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/press-start-2p/latin-400.css';
+@import '@fontsource/press-start-2p/cyrillic-400.css';
+@import './fonts.css';
 @import './sections.css';
 @import './docs.css';
 
@@ -34,9 +35,9 @@
 
 /* ───────── База ───────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--ink); color-scheme: dark; scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html { background: var(--ink); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: 70px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -166,9 +167,12 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
   .gl { font-size: .4rem; }
 }
 
+/* анимации секции стоят на паузе, пока её не видно */
+[data-anim].off *, [data-anim].off *::before, [data-anim].off *::after { animation-play-state: paused !important; }
+
 /* ───────── Общее ───────── */
-.js [data-hero] { opacity: 0; }
-.js [data-reveal] { opacity: 0; transform: translateY(18px); }
+.js [data-hero], .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s steps(6), transform .6s steps(6); }
+.js [data-hero].in, .js [data-reveal].in { opacity: 1; transform: none; }
 .footer { background: var(--ink); border-top: 4px solid var(--lime); padding: 2.2rem 0 2.6rem; color: var(--muted); font-size: .8rem; }
 .footer-in { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; align-items: center; }
 .footer-links { display: flex; gap: .4rem 1.4rem; flex-wrap: wrap; font-family: var(--pix2); font-weight: 700; font-size: .78rem; text-transform: uppercase; }
@@ -177,5 +181,5 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .js [data-reveal], .js [data-hero], .js [data-scramble] { opacity: 1; transform: none; }
+  .js [data-reveal], .js [data-hero], .js [data-scramble] { opacity: 1; transform: none; transition: none; }
 }

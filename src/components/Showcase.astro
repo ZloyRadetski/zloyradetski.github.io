@@ -18,7 +18,7 @@ const ids = ['servers', 'routing', 'themes', 'about'];
 const cloudPal = { W: '#ffffff', b: '#cfe9f7' };
 ---
 
-<section id="showcase" class="band b-sky story" style={edgeStyle(53)}>
+<section id="showcase" data-anim class="band b-sky story" style={edgeStyle(53)}>
   <Pixel rows={CLOUD} palette={cloudPal} class="cloud" style="top:6%;left:0" />
   <Pixel rows={CLOUD} palette={cloudPal} class="cloud c2" style="top:42%;left:0" />
   <Pixel rows={CLOUD} palette={cloudPal} class="cloud c3" style="top:76%;left:0" />
@@ -73,7 +73,7 @@ const cloudPal = { W: '#ffffff', b: '#cfe9f7' };
               </div>
             )}
 
-            <div class="phone-inline"><img src={href(`shots/${shots[i]}.jpg`)} alt={st.title} loading="lazy" width="540" height="1205" /></div>
+            <div class="phone-inline"><img src={href(`shots/${shots[i]}.webp`)} alt={st.title} loading="lazy" width="640" height="1428" /></div>
           </li>
         ))}
       </ol>
@@ -83,7 +83,7 @@ const cloudPal = { W: '#ffffff', b: '#cfe9f7' };
           <div class="phone">
             <div class="scr">
               {shots.map((sh, i) => (
-                <img src={href(`shots/${sh}.jpg`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="540" height="1205" />
+                <img src={href(`shots/${sh}.webp`)} alt="" data-i={i} class={i === 0 ? 'on' : ''} loading="lazy" width="640" height="1428" />
               ))}
             </div>
           </div>
