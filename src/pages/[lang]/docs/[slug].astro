@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import DocsSide from '../../../components/DocsSide.astro';
+import { LANGS, href, t, type Lang } from '../../../i18n';
+import { docsFor } from '../../../lib/docs';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => docsFor(lang).map((p) => ({ params: { lang, slug: p.slug } })));
+}
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const d = t(lang).docs;
+const pages = docsFor(lang);
+const i = pages.findIndex((p) => p.slug === slug);
+const page = pages[i];
+const prev = pages[i - 1];
+const next = pages[i + 1];
+const { Content } = page;
+---
+
+<Base lang={lang} title={`${page.title} - ${d.title} SKIPI`} description={page.desc} path={`docs/${slug}/`}>
+  <Header lang={lang} page="docs" />
+  <main class="docs wrap">
+    <DocsSide lang={lang} current={slug} />
+    <article class="docs-main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={href(`${lang}/`)}>{d.home}</a><span aria-hidden="true">/</span>
+        <a href={href(`${lang}/docs/`)}>{d.title}</a><span aria-hidden="true">/</span>
+        <span>{page.title}</span>
+      </nav>
+      <h1>{page.title}</h1>
+      <p class="docs-lead">{page.desc}</p>
+      <div class="prose"><Content /></div>
+      <nav class="doc-pager" aria-label="Pager">
+        {prev ? <a href={href(`${lang}/docs/${prev.slug}/`)}><small>{d.prev}</small>{prev.title}</a> : <span />}
+        {next ? <a class="next" href={href(`${lang}/docs/${next.slug}/`)}><small>{d.next}</small>{next.title}</a> : <span />}
+      </nav>
+    </article>
+  </main>
+  <Footer lang={lang} />
+  <script>
+    import '../../../scripts/main';
+    import '../../../scripts/sections';
+  </script>
+</Base>

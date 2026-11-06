@@ -2,6 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
+import DocsSide from '../../../components/DocsSide.astro';
+import { docsFor } from '../../../lib/docs';
 import { LANGS, href, t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -9,24 +11,13 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.params as { lang: Lang };
 const d = t(lang).docs;
+const pages = docsFor(lang);
 ---
 
 <Base lang={lang} title={d.metaTitle} description={d.metaDesc} path="docs/">
   <Header lang={lang} page="docs" />
   <main class="docs wrap">
-    <details class="docs-side" open>
-      <summary>{d.menu}</summary>
-      <nav aria-label={d.menu}>
-        <a class="side-item active" href={href(`${lang}/docs/`)} aria-current="page">{d.overview}</a>
-        {d.sections.map((s) => <span class="side-item soon" aria-disabled="true">{s.title}</span>)}
-      </nav>
-    </details>
-    <script is:inline>
-      (function () {
-        var el = document.querySelector('.docs-side');
-        if (el && !matchMedia('(min-width: 861px)').matches) el.open = false;
-      })();
-    </script>
+    <DocsSide lang={lang} />
 
     <article class="docs-main">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -36,9 +27,16 @@ const d = t(lang).docs;
       <p class="docs-lead">{d.lead}</p>
 
       <div class="doc-cards">
+        {pages.map((p, i) => (
+          <a class="doc-card" href={href(`${lang}/docs/${p.slug}/`)}>
+            <span class="doc-n">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{p.title}</h2>
+            <p>{p.desc}</p>
+          </a>
+        ))}
         {d.sections.map((s, i) => (
           <div class="doc-card" aria-disabled="true">
-            <span class="doc-n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="doc-n">{String(pages.length + i + 1).padStart(2, '0')}</span>
             <h2>{s.title}</h2>
             <p>{s.text}</p>
             <em class="doc-soon">{d.soon}</em>

@@ -1,0 +1,24 @@
+---
+import { docsFor } from '../lib/docs';
+import { href, t, type Lang } from '../i18n';
+const { lang, current } = Astro.props as { lang: Lang; current?: string };
+const d = t(lang).docs;
+const pages = docsFor(lang);
+---
+
+<details class="docs-side" open>
+  <summary>{d.menu}</summary>
+  <nav aria-label={d.menu}>
+    <a class={`side-item${!current ? ' active' : ''}`} href={href(`${lang}/docs/`)} aria-current={!current ? 'page' : undefined}>{d.overview}</a>
+    {pages.map((p) => (
+      <a class={`side-item${current === p.slug ? ' active' : ''}`} href={href(`${lang}/docs/${p.slug}/`)} aria-current={current === p.slug ? 'page' : undefined}>{p.title}</a>
+    ))}
+    {d.sections.map((s) => <span class="side-item soon" aria-disabled="true">{s.title}</span>)}
+  </nav>
+</details>
+<script is:inline>
+  (function () {
+    var el = document.querySelector('.docs-side');
+    if (el && !matchMedia('(min-width: 861px)').matches) el.open = false;
+  })();
+</script>
