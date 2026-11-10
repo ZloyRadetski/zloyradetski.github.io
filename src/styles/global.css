@@ -228,3 +228,7 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
 [dir='rtl'] .dl-card:hover .dl-get i, [dir='rtl'] .how-arrow { animation-name: nudge-rtl; }
 @keyframes nudge-rtl { 50% { transform: translateX(-5px); } }
 [dir='rtl'] .bubble::before { box-shadow: 4px 0 0 0 var(--ink), 0 4px 0 0 var(--ink); }
+/* код и технические значения в RTL-тексте остаются слева направо и не ломают порядок слов вокруг */
+[dir='rtl'] .prose code, [dir='rtl'] .prose pre { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] .prose pre { text-align: left; }
+@media (min-width: 1100px) { [dir='rtl'] .lead { max-width: 29rem; } }
