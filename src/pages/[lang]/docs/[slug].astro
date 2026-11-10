@@ -20,7 +20,7 @@ const { Content } = page;
 ---
 
 <Base lang={lang} title={`${page.title} - ${d.title} SKIPI`} description={page.desc} path={`docs/${slug}/`}>
-  <Header lang={lang} page="docs" />
+  <Header lang={lang} page="docs" path={`docs/${slug}/`} />
   <main class="docs wrap">
     <DocsSide lang={lang} current={slug} />
     <article class="docs-main">

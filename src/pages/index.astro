@@ -1,6 +1,7 @@
 ---
-import { href } from '../i18n';
-const fallback = href('ru/');
+import { DEFAULT_LANG, LANGS, href } from '../i18n';
+// без JS остаётся язык по умолчанию; с JS - сохранённый выбор, затем язык браузера, затем английский
+const fallback = href(`${DEFAULT_LANG}/`);
 const base = href('');
 ---
 
@@ -11,12 +12,11 @@ const base = href('');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SKIPI</title>
     <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content={`0; url=${fallback}`} />
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
     <link rel="canonical" href={fallback} />
-    <script is:inline define:vars={{ base, fallback }}>
+    <script is:inline define:vars={{ base, fallback, langs: LANGS }}>
       var saved = null;
       try { saved = localStorage.getItem('skipi-lang'); } catch (e) {}
-      var langs = ['ru'];
       var pick = saved && langs.indexOf(saved) > -1 ? saved : null;
       if (!pick) {
         var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
@@ -25,7 +25,7 @@ const base = href('');
           if (langs.indexOf(code) > -1) pick = code;
         }
       }
-      location.replace(pick ? base + pick + '/' : fallback);
+      location.replace(pick ? base + pick + '/' : base + 'en/');
     </script>
   </head>
   <body style="background:#0b0c0e"></body>

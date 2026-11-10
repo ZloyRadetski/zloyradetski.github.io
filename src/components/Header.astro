@@ -1,7 +1,9 @@
 ---
+import LangSwitch from './LangSwitch.astro';
 import { href, t, type Lang } from '../i18n';
-interface Props { lang: Lang; page?: 'home' | 'docs' }
-const { lang, page = 'home' } = Astro.props;
+/** `path` - путь страницы внутри языка (например `docs/routing/`): переключатель ведёт на неё же. */
+interface Props { lang: Lang; page?: 'home' | 'docs'; path?: string }
+const { lang, page = 'home', path = '' } = Astro.props;
 const d = t(lang);
 const home = page === 'home' ? '' : href(`${lang}/`);
 const links = [
@@ -24,13 +26,15 @@ const links = [
       {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <div class="header-tools">
+      <span class="hide-m"><LangSwitch lang={lang} path={path} /></span>
       <a class="btn hide-m" href={`${home}#download`}>{d.nav.download}</a>
-      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><i></i><i></i></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label={d.nav.menu}><i></i><i></i></button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
     <div class="wrap">
       {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+      <LangSwitch lang={lang} path={path} full />
     </div>
   </nav>
 </header>

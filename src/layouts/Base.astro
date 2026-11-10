@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LANGS, META, href, t, type Lang } from '../i18n';
+import { DEFAULT_LANG, LANGS, META, href, t, type Lang } from '../i18n';
 
 interface Props { lang: Lang; title?: string; description?: string; path?: string }
 const { lang, title, description, path = '' } = Astro.props;
@@ -24,7 +24,7 @@ const ogImage = `${site}${href('shots/og.jpg')}`;
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${site}${href(`${l}/${path}`)}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${site}${href(`ru/${path}`)}`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}${href(`${DEFAULT_LANG}/${path}`)}`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />

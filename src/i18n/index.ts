@@ -6,14 +6,15 @@ import fa from './fa';
 export type Lang = 'ru' | 'en' | 'zh' | 'fa';
 export type Dict = typeof ru;
 
-/* пока только русский; остальные словари лежат рядом и вернутся позже */
-export const LANGS: Lang[] = ['ru'];
+/** Порядок здесь - порядок в переключателе языка. */
+export const LANGS: Lang[] = ['ru', 'en', 'zh', 'fa'];
+export const DEFAULT_LANG: Lang = 'ru';
 
-export const META: Record<Lang, { label: string; dir: 'ltr' | 'rtl'; locale: string }> = {
-  ru: { label: 'Русский', dir: 'ltr', locale: 'ru_RU' },
-  en: { label: 'English', dir: 'ltr', locale: 'en_US' },
-  zh: { label: '简体中文', dir: 'ltr', locale: 'zh_CN' },
-  fa: { label: 'فارسی', dir: 'rtl', locale: 'fa_IR' },
+export const META: Record<Lang, { label: string; short: string; dir: 'ltr' | 'rtl'; locale: string }> = {
+  ru: { label: 'Русский', short: 'RU', dir: 'ltr', locale: 'ru_RU' },
+  en: { label: 'English', short: 'EN', dir: 'ltr', locale: 'en_US' },
+  zh: { label: '简体中文', short: '中文', dir: 'ltr', locale: 'zh_CN' },
+  fa: { label: 'فارسی', short: 'فا', dir: 'rtl', locale: 'fa_IR' },
 };
 
 const dicts: Record<Lang, Dict> = { ru, en, zh, fa };

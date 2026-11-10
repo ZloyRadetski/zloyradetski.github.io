@@ -11,6 +11,8 @@ export default {
     download: 'скачать',
     docs: 'документация',
     source: 'исходники',
+    menu: 'Меню',
+    language: 'Язык',
   },
   hero: {
     title: 'Прокси-клиент с открытым кодом\nдля Android, Windows, Linux и macOS',
@@ -124,6 +126,7 @@ export default {
     releases: 'Все релизы на GitHub',
     telegram: 'Telegram-канал',
     tux: 'Исходники открыты. Заходите и проверяйте сами.',
+    tuxAlt: 'Пиксельный пингвин Тукс',
   },
   docs: {
     metaTitle: 'Документация SKIPI',

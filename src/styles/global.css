@@ -183,3 +183,48 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js [data-reveal], .js [data-hero], .js [data-scramble] { opacity: 1; transform: none; transition: none; }
 }
+
+/* ───────── Переключатель языка ───────── */
+.langs { display: flex; align-items: center; gap: .15rem; font-family: var(--pix2); font-weight: 700; font-size: .72rem; line-height: 1; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding-inline: .45rem; color: var(--muted); transition: color .1s steps(1); }
+.langs a:hover { color: var(--lime); }
+.langs a[aria-current='true'] { color: var(--ink); background: var(--lime); }
+.mnav .langs-full { flex-wrap: wrap; gap: .5rem; padding-top: 1.1rem; }
+.mnav .langs-full a { min-height: 44px; padding-inline: .9rem; border: 2px solid rgba(243, 240, 230, .25); font-size: .78rem; text-transform: none; }
+.mnav .langs-full a::before { content: none; }
+.mnav .langs-full a[aria-current='true'] { border-color: var(--lime); }
+@media (max-width: 1180px) { .langs a { min-width: 36px; padding-inline: .3rem; } }
+
+/* ───────── Языки ───────── */
+/* Персидский и китайский не имеют пиксельного шрифта: берём читаемые гарнитуры, латиница остаётся пиксельной. */
+:lang(fa) {
+  --mono: 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', ui-monospace, monospace;
+  --pix2: 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
+  --pix: 'Press Start 2P', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
+}
+:lang(zh) {
+  --cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif;
+  --mono: 'JetBrains Mono Variable', var(--cjk);
+  --pix2: 'JetBrains Mono Variable', var(--cjk);
+  --pix: 'Press Start 2P', var(--cjk);
+}
+/* межбуквенный интервал рвёт арабскую вязь; для китайского он не нужен */
+:lang(fa), :lang(fa) *, :lang(fa) *::before, :lang(fa) *::after,
+:lang(zh), :lang(zh) *, :lang(zh) *::before, :lang(zh) *::after { letter-spacing: 0 !important; }
+:lang(fa) body, :lang(zh) body { line-height: 1.8; }
+:lang(fa) .tagline, :lang(zh) .tagline { line-height: 2.2; text-transform: none; }
+:lang(fa) .tagline mark, :lang(zh) .tagline mark { line-height: 1.4; }
+:lang(fa) h2, :lang(fa) h3, :lang(zh) h2, :lang(zh) h3 { line-height: 1.7; }
+:lang(zh) .h2, :lang(zh) .step h3, :lang(fa) .h2, :lang(fa) .step h3 { font-weight: 700; }
+
+/* RTL: зеркалим то, что задано физическими координатами */
+[dir='rtl'] .mq { direction: ltr; }
+[dir='rtl'] .btn .btn-ico { transform: scaleX(-1); }
+[dir='rtl'] .doc-pager .next { text-align: start; }
+@media (min-width: 1100px) {
+  [dir='rtl'] .globe { left: calc(50% - var(--max) * .265); }
+}
+@media (max-width: 860px) { [dir='rtl'] .docs-side summary::after { transform: rotate(45deg); } }
+[dir='rtl'] .dl-card:hover .dl-get i, [dir='rtl'] .how-arrow { animation-name: nudge-rtl; }
+@keyframes nudge-rtl { 50% { transform: translateX(-5px); } }
+[dir='rtl'] .bubble::before { box-shadow: 4px 0 0 0 var(--ink), 0 4px 0 0 var(--ink); }

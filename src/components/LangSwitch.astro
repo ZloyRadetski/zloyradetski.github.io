@@ -1,0 +1,27 @@
+---
+import { LANGS, META, href, t, type Lang } from '../i18n';
+interface Props { lang: Lang; path?: string; full?: boolean }
+const { lang, path = '', full = false } = Astro.props;
+---
+
+<nav class={`langs${full ? ' langs-full' : ''}`} aria-label={t(lang).nav.language}>
+  {LANGS.map((l) => (
+    <a
+      href={href(`${l}/${path}`)}
+      hreflang={l}
+      lang={l}
+      data-lang={l}
+      aria-current={l === lang ? 'true' : undefined}
+      title={META[l].label}
+    >{full ? META[l].label : META[l].short}</a>
+  ))}
+</nav>
+
+<script>
+  // запоминаем выбор, чтобы корневая страница открывала этот язык
+  document.querySelectorAll<HTMLAnchorElement>('.langs a[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('skipi-lang', a.dataset.lang!); } catch (e) { /* без хранилища просто переходим */ }
+    }),
+  );
+</script>
