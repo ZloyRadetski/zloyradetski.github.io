@@ -34,7 +34,7 @@ Run the [site checker](../checker/). It shows whether your network blocks the si
 
 ## An update does not download
 
-Update checks and downloads go through the tunnel by default. If your server does not let you reach GitHub, turn off "Download updates through the proxy" under "Updates" and SKIPI will download directly. You can also download builds by hand from the [releases page](https://github.com/ZloyRadetski/skipi-box/releases).
+Update checks and downloads go through the tunnel by default. If your server does not let you reach GitHub, turn off "Download updates through the proxy" in the settings under "About project" → "Updates" and SKIPI will download directly. You can also download builds by hand from the [releases page](https://github.com/ZloyRadetski/skipi-box/releases).
 
 ## Local addresses do not open
 
@@ -42,7 +42,7 @@ Put `GEOIP,private,DIRECT` at the top of the rules.
 
 ## A group picks the wrong server
 
-All automatic groups share one health check: the first `url` given and the shortest `interval`. `url-test` and `least-load` use at most the 16 fastest servers. See [Configs](../configs/).
+All automatic groups share one health check: the first `url` given and the shortest `interval`. `url-test`, `fallback` and `least-load` use at most the 16 fastest servers. See [Configs](../configs/).
 
 ## The browser asks for a proxy password
 

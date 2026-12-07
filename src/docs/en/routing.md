@@ -126,11 +126,13 @@ Members are the names of servers from your subscriptions and manual servers. Gro
 
 ## Switched-off rules
 
-A rule can be switched off in the table without deleting it. It stays in place with the `skipi-disabled` option:
+A rule can be switched off in the table without deleting it. It stays in place but becomes a comment marked `skipi-disabled`, so other clients do not apply it either:
 
 ```
-GEOSITE,youtube,PROXY,skipi-disabled
+# skipi-disabled: GEOSITE,youtube,PROXY
 ```
+
+Version 0.5.2 and earlier write a switched-off rule as an option after the policy: `GEOSITE,youtube,PROXY,skipi-disabled`. SKIPI still reads that form, and newer versions turn it into a comment when they save the profile.
 
 ## What SKIPI does not support
 
@@ -182,6 +184,8 @@ You can paste a rule array from v2rayNG (or a single rule). The fields of one ru
 
 Details: a plain domain without a prefix means a substring in Xray, so it turns into `DOMAIN-KEYWORD`, not `DOMAIN-SUFFIX`. Disabled rules, DNS-only rules and rules with an unknown tag are skipped. A rule without conditions becomes `FINAL`. Values with commas and parentheses, for example some regular expressions, are dropped.
 
+That is how rules become a new profile. If you import them from v2rayN straight into the rule table of an open profile, SKIPI asks whether to add them to the existing rules or replace them. Disabled rules then come over switched off. DNS-only rules, rules with `inboundTag` and rules with an unknown tag are skipped, and everything after a rule without conditions is dropped: v2rayN never gets past it.
+
 ### Happ and Incy
 
 A JSON profile that a provider hands out as a `happ://routing/onadd/...` or `incy://routing/onadd/...` link is turned into a regular profile. Groups follow the order from `RouteOrder`:
@@ -192,7 +196,16 @@ A JSON profile that a provider hands out as a `happ://routing/onadd/...` or `inc
 | `ProxySites`, `ProxyIp` | `PROXY` |
 | `DirectSites`, `DirectIp` | `DIRECT` |
 
-Values in groups are parsed like this: `geosite:...` and `ext:...` become `DOMAIN-SET`; `geoip:...` becomes `GEOIP`; anything with a `/` becomes `IP-CIDR`; the rest becomes `DOMAIN-SUFFIX`. `FINAL,PROXY` is added at the end, or `FINAL,DIRECT` if `GlobalProxy` is `false`.
+Values in groups are parsed like this:
+
+- `geosite:...` and `regexp:...` become `DOMAIN-SET`;
+- `ext:...` becomes `DOMAIN-SET` in site groups and `GEOIP` in IP groups;
+- `geoip:...` becomes `GEOIP`;
+- `full:`, `domain:`, `keyword:` become `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`;
+- an IP address or subnet becomes `IP-CIDR` (`IP-CIDR6` for IPv6);
+- the rest becomes `DOMAIN-SUFFIX`.
+
+Values with a comma or a line break are skipped. `FINAL,PROXY` is added at the end, or `FINAL,DIRECT` if `GlobalProxy` is `false`.
 
 ## Tips
 

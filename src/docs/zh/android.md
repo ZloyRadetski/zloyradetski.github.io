@@ -63,11 +63,11 @@ org.mozilla.firefox
 
 ## 外部控制
 
-有两种方式，默认均关闭。
+有两种方式，都由同一个设置“广播控制”开启，默认关闭。
 
-**链接** `skipi://connect`、`skipi://disconnect`、`skipi://toggle` 需开启“外部控制”。
+**链接** `skipi://connect`、`skipi://disconnect`、`skipi://toggle` 和 `skipi://close`。
 
-**广播命令**（用于 Tasker 等自动化工具）需开启“广播控制”。请发送显式广播：
+**广播命令**，用于 Tasker 等自动化工具。请发送显式广播：
 
 | 字段 | 值 |
 |---|---|

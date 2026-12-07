@@ -31,7 +31,7 @@ If the mode is unavailable, the reason is shown next to the switch in settings.
 
 ## Window and tray
 
-The tray menu can connect or disconnect, turn TUN on or off, and exit.
+The tray menu shows the current server and can connect or disconnect, turn TUN on or off, turn "Merge links" on or off along with each link, and exit.
 
 - **Keep running when closed**: the window closes and frees its memory while the connection stays. Bring it back by starting SKIPI again or with `skipi://open`.
 - **At login**: start SKIPI in the background.

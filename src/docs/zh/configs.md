@@ -93,7 +93,7 @@ example.com = server:93.184.216.34
 | `load-balance` | 从列表中随机选取 |
 | `round-robin` | 依次轮流使用 |
 
-别名：`leastping` 等同 `url-test`，`random` 等同 `load-balance`。未知类型按 `select` 处理。配置中的所有自动策略组共用一套健康检查：使用第一个指定的 `url` 和最短的 `interval`。`url-test` 和 `least-load` 最多使用 16 个最快的服务器。
+别名：`leastping` 等同 `url-test`，`random` 等同 `load-balance`，`leastload` 等同 `least-load`，`roundrobin` 等同 `round-robin`。未知类型按 `select` 处理。配置中的所有自动策略组共用一套健康检查：使用第一个指定的 `url` 和最短的 `interval`。`url-test`、`fallback` 和 `least-load` 最多使用 16 个最快的服务器。`fallback` 列表中的第一个服务器始终保留在组内。
 
 ### 健康检查参数
 
@@ -169,8 +169,8 @@ GEOSITE,openai,自动
 | `tun-dns` | `8.8.8.8` | 隧道内的 DNS 地址 |
 | `vpn-local-dns` | `true` | VPN 内部的本地 DNS 服务器 |
 | `fake-dns` | `false` | FakeDNS：下发合成地址，以便据此还原域名 |
-| `fake-dns-ip-pool` | 取自内核 | FakeDNS 的地址范围 |
-| `fake-dns-pool-size` | 取自内核 | 地址池大小 |
+| `fake-dns-ip-pool` | `198.18.0.0/15` | FakeDNS 的地址范围 |
+| `fake-dns-pool-size` | `65535` | 地址池大小 |
 | `resolve-proxy-server-domain` | `true` | 保存在配置中，但目前不起作用 |
 | `direct-dns-fallback-proxy` | `true` | 保存在配置中，但目前不起作用 |
 
@@ -215,11 +215,11 @@ GEOSITE,openai,自动
 | `skipi://connect`、`skipi://disconnect`、`skipi://toggle` | 连接、断开、切换 |
 | `skipi://theme/<代码>` | 添加颜色主题（需确认） |
 
-在电脑上，`skipi://close` 同样需要开启外部控制。详见 [Android](../android/) 与[电脑端](../desktop/)。
+`skipi://close` 同样只有在开启外部控制时才会执行。详见 [Android](../android/) 与[电脑端](../desktop/)。
 
 `<数据>` 可以是包含配置内容的 Base64，可以是用于下载配置的 `http(s)://` 地址，也可以是配置文本本身。如果数据看起来像 Base64，则会先解码，否则按原样使用。数据中的 `+` 不会被转换成空格。
 
-会改变应用内容的命令（`add`、`import`、`conf`、`routing`）始终需要确认：任何网站都可以发送这样的链接，用户必须能看到它来自哪里。控制隧道的命令（`connect`、`disconnect`、`toggle`）只有在设置中启用了外部控制时才会执行。
+会改变应用内容的命令（`add`、`import`、`conf`、`routing`）始终需要确认：任何网站都可以发送这样的链接，用户必须能看到它来自哪里。控制隧道的命令（`connect`、`disconnect`、`toggle`）只有在设置中启用了外部控制时才会执行：电脑上是“外部控制”，Android 上是“广播控制”。
 
 ## 可转换为配置的格式
 

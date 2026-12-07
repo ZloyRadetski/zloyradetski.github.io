@@ -63,11 +63,11 @@ A routing profile can also activate itself on mobile data or Wi-Fi: see `network
 
 ## External control
 
-There are two ways, both off by default.
+There are two ways. One setting, "Broadcast control", turns on both; it is off by default.
 
-**Links** `skipi://connect`, `skipi://disconnect` and `skipi://toggle` work when "External control" is enabled.
+**Links** `skipi://connect`, `skipi://disconnect`, `skipi://toggle` and `skipi://close`.
 
-**Broadcasts** for Tasker and other automation apps work when "Broadcast control" is enabled. Send an explicit broadcast:
+**Broadcasts** for Tasker and other automation apps. Send an explicit broadcast:
 
 | Field | Value |
 |---|---|

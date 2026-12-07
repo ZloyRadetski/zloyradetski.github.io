@@ -34,7 +34,7 @@ SKIPI 只导入能解析的内容，支持的格式见[订阅](../subscriptions/
 
 ## 更新下载不了
 
-检查和下载更新默认走隧道。如果你的服务器无法访问 GitHub，请在“更新”中关闭“通过代理下载更新”，SKIPI 会改为直连下载。也可以在[发布页面](https://github.com/ZloyRadetski/skipi-box/releases)手动下载。
+检查和下载更新默认走隧道。如果你的服务器无法访问 GitHub，请在设置的“关于项目”→“更新”中关闭“通过代理下载更新”，SKIPI 会改为直连下载。也可以在[发布页面](https://github.com/ZloyRadetski/skipi-box/releases)手动下载。
 
 ## 无法访问局域网地址
 
@@ -42,7 +42,7 @@ SKIPI 只导入能解析的内容，支持的格式见[订阅](../subscriptions/
 
 ## 策略组选错服务器
 
-所有自动策略组共用一套健康检查：使用第一个指定的 `url` 和最短的 `interval`。`url-test` 和 `least-load` 最多使用 16 个最快的服务器。见[配置](../configs/)。
+所有自动策略组共用一套健康检查：使用第一个指定的 `url` 和最短的 `interval`。`url-test`、`fallback` 和 `least-load` 最多使用 16 个最快的服务器。见[配置](../configs/)。
 
 ## 浏览器要求输入代理密码
 

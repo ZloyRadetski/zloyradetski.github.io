@@ -77,7 +77,7 @@ So that panels with a device limit can tell one device from another, SKIPI can a
 | `x-hwid` | installation identifier |
 | `X-Device-ID` | the same value as `x-hwid` |
 
-`x-hwid` contains no serial numbers in the clear. On a computer it is an HMAC-SHA256 of the machine identifier, the OS, the architecture and a random installation UUID, so without the subscription server it cannot be turned back into the source data.
+`x-hwid` is an HMAC-SHA256 of 64 hex characters. On Android it is computed from ANDROID_ID, the manufacturer, the model and a random installation UUID; on a computer from the machine identifier, the OS, the architecture and the same kind of UUID. It holds no serial numbers in the clear, and the source data cannot be recovered from it.
 
 Sending is on by default. You can turn it off globally in settings, and for each subscription choose "as in settings", "enabled" or "disabled". An explicit choice on a subscription overrides the global one. These headers are not sent to another host on a redirect.
 
@@ -217,7 +217,7 @@ The name of such a server comes from the `remarks`, `remark`, `name` or `tag` fi
 
 ## Updating
 
-On update SKIPI matches new servers to old ones by connection fingerprint, address and position in the list. So a server whose only change is its name stays the same one: groups and rules still point to it. The interval from `profile-update-interval` applies until you set your own.
+On update SKIPI matches new servers to old ones by connection fingerprint: address, port, keys and transport settings, without the name. On Android, if no fingerprint matches, it also looks by address and by position in the list. So a server whose only change is its name stays the same one: groups and rules still point to it. The interval from `profile-update-interval` applies until you set your own.
 
 ## An example of a good response
 

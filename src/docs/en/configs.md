@@ -93,7 +93,7 @@ Members are the names of servers from your subscriptions and manual servers (cas
 | `load-balance` | a random pick from the list |
 | `round-robin` | one after another |
 
-Aliases: `leastping` for `url-test`, `random` for `load-balance`. An unknown type is read as `select`. All automatic groups of a profile share one health check: the first `url` given and the shortest `interval`. `url-test` and `least-load` use at most the 16 fastest servers.
+Aliases: `leastping` for `url-test`, `random` for `load-balance`, `leastload` for `least-load`, `roundrobin` for `round-robin`. An unknown type is read as `select`. All automatic groups of a profile share one health check: the first `url` given and the shortest `interval`. `url-test`, `fallback` and `least-load` use at most the 16 fastest servers. In `fallback` the first server of the list always stays in.
 
 ### Health check parameters
 
@@ -169,8 +169,8 @@ If a key is missing, the app setting is used. When SKIPI saves a profile, it wri
 | `tun-dns` | `8.8.8.8` | DNS address inside the tunnel |
 | `vpn-local-dns` | `true` | a local DNS server inside the VPN |
 | `fake-dns` | `false` | FakeDNS: hand out synthetic addresses so the domain can be recovered from them |
-| `fake-dns-ip-pool` | from the core | FakeDNS address range |
-| `fake-dns-pool-size` | from the core | pool size |
+| `fake-dns-ip-pool` | `198.18.0.0/15` | FakeDNS address range |
+| `fake-dns-pool-size` | `65535` | pool size |
 | `resolve-proxy-server-domain` | `true` | kept in the profile, but has no effect at the moment |
 | `direct-dns-fallback-proxy` | `true` | kept in the profile, but has no effect at the moment |
 
@@ -215,11 +215,11 @@ A profile is added by a link that you can put in a QR code, a button on a websit
 | `skipi://connect`, `skipi://disconnect`, `skipi://toggle` | turn on, turn off, switch |
 | `skipi://theme/<code>` | add a colour theme (after confirmation) |
 
-On a computer `skipi://close` also requires external control. See [Android](../android/) and [desktop](../desktop/).
+`skipi://close` also runs only when external control is enabled. See [Android](../android/) and [desktop](../desktop/).
 
 `<data>` is Base64 with the profile contents, or an `http(s)://` address the profile is downloaded from, or the text itself. If the data looks like Base64 it is decoded, otherwise it is taken as is. A `+` sign in the data is not turned into a space.
 
-Commands that change the app's content (`add`, `import`, `conf`, `routing`) always need confirmation: any website can send such a link, and the user must see where it came from. Tunnel control commands (`connect`, `disconnect`, `toggle`) run only when external control is enabled in settings.
+Commands that change the app's content (`add`, `import`, `conf`, `routing`) always need confirmation: any website can send such a link, and the user must see where it came from. Tunnel control commands (`connect`, `disconnect`, `toggle`) run only when external control is enabled in settings: "External control" on a computer, "Broadcast control" on Android.
 
 ## Formats that become a profile
 

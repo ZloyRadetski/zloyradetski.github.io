@@ -126,11 +126,13 @@ FINAL,PROXY
 
 ## 停用的规则
 
-规则可以在列表中停用而不删除。它保留在原位置，并带有 `skipi-disabled` 参数：
+规则可以在列表中停用而不删除。它保留在原位置，但会变成带 `skipi-disabled` 标记的注释，因此其他客户端也不会应用它：
 
 ```
-GEOSITE,youtube,PROXY,skipi-disabled
+# skipi-disabled: GEOSITE,youtube,PROXY
 ```
+
+0.5.2 及更早的版本把停用的规则写成策略后面的参数：`GEOSITE,youtube,PROXY,skipi-disabled`。SKIPI 仍能读取这种写法，较新的版本在保存配置时会把它改写为注释。
 
 ## SKIPI 不支持的内容
 
@@ -182,6 +184,8 @@ SKIPI 能识别多种来源的规则，并自动转换为自己的格式。
 
 注意事项：没有前缀的普通域名在 Xray 中表示子串，因此会转换为 `DOMAIN-KEYWORD`，而不是 `DOMAIN-SUFFIX`。已禁用的规则、仅用于 DNS 的规则以及带未知标签的规则会被跳过。没有条件的规则会变成 `FINAL`。含逗号和括号的值（例如某些正则表达式）会被丢弃。
 
+以上是规则转换为新配置时的情况。如果把 v2rayN 的规则直接导入已打开配置的规则表，SKIPI 会询问是追加到现有规则还是替换它们。此时已禁用的规则会以停用状态导入。仅用于 DNS 的规则、带 `inboundTag` 的规则和带未知标签的规则会被跳过，没有条件的规则之后的所有规则都会被丢弃：v2rayN 永远不会执行到它们。
+
 ### Happ 与 Incy
 
 服务商通过 `happ://routing/onadd/...` 或 `incy://routing/onadd/...` 链接提供的 JSON 配置，会被转换为普通配置。各分组按 `RouteOrder` 中的顺序排列：
@@ -192,7 +196,16 @@ SKIPI 能识别多种来源的规则，并自动转换为自己的格式。
 | `ProxySites`、`ProxyIp` | `PROXY` |
 | `DirectSites`、`DirectIp` | `DIRECT` |
 
-分组中的值按以下方式解析：`geosite:...` 和 `ext:...` 为 `DOMAIN-SET`；`geoip:...` 为 `GEOIP`；凡含有 `/` 的为 `IP-CIDR`；其余为 `DOMAIN-SUFFIX`。末尾会添加 `FINAL,PROXY`，如果 `GlobalProxy` 为 `false`，则添加 `FINAL,DIRECT`。
+分组中的值按以下方式解析：
+
+- `geosite:...` 和 `regexp:...` 为 `DOMAIN-SET`；
+- `ext:...` 在网站分组中为 `DOMAIN-SET`，在 IP 分组中为 `GEOIP`；
+- `geoip:...` 为 `GEOIP`；
+- `full:`、`domain:`、`keyword:` 分别为 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`；
+- IP 地址或子网为 `IP-CIDR`（IPv6 为 `IP-CIDR6`）；
+- 其余为 `DOMAIN-SUFFIX`。
+
+含逗号或换行的值会被跳过。末尾会添加 `FINAL,PROXY`，如果 `GlobalProxy` 为 `false`，则添加 `FINAL,DIRECT`。
 
 ## 建议
 
