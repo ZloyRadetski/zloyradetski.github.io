@@ -9,12 +9,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "og": "astro build && node tools/og.mjs",
     "astro": "astro"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/vazirmatn": "^5.3.0",
     "@fontsource/press-start-2p": "^5.3.0",
-    "astro": "^7.4.7"
+    "astro": "^7.4.13",
+    "qrcode-generator": "^1.4.4"
   }
 }

@@ -3,7 +3,7 @@ import type ru from './ru';
 const zh: typeof ru = {
   meta: {
     title: 'SKIPI - 安全的代理与隧道客户端',
-    description: 'SKIPI 是开源的代理与隧道客户端。链接未经你同意无法操控应用，订阅会经过校验，源代码公开。支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。支持 Android、Windows、Linux、macOS。',
+    description: 'SKIPI 是开源的代理与隧道客户端。链接未经你同意无法操控应用，订阅重定向会经过检查，源代码公开。支持 VLESS Reality、Hysteria 2、WireGuard、AmneziaWG。支持 Android、Windows、Linux、macOS。',
   },
   nav: {
     security: '安全',
@@ -18,7 +18,7 @@ const zh: typeof ru = {
   },
   hero: {
     title: '开源代理客户端\n适用于 Android、Windows、Linux 和 macOS',
-    lead: 'SKIPI 将设备流量转发到你自己的代理服务器和隧道。链接未经你同意无法操控应用，订阅会经过校验，源代码公开。',
+    lead: 'SKIPI 将设备流量转发到你自己的代理服务器和隧道。链接未经你同意无法操控应用，订阅重定向会经过检查，源代码公开。',
     globe: { you: '你', server: '服务器', site: '网站' },
     ctaPrimary: '下载',
     ctaSecondary: '工作原理',
@@ -120,22 +120,14 @@ const zh: typeof ru = {
   },
   docs: {
     metaTitle: 'SKIPI 文档',
-    metaDesc: 'SKIPI 参考手册：订阅响应头、路由规则和配置格式。',
+    metaDesc: 'SKIPI 文档：安装与连接、订阅、路由、配置。',
     title: '文档',
-    lead: 'SKIPI 订阅、路由与配置的参考手册。',
+    lead: '从首次连接到订阅、路由与配置格式。',
     prev: '上一页',
     next: '下一页',
-    soon: '即将推出',
     menu: '章节',
     overview: '概览',
     home: '返回首页',
-    sections: [
-      { title: '快速开始', text: '安装与首次连接' },
-      { title: '应用', text: 'Android 上的分应用代理' },
-      { title: 'Windows、Linux、macOS', text: 'TUN、系统代理、托盘' },
-      { title: '本地代理', text: 'SOCKS 与 HTTP，身份验证' },
-      { title: '常见问题', text: '常见故障排查' },
-    ],
   },
   footer: {
     tagline: '开源的代理与隧道客户端。',

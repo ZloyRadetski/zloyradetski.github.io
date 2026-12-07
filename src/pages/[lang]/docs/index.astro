@@ -3,7 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import DocsSide from '../../../components/DocsSide.astro';
-import { docsFor } from '../../../lib/docs';
+import { GROUPS, docsFor } from '../../../lib/docs';
+import { x } from '../../../i18n/extra';
 import { LANGS, href, t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const d = t(lang).docs;
 const pages = docsFor(lang);
+const e = x(lang).docs;
 ---
 
 <Base lang={lang} title={d.metaTitle} description={d.metaDesc} path="docs/">
@@ -26,28 +28,26 @@ const pages = docsFor(lang);
       <h1>{d.title}</h1>
       <p class="docs-lead">{d.lead}</p>
 
-      <div class="doc-cards">
-        {pages.map((p, i) => (
-          <a class="doc-card" href={href(`${lang}/docs/${p.slug}/`)}>
-            <span class="doc-n">{String(i + 1).padStart(2, '0')}</span>
-            <h2>{p.title}</h2>
-            <p>{p.desc}</p>
-          </a>
-        ))}
-        {d.sections.map((s, i) => (
-          <div class="doc-card" aria-disabled="true">
-            <span class="doc-n">{String(pages.length + i + 1).padStart(2, '0')}</span>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-            <em class="doc-soon">{d.soon}</em>
+      {GROUPS.map((group) => (
+        <section class="doc-group">
+          <h2>{e.groups[group]}</h2>
+          <div class="doc-cards">
+            {pages.filter((p) => p.group === group).map((p) => (
+              <a class="doc-card" href={href(`${lang}/docs/${p.slug}/`)}>
+                <span class="doc-n">{String(pages.indexOf(p) + 1).padStart(2, '0')}</span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </a>
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
     </article>
   </main>
   <Footer lang={lang} />
   <script>
     import '../../../scripts/main';
     import '../../../scripts/sections';
+    import '../../../scripts/docs';
   </script>
 </Base>

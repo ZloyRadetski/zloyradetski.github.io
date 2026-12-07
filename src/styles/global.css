@@ -126,8 +126,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mnav a { display: flex; align-items: center; min-height: 56px; border-bottom: 2px dashed rgba(243, 240, 230, .18); font-family: var(--pix); font-size: .8rem; text-transform: uppercase; }
 .mnav a::before { content: '>'; color: var(--lime); margin-inline-end: .9rem; }
 .mnav a[aria-current='page'] { color: var(--lime); }
-@media (min-width: 961px) { .mnav { display: none; } }
-@media (max-width: 960px) { .nav, .hide-m { display: none; } .burger { display: block; } .header-tools { margin-inline-start: auto; } }
+@media (min-width: 1181px) { .mnav { display: none; } }
+@media (max-width: 1180px) { .nav, .hide-m { display: none; } .burger { display: block; } .header-tools { margin-inline-start: auto; } }
 
 /* ───────── Эффект «символы → буквы» ───────── */
 .js [data-scramble] { opacity: 0; }
@@ -198,9 +198,9 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
 /* ───────── Языки ───────── */
 /* Персидский и китайский не имеют пиксельного шрифта: берём читаемые гарнитуры, латиница остаётся пиксельной. */
 :lang(fa) {
-  --mono: 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', ui-monospace, monospace;
-  --pix2: 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
-  --pix: 'Press Start 2P', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
+  --mono: 'Skipi Fa Space', 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', ui-monospace, monospace;
+  --pix2: 'Skipi Fa Space', 'JetBrains Mono Variable', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
+  --pix: 'Skipi Fa Space', 'Press Start 2P', 'Vazirmatn Variable', Tahoma, 'Segoe UI', sans-serif;
 }
 :lang(zh) {
   --cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif;
@@ -232,3 +232,9 @@ h1.logo { margin: 0; font-family: var(--pix); font-weight: 400; font-size: clamp
 [dir='rtl'] .prose code, [dir='rtl'] .prose pre { direction: ltr; unicode-bidi: isolate; }
 [dir='rtl'] .prose pre { text-align: left; }
 @media (min-width: 1100px) { [dir='rtl'] .lead { max-width: 29rem; } }
+
+/* иероглифы и вязь на телефоне нечитаемы в кегле, подобранном под пиксельный шрифт */
+@media (max-width: 700px) {
+  :lang(fa) .tagline, :lang(zh) .tagline { font-size: .82rem; }
+  :lang(fa) .cta .btn, :lang(zh) .cta .btn { font-size: .75rem; }
+}

@@ -111,7 +111,8 @@
 
 /* ───────── Скачать ───────── */
 .dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.dl-card { position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.2rem 1.3rem; background: var(--ink); color: var(--paper); transition: transform .12s steps(2); }
+.dl-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.5rem 1.2rem 1rem; background: var(--ink); color: var(--paper); transition: transform .12s steps(2); }
+.dl-main { flex: 1; display: flex; flex-direction: column; }
 .dl-card:hover { transform: translateY(-4px); }
 .dl-card .ic { width: 44px; height: 44px; margin-bottom: 1.1rem; color: var(--lime); }
 .dl-card h3 { margin: 0 0 .5rem; font-family: var(--pix); font-weight: 400; font-size: .8rem; text-transform: uppercase; }
@@ -156,3 +157,19 @@
   .how-arrow { justify-self: center; }
   .how-arrow::before { content: 'vv'; }
 }
+
+.dl-version { margin: .8rem 0 0; font-size: .85rem; }
+.dl-version a { margin-inline-start: .4rem; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.dl-file { margin-top: .5rem; color: #8f8f84; font-size: .68rem; overflow-wrap: anywhere; text-align: start; }
+.dl-more { margin-top: .8rem; border-top: 2px dashed rgba(243, 240, 230, .2); font-size: .74rem; }
+.dl-more summary, .dl-help summary { cursor: pointer; padding-block: .6rem; font-weight: 700; }
+.dl-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; text-align: left; }
+.dl-more a { color: var(--lime); text-decoration: underline; overflow-wrap: anywhere; }
+.dl-more span { color: #8f8f84; }
+.dl-more code { display: block; color: #8f8f84; font-size: .6rem; line-height: 1.4; overflow-wrap: anywhere; user-select: all; }
+.dl-help { max-width: 46rem; margin-bottom: 1.6rem; font-size: .85rem; border-block: 2px solid var(--line); }
+.dl-help h3 { margin: .8rem 0 .2rem; font-size: .9rem; }
+.dl-help p { margin: 0 0 .6rem; }
+.dl-help pre { overflow-x: auto; margin: 0 0 1rem; padding: .7rem .9rem; background: var(--ink); color: var(--paper); text-align: left; }
+/* раскрытый список файлов не должен растягивать соседние карточки */
+.dl-grid:has(.dl-more[open]) { align-items: start; }

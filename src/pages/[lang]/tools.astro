@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LANGS, type Lang } from '../../i18n';
+import { x } from '../../i18n/extra';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: Lang };
+const s = x(lang).tools;
+const e = x(lang).docs;
+---
+
+<Base lang={lang} title={s.metaTitle} description={s.metaDesc} path="tools/" og="tools">
+  <Header lang={lang} page="tools" path="tools/" />
+  <main class="page wrap">
+    <h1>{s.title}</h1>
+    <p class="docs-lead">{s.lead}</p>
+    <noscript><p class="warn">JavaScript is required.</p></noscript>
+
+    <section class="tool" aria-labelledby="t-builder">
+      <h2 id="t-builder">{s.builder}</h2>
+      <p>{s.builderLead}</p>
+      <div class="tool-grid">
+        <form id="builder" autocomplete="off">
+          <label class="field">{s.name}<input name="name" type="text" value="SKIPI" maxlength="60" /></label>
+          <label class="check"><input name="lan" type="checkbox" checked />{s.lan}</label>
+          <label class="check"><input name="ads" type="checkbox" checked />{s.ads}</label>
+          <label class="check"><input name="quic" type="checkbox" />{s.quic}</label>
+          <label class="field">{s.country}
+            <select name="country">
+              <option value="">{s.none}</option>
+              {(['ru', 'cn', 'ir'] as const).map((c) => <option value={c}>{s.countries[c]}</option>)}
+            </select>
+          </label>
+          <label class="field">{s.torrent}
+            <select name="torrent">
+              <option value="">{s.torrentOff}</option>
+              <option value="DIRECT">{s.direct}</option>
+              <option value="REJECT">{s.block}</option>
+            </select>
+          </label>
+          <label class="field">{s.customDirect}<textarea name="direct" rows="3" dir="ltr" spellcheck="false" placeholder="example.com&#10;192.168.1.0/24"></textarea></label>
+          <label class="field">{s.customProxy}<textarea name="proxy" rows="3" dir="ltr" spellcheck="false"></textarea></label>
+          <label class="field">{s.customBlock}<textarea name="block" rows="3" dir="ltr" spellcheck="false"></textarea></label>
+          <small>{s.customHint}</small>
+          <label class="field">{s.rest}
+            <select name="final">
+              <option value="PROXY">{s.viaProxy}</option>
+              <option value="DIRECT">{s.direct}</option>
+            </select>
+          </label>
+        </form>
+        <div class="tool-out prose">
+          <p id="profile-skipped" class="warn" data-label={s.skipped} hidden></p>
+          <h3>{s.result}</h3>
+          <pre dir="ltr"><code id="profile-text"></code></pre>
+          <button type="button" class="copy" data-copy-from="#profile-text" data-done={e.copied}>{s.save}</button>
+          <label class="field">{s.link}<input id="profile-link" type="text" readonly dir="ltr" /></label>
+          <div class="tool-actions">
+            <a id="profile-open" class="btn" href="#">{s.download}</a>
+            <button type="button" class="copy" data-copy-from="#profile-link" data-done={e.copied}>{s.copy}</button>
+          </div>
+          <div id="profile-qr" class="qr" data-big={s.qrBig}></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool" aria-labelledby="t-links">
+      <h2 id="t-links">{s.links}</h2>
+      <p>{s.linksLead}</p>
+      <div class="tool-grid">
+        <form id="linker" autocomplete="off">
+          <label class="field">{s.url}<input id="sub-url" type="url" dir="ltr" placeholder="https://example.com/sub" spellcheck="false" /></label>
+          <label class="field">{s.subName}<input id="sub-name" type="text" maxlength="60" /></label>
+          <p id="sub-bad" class="warn" hidden>{s.badUrl}</p>
+          <p id="sub-http" class="warn" hidden>{s.httpWarn}</p>
+        </form>
+        <div id="sub-out" class="tool-out" hidden>
+          <label class="field">{s.skipiLink}<input id="sub-skipi" type="text" readonly dir="ltr" /></label>
+          <button type="button" class="copy" data-copy-from="#sub-skipi" data-done={e.copied}>{e.copy}</button>
+          <label class="field">{s.clashLink}<input id="sub-clash" type="text" readonly dir="ltr" /></label>
+          <button type="button" class="copy" data-copy-from="#sub-clash" data-done={e.copied}>{e.copy}</button>
+          <div id="sub-qr" class="qr" data-big={s.qrBig}></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+  <script>
+    import '../../scripts/main';
+    import '../../scripts/tools';
+  </script>
+</Base>

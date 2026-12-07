@@ -1,21 +1,33 @@
 ---
-import { docsFor } from '../lib/docs';
+import { GROUPS, docsFor } from '../lib/docs';
 import { href, t, type Lang } from '../i18n';
+import { x } from '../i18n/extra';
 const { lang, current } = Astro.props as { lang: Lang; current?: string };
 const d = t(lang).docs;
+const e = x(lang).docs;
 const pages = docsFor(lang);
 ---
 
-<details class="docs-side" open>
-  <summary>{d.menu}</summary>
-  <nav aria-label={d.menu}>
-    <a class={`side-item${!current ? ' active' : ''}`} href={href(`${lang}/docs/`)} aria-current={!current ? 'page' : undefined}>{d.overview}</a>
-    {pages.map((p) => (
-      <a class={`side-item${current === p.slug ? ' active' : ''}`} href={href(`${lang}/docs/${p.slug}/`)} aria-current={current === p.slug ? 'page' : undefined}>{p.title}</a>
-    ))}
-    {d.sections.map((s) => <span class="side-item soon" aria-disabled="true">{s.title}</span>)}
-  </nav>
-</details>
+<div class="docs-col">
+  <div class="search" role="search">
+    <input id="doc-search" type="search" placeholder={e.search} aria-label={e.search} autocomplete="off" data-index={href(`${lang}/docs/search.json`)} data-empty={e.empty} />
+    <div id="doc-results" class="search-results" aria-live="polite" hidden></div>
+  </div>
+  <details class="docs-side" open>
+    <summary>{d.menu}</summary>
+    <nav aria-label={d.menu}>
+      <a class={`side-item${!current ? ' active' : ''}`} href={href(`${lang}/docs/`)} aria-current={!current ? 'page' : undefined}>{d.overview}</a>
+      {GROUPS.map((group) => (
+        <>
+          <span class="side-group">{e.groups[group]}</span>
+          {pages.filter((p) => p.group === group).map((p) => (
+            <a class={`side-item${current === p.slug ? ' active' : ''}`} href={href(`${lang}/docs/${p.slug}/`)} aria-current={current === p.slug ? 'page' : undefined}>{p.title}</a>
+          ))}
+        </>
+      ))}
+    </nav>
+  </details>
+</div>
 <script is:inline>
   (function () {
     var el = document.querySelector('.docs-side');

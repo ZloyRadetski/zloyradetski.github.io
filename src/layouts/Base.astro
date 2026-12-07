@@ -1,16 +1,19 @@
 ---
+import { existsSync } from 'node:fs';
 import '../styles/global.css';
 import { DEFAULT_LANG, LANGS, META, href, t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; title?: string; description?: string; path?: string }
-const { lang, title, description, path = '' } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; path?: string; og?: string }
+const { lang, title, description, path = '', og = 'home' } = Astro.props;
 const d = t(lang);
 const pageTitle = title ?? d.meta.title;
 const pageDesc = description ?? d.meta.description;
 const dir = META[lang].dir;
 const site = Astro.site!.origin;
 const canonical = `${site}${href(`${lang}/${path}`)}`;
-const ogImage = `${site}${href('shots/og.jpg')}`;
+// картинки делает tools/og.mjs; для страницы без своей берётся общая картинка языка
+const ogFile = [`og/${lang}/${og}.jpg`, `og/${lang}/home.jpg`].find((f) => existsSync(`public/${f}`)) ?? 'shots/og.jpg';
+const ogImage = `${site}${href(ogFile)}`;
 ---
 
 <!doctype html>
@@ -30,6 +33,8 @@ const ogImage = `${site}${href('shots/og.jpg')}`;
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={META[lang].locale} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>

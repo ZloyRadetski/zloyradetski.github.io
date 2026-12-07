@@ -1,10 +1,11 @@
 ---
 title: "路由"
 desc: "决定哪些流量走代理、直连或被拦截的规则。"
-order: 2
+order: 1
+group: reference
 ---
 
-路由要为每个连接回答一个问题：发往哪里。你编写规则列表，SKIPI 将其转换为 Xray 规则并应用到流量上。
+路由决定每个连接发往哪里。你编写规则列表，SKIPI 将其转换为 Xray 规则并应用到流量上。
 
 ## 工作原理
 
@@ -44,7 +45,7 @@ GEOSITE,youtube,PROXY // 视频
 | 分组名称 | 发送到 `[Proxy Group]` 中的服务器分组，见[配置文件](../configs/) |
 | 服务器名称 | 发送到指定的服务器，名称比较时不区分大小写 |
 
-分组或服务器名称必须与配置和服务器列表中的一致，不区分大小写。
+分组或服务器名称必须与配置和服务器列表中的一致，不区分大小写。如果找不到该名称，连接会走 `PROXY`，SKIPI 会在诊断信息中注明。
 
 ## 规则类型
 
@@ -73,6 +74,7 @@ GEOSITE,youtube,PROXY // 视频
 | `NETWORK` | `tcp` 或 `udp` | `NETWORK,udp,REJECT` |
 | `PROTOCOL` | 嗅探器识别出的协议：`http`、`tls`、`quic`、`bittorrent` | `PROTOCOL,bittorrent,REJECT` |
 | `RULE-SET` | `geosite:`/`geoip:` 集合或子网 | `RULE-SET,geosite:openai,PROXY` |
+| `IP-ASN` | 自治系统编号；需要包含此类标签的 `geoip.dat` | `IP-ASN,13335,DIRECT` |
 
 `GEOIP,private` 覆盖本地地址：`10.x`、`192.168.x` 等。通常把它放在最前面，策略为 `DIRECT`。
 
@@ -122,9 +124,17 @@ FINAL,PROXY
 
 成员是你订阅中的服务器名称和手动添加的服务器名称。分组类型的详细说明见[配置文件](../configs/)。
 
+## 停用的规则
+
+规则可以在列表中停用而不删除。它保留在原位置，并带有 `skipi-disabled` 参数：
+
+```
+GEOSITE,youtube,PROXY,skipi-disabled
+```
+
 ## SKIPI 不支持的内容
 
-- `PROCESS-NAME`：在 Android 上，由于系统隔离，内核看不到进程。要按应用分流，请使用配置设置中的应用列表。
+- `PROCESS-NAME`：在 Android 上，由于系统隔离，内核看不到进程。要按应用分流，请使用配置设置中的应用列表。在电脑上该规则会传给内核，但不要依赖它一定命中。
 - `USER-AGENT` 和 `URL-REGEX`：内核不支持。
 - 带 `http(s)://` 链接的 `RULE-SET`：指向外部列表的链接规则不会被下载，也不会生效。请改用 `GEOSITE`、`GEOIP` 或内置列表。
 - `NOT`：见上文。

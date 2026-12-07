@@ -1,8 +1,9 @@
 ---
 import LangSwitch from './LangSwitch.astro';
 import { href, t, type Lang } from '../i18n';
+import { x } from '../i18n/extra';
 /** `path` - путь страницы внутри языка (например `docs/routing/`): переключатель ведёт на неё же. */
-interface Props { lang: Lang; page?: 'home' | 'docs'; path?: string }
+interface Props { lang: Lang; page?: 'home' | 'docs' | 'tools' | 'changelog'; path?: string }
 const { lang, page = 'home', path = '' } = Astro.props;
 const d = t(lang);
 const home = page === 'home' ? '' : href(`${lang}/`);
@@ -13,6 +14,7 @@ const links = [
   { href: `${home}#showcase`, label: d.nav.app },
   { href: `${home}#download`, label: d.nav.download },
   { href: href(`${lang}/docs/`), label: d.nav.docs, current: page === 'docs' },
+  { href: href(`${lang}/tools/`), label: x(lang).tools.nav, current: page === 'tools' },
 ];
 ---
 

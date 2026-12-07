@@ -1,14 +1,15 @@
 ---
 title: "Routing"
 desc: "Rules that decide which traffic goes through the proxy, goes direct or is blocked."
-order: 2
+order: 1
+group: reference
 ---
 
-Routing answers one question for every connection: where to send it. You write a list of rules, SKIPI turns it into Xray rules and applies it to traffic.
+Routing decides where to send each connection. You write a list of rules, SKIPI turns it into Xray rules and applies it to traffic.
 
 ## How it works
 
-Rules are checked from top to bottom. The first rule that matches decides the connection's fate, and the rest are not looked at. If none matches, `FINAL` applies. Order therefore matters: put specific exceptions above general rules.
+Rules are checked from top to bottom. The first rule that matches decides where the connection goes, and the rest are not checked. If none matches, `FINAL` applies. Order therefore matters: put specific exceptions above general rules.
 
 Each rule is one line:
 
@@ -44,7 +45,7 @@ The last element of a rule is what to do with the connection.
 | a group name | Send to a server group from `[Proxy Group]`, see [Configs](../configs/) |
 | a server name | Send to one specific server; the name is compared case-insensitively |
 
-The group or server name must match what is in the profile and in the server list. Case does not matter.
+The group or server name must match what is in the profile and in the server list. Case does not matter. If the name is not found, the connection goes to `PROXY` and SKIPI notes it in diagnostics.
 
 ## Rule types
 
@@ -73,6 +74,7 @@ In `GEOSITE` you can write either `youtube` or `geosite:youtube`. You can refer 
 | `NETWORK` | `tcp` or `udp` | `NETWORK,udp,REJECT` |
 | `PROTOCOL` | the protocol the sniffer detected: `http`, `tls`, `quic`, `bittorrent` | `PROTOCOL,bittorrent,REJECT` |
 | `RULE-SET` | a `geosite:`/`geoip:` set or a subnet | `RULE-SET,geosite:openai,PROXY` |
+| `IP-ASN` | autonomous system number; needs a `geoip.dat` with such tags | `IP-ASN,13335,DIRECT` |
 
 `GEOIP,private` covers local addresses: `10.x`, `192.168.x` and the like. It is usually placed first with `DIRECT`.
 
@@ -122,9 +124,17 @@ FINAL,PROXY
 
 Members are the names of servers from your subscriptions and manual servers. Group types are covered in detail in [Configs](../configs/).
 
+## Switched-off rules
+
+A rule can be switched off in the table without deleting it. It stays in place with the `skipi-disabled` option:
+
+```
+GEOSITE,youtube,PROXY,skipi-disabled
+```
+
 ## What SKIPI does not support
 
-- `PROCESS-NAME`: on Android the core cannot see the process because of system isolation. To split traffic by app, use the app list in the profile settings.
+- `PROCESS-NAME`: on Android the core cannot see the process because of system isolation. To split traffic by app, use the app list in the profile settings. On a computer the rule is passed to the core, but do not rely on it matching.
 - `USER-AGENT` and `URL-REGEX`: the core does not know them.
 - `RULE-SET` with an `http(s)://` link: a rule that links to an external list is not downloaded and not applied. Use `GEOSITE`, `GEOIP` or the built-in lists instead.
 - `NOT`: see above.

@@ -1,14 +1,15 @@
 ---
 title: "Subscriptions"
 desc: "How SKIPI requests a subscription, which headers it reads and which body formats it understands."
-order: 1
+order: 3
+group: reference
 ---
 
 A subscription is a plain HTTP(S) address where a server returns a list of servers. Along with the list it can return a name, remaining traffic, an expiry date, an update interval and even a ready-made routing profile. All of this travels in response headers. Below is exactly what SKIPI reads.
 
 ## How SKIPI requests a subscription
 
-The request is a `GET`. The default timeout is 10 seconds and can be changed in settings from 3 to 600. At most two redirects are allowed.
+The request is a `GET`. The default timeout is 10 seconds and can be changed in settings from 3 to 600. At most two redirects are allowed. The response body must not exceed 32 MiB. A login and password in the address (`https://user:pass@host/`) are sent as Basic authorization, but not to another host on a redirect.
 
 ### Address
 
@@ -78,7 +79,7 @@ So that panels with a device limit can tell one device from another, SKIPI can a
 
 `x-hwid` contains no serial numbers in the clear. On a computer it is an HMAC-SHA256 of the machine identifier, the OS, the architecture and a random installation UUID, so without the subscription server it cannot be turned back into the source data.
 
-Sending is switched on globally in settings, and for each subscription you can choose "as in settings", "always" or "never". An explicit choice on a subscription overrides the global one. These headers are not sent to another host on a redirect.
+Sending is on by default. You can turn it off globally in settings, and for each subscription choose "as in settings", "enabled" or "disabled". An explicit choice on a subscription overrides the global one. These headers are not sent to another host on a redirect.
 
 ### age encryption
 
@@ -86,7 +87,7 @@ If a secret age key is set for the subscription, SKIPI sends the matching public
 
 ## Response headers
 
-Names are case-insensitive. Every field except `subscription-userinfo` has a fallback: a line in the response body of the form `# name: value`. The header takes priority over the line. If a line with the same name appears in the body several times, the first one is used.
+Names are case-insensitive. Every field except `subscription-userinfo` and `subscription-name` has a fallback: a line in the response body of the form `# name: value`. The header takes priority over the line. If a line with the same name appears in the body several times, the first one is used.
 
 | Header | What it does |
 |---|---|
@@ -101,6 +102,9 @@ Names are case-insensitive. Every field except `subscription-userinfo` has a fal
 | `profile-update-interval` | How often to update, in hours |
 | `autorouting` | The routing profile to apply |
 | `routing`, `skipi-config`, `config` | The same, with lower priority |
+| `skipi-fallback-url` | Spare subscription address, see [below](#fallback-address-and-domain-change) |
+| `skipi-domain` | New subscription domain, see [below](#fallback-address-and-domain-change) |
+| `skipi-sections` | Sections in the server list, see [Subscription sections](../subscription-sections/) |
 
 ### Value encoding
 
@@ -123,7 +127,7 @@ subscription-userinfo: upload=1073741824; download=5368709120; total=10737418240
 - pairs are separated by `;`, in any order;
 - a negative, empty or non-numeric value counts as "unknown" and is not shown in the interface.
 
-Expiry reminders (a day before, a week before, at the moment of expiry) are built from `expire`.
+Expiry reminders are built from `expire`. By default they arrive 3 days and 1 day before; you can set your own in minutes, hours, days, weeks or at the moment of expiry.
 
 ### Update interval
 
@@ -133,13 +137,54 @@ profile-update-interval: 12
 
 A whole number of hours, greater than zero. The value is applied as the auto-update schedule until the user changes it. The interval you set in the app can be fractional, but no shorter than 15 minutes.
 
+## Fallback address and domain change
+
+> Arrives in the release after 0.5.2.
+
+When a subscription address gets blocked or the service moves, users lose their servers. Two headers help avoid that. Both can also be sent as a line in the body: `#skipi-fallback-url: ...`, `#skipi-domain: ...`.
+
+### Fallback address
+
+```
+skipi-fallback-url: https://backup.example.net/sub/abc123
+```
+
+SKIPI stores this address. If on the next update the main address returns an error or an empty list, SKIPI requests the fallback right away. The subscription address itself does not change, and the next update starts from the main one again. If the fallback fails too, the user sees the main address's error.
+
+- Only `https://` is accepted. Addresses on the local network are not requested.
+- A response without the header keeps the stored address; an empty `skipi-fallback-url:` removes it.
+- The fallback must serve the same subscription: the same token, the same format.
+
+### Domain change
+
+```
+skipi-domain: example.com
+```
+
+SKIPI replaces only the host in the subscription address. The path, token and parameters stay:
+
+| Subscription address | `skipi-domain` | New address |
+|---|---|---|
+| `https://sub.example.com/sub.txt` | `example.com` | `https://example.com/sub.txt` |
+| `https://sub.example.com:2096/sub/abc?x=1` | `example.com` | `https://example.com:2096/sub/abc?x=1` |
+| `https://sub.example.com:2096/sub/abc` | `new.example.net:443` | `https://new.example.net:443/sub/abc` |
+
+- The value is a host with an optional port. Without a port, the old one stays. `https://example.com/` also works and means `example.com`.
+- The new address is checked during the same update. The subscription moves only if it returned servers. If not, it stays on the old address and SKIPI tries again on the next update.
+- If the subscription is already on that domain, the header does nothing, so you can send it all the time.
+- Addresses on the local network are not requested.
+
+The header also works from an old address that no longer serves servers. For example, the old domain can answer with a stub that carries only `skipi-domain`, and subscriptions will move to the new one.
+
+If your panel cannot add custom headers, add them in nginx (`add_header ... always;`) or as a `#` line in the body template.
+
 ## Routing profile in a subscription
 
 Along with the server list a service can hand out ready-made rules, so the user does not have to set them up by hand. SKIPI looks for a profile in this order:
 
 1. `autorouting` in a header or in a `# autorouting: ...` line;
 2. `routing`, then `skipi-config`, then `config` - first in headers, then in `# ...` lines;
-3. any body line that is itself a routing link or an `http(s)` address.
+3. any body line that contains a routing link. A plain `http(s)` address line is not treated as a profile.
 
 The value can be:
 
@@ -152,7 +197,7 @@ The value can be:
 | `https://example.com/profile.conf` | download the profile from the address and activate it |
 | the profile text itself | activate |
 
-The marker can follow any provider scheme: SKIPI looks for `://routing/onadd/`, `://autorouting/onadd/`, `://onadd/` and the same with `add` anywhere in the value.
+The marker can follow any provider scheme: SKIPI looks in the value for `://routing/onadd/`, `://autorouting/onadd/`, `://onadd/` and `://routing/` (the profile is activated), and for `://routing/add/` and `://autorouting/add/` (only added).
 
 `<data>` is the Base64 of the profile contents, the profile address or the text itself. The contents can be in the SKIPI format (see [Configs](../configs/)), Happ/Incy JSON or a v2rayNG rule array - the format is detected automatically.
 
@@ -160,15 +205,15 @@ The marker can follow any provider scheme: SKIPI looks for `://routing/onadd/`, 
 
 SKIPI detects the format itself. It understands:
 
-- a list of links, one per line: `vless://`, `vmess://`, `trojan://`, `ss://`, `hysteria2://`, `socks://`, WireGuard and AmneziaWG links;
+- a list of links, one per line: `vless://`, `vmess://`, `trojan://`, `ss://`, `hysteria2://` (`hy2://`), `socks://`, `socks4://`, `socks5://`, `http://`, `wireguard://`, `amneziawg://` (`awg://`), `masque://`, `naive+https://`, `naive+quic://`;
 - the same list wrapped whole in Base64 (plain or URL-safe, with or without padding);
 - a JSON array of link strings. Links are taken from the decoded strings, so escaping of `&` and `\/` does not break parameters;
-- Clash and Mihomo YAML: VLESS, VMess, Trojan, Shadowsocks, Hysteria 2, SOCKS, HTTP, WireGuard and AmneziaWG nodes;
+- Clash and Mihomo YAML: VLESS, VMess, Trojan, Shadowsocks, Hysteria 2, MASQUE, SOCKS, HTTP, WireGuard and AmneziaWG nodes;
 - a WireGuard or AmneziaWG `.conf` file, including AmneziaWG 3.1 fields;
 - `vpn://` links - Base64 of a whole `.conf`;
-- a full Xray JSON config: imported as one custom server.
+- a full Xray JSON config: an object becomes one custom server, and an array of objects becomes several, one per config.
 
-An array of Xray JSON objects (not strings) is imported as a separate server, not as a subscription list.
+The name of such a server comes from the `remarks`, `remark`, `name` or `tag` field.
 
 ## Updating
 

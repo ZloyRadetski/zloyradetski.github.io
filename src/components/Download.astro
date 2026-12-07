@@ -2,12 +2,29 @@
 import Pixel from './Pixel.astro';
 import { DEVICES, TUX } from '../lib/sprites';
 import { edgeStyle } from '../lib/pixel';
-import { t, type Lang } from '../i18n';
+import { LATEST, formatDate, latestStable } from '../lib/releases';
+import { META, href, t, type Lang } from '../i18n';
+import { x } from '../i18n/extra';
 const { lang } = Astro.props as { lang: Lang };
 const d = t(lang).download;
+const e = x(lang).dl;
 const nav = t(lang).nav;
-const REL = 'https://github.com/ZloyRadetski/skipi-box/releases/latest';
 const os = ['android', 'windows', 'linux', 'macos'] as const;
+// первый файл в списке скачивается большой кнопкой, остальные лежат под «Другие файлы»
+const files = {
+  android: ['SKIPI-arm64-v8a.apk', 'SKIPI-universal.apk', 'SKIPI-armeabi-v7a.apk', 'SKIPI-x86_64.apk', 'SKIPI-x86.apk'],
+  windows: ['SKIPI-windows-x64.msi', 'SKIPI-windows-x64-portable.zip'],
+  linux: ['SKIPI-linux-x64.AppImage', 'SKIPI-linux-x64.deb', 'SKIPI-linux-x64.rpm', 'SKIPI-linux-x64-portable.tar.gz'],
+  macos: ['SKIPI-macos-arm64.dmg'],
+};
+const release = await latestStable();
+const size = (bytes: number) => `${(bytes / 1048576).toFixed(0)} MB`;
+const cards = os.map((k) => {
+  const found = files[k].map((name) => release?.assets.find((a) => a.name === name)).filter((a) => a !== undefined);
+  // основной файл пропал из релиза - ведём на страницу релиза, а не на другую архитектуру
+  const main = found[0]?.name === files[k][0] ? found[0] : undefined;
+  return { k, main, found };
+});
 const tuxPal = { K: '#0b0b0b', W: '#ffffff', Y: '#f6c431', O: '#e8791a' };
 ---
 
@@ -17,22 +34,54 @@ const tuxPal = { K: '#0b0b0b', W: '#ffffff', Y: '#f6c431', O: '#e8791a' };
       <span class="label" data-reveal>~/{nav.download}</span>
       <h2 class="h2" data-scramble>{d.title}</h2>
       <p class="sec-lead" data-reveal>{d.lead}</p>
+      {release && (
+        <p class="dl-version" data-reveal>
+          {e.version} <bdi>{release.tag.replace(/^v/, '')}</bdi> · {formatDate(release.date, META[lang].locale)} ·
+          <a href={href(`${lang}/changelog/`)}>{e.whatsNew}</a>
+        </p>
+      )}
     </header>
 
     <div class="dl-grid" id="dl-grid" data-reco={d.recommended} data-reveal>
-      {os.map((k) => (
-        <a class="dl-card notch" data-os={k} href={REL} rel="noopener">
-          <Pixel rows={DEVICES[k]} class="ic" />
-          <h3>{d.platforms[k]}</h3>
-          <p>{d.notes[k]}</p>
-          <span class="dl-get">{d.get} <i aria-hidden="true">&gt;</i></span>
-        </a>
+      {cards.map(({ k, main, found }) => (
+        <div class="dl-card notch" data-os={k}>
+          <a class="dl-main" href={main?.url ?? LATEST} rel="noopener">
+            <Pixel rows={DEVICES[k]} class="ic" />
+            <h3>{d.platforms[k]}</h3>
+            <p>{d.notes[k]}</p>
+            <span class="dl-get">{d.get} <i aria-hidden="true">&gt;</i></span>
+            {main && <small class="dl-file" dir="ltr">{main.name.replace(/^SKIPI-/, '')} · {size(main.size)}</small>}
+          </a>
+          {found.length > 0 && (
+            <details class="dl-more">
+              <summary>{e.other}</summary>
+              <ul dir="ltr">
+                {found.map((a) => (
+                  <li>
+                    <a href={a.url} rel="noopener">{a.name.replace(/^SKIPI-/, '')}</a> <span>{size(a.size)}</span>
+                    {a.sha256 && <code title="SHA-256">{a.sha256}</code>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
       ))}
     </div>
 
     <p class="dl-note" data-reveal>{d.channels}</p>
+    <details class="dl-help" data-reveal>
+      <summary>{e.helpTitle}</summary>
+      {e.help.map((h) => (
+        <div>
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
+          {h.code && <pre dir="ltr"><code>{h.code}</code></pre>}
+        </div>
+      ))}
+    </details>
     <div class="dl-links" data-reveal>
-      <a class="btn btn-ghost" href={REL} rel="noopener">{d.releases}</a>
+      <a class="btn btn-ghost" href={LATEST} rel="noopener">{d.releases}</a>
       <a class="btn btn-ghost" href="https://t.me/skipi_public" rel="noopener">{d.telegram}</a>
     </div>
 

@@ -1,7 +1,8 @@
 ---
 title: "配置文件"
 desc: "SKIPI 配置的格式：段、键、服务器分组和导入链接。"
-order: 3
+order: 2
+group: reference
 ---
 
 配置（profile）是一个文本文件，包含路由规则、服务器分组、DNS 和各项设置。格式取自 Shadowrocket：方括号括起来的段，以及段内的各行。对于 Shadowrocket 没有的功能，SKIPI 增加了自己的 `[SKIPI]` 段。文件可以手写、在应用内编辑，也可以由订阅下发。
@@ -82,10 +83,12 @@ example.com = server:93.184.216.34
 |---|---|
 | `select` | 由你手动选择 |
 | `url-test` | 自动选取响应最好的服务器 |
-| `fallback` | 按列表顺序使用第一个可用的服务器 |
-| `least-load` | 选取负载最小的服务器 |
+| `fallback` | 按延迟选择；在有检查结果之前使用列表中的第一个服务器 |
+| `least-load` | 目前同样选择延迟最低的服务器 |
 | `load-balance` | 从列表中随机选取 |
 | `round-robin` | 依次轮流使用 |
+
+别名：`leastping` 等同 `url-test`，`random` 等同 `load-balance`。未知类型按 `select` 处理。配置中的所有自动策略组共用一套健康检查：使用第一个指定的 `url` 和最短的 `interval`。`url-test` 和 `least-load` 最多使用 16 个最快的服务器。
 
 ### 健康检查参数
 
@@ -95,15 +98,14 @@ example.com = server:93.184.216.34
 |---|---|
 | `url` | 用于测量响应的检测地址，例如 `https://www.gstatic.com/generate_204` |
 | `interval` | 检查频率，单位为秒 |
-| `timeout` | 等待响应的时间，1 到 30 秒（默认 5） |
+| `timeout` | 1 到 30 秒（默认 5）。该值会保存，但目前 Xray 固定等待 5 秒 |
 
 ### SKIPI 参数
 
 | 键 | 含义 |
 |---|---|
 | `skipi-display` | 在主界面何处显示该分组：`never`（默认）、`always`、`active_config`（仅当该配置处于活动状态时） |
-| `skipi-burst-probe` | `true`（默认）或 `false`：是否使用加速的服务器健康检查模式 |
-| `skipi-tolerance` | 响应差异在多大范围内不触发切换，格式如 `50ms`（默认 `50ms`） |
+| `skipi-burst-probe` | `true`（默认）或 `false`。保存在配置中，但目前对隧道没有影响 |
 
 分组可以作为任意规则的策略：
 
@@ -164,10 +166,14 @@ GEOSITE,openai,自动
 | `fake-dns` | `false` | FakeDNS：下发合成地址，以便据此还原域名 |
 | `fake-dns-ip-pool` | 取自内核 | FakeDNS 的地址范围 |
 | `fake-dns-pool-size` | 取自内核 | 地址池大小 |
-| `resolve-proxy-server-domain` | `true` | 预先解析代理服务器的域名 |
-| `direct-dns-fallback-proxy` | `true` | 通过直连 DNS 解析服务器域名 |
+| `resolve-proxy-server-domain` | `true` | 保存在配置中，但目前不起作用 |
+| `direct-dns-fallback-proxy` | `true` | 保存在配置中，但目前不起作用 |
 
 如果在 `[SKIPI]` 中设置了 `proxy-dns` 或 `direct-dns`，它们优先于 `[General]` 中的 `dns-server`。
+
+域名通过与其流量去向一致的 DNS 解析。`DIRECT` 规则中的域名交给 `direct-dns`，走代理或策略组的规则中的域名交给 `proxy-dns`。如果规则以 `FINAL,DIRECT` 结尾，其余所有域名也通过 `direct-dns` 解析。这样运营商看不到走代理的网站名称，而直连的网站会拿到适合你所在地区的地址。
+
+只有域名规则参与。如果一条规则只把某个域名的部分流量直连（规则里带有端口、网络类型或协议），该域名仍通过 `proxy-dns` 解析，因为它的部分连接可能走代理。
 
 ### 网络
 
@@ -202,6 +208,9 @@ GEOSITE,openai,自动
 | `skipi://import/<地址>` | 同上 |
 | `skipi://open`、`skipi://close` | 打开应用、关闭应用 |
 | `skipi://connect`、`skipi://disconnect`、`skipi://toggle` | 连接、断开、切换 |
+| `skipi://theme/<代码>` | 添加颜色主题（需确认） |
+
+在电脑上，`skipi://close` 同样需要开启外部控制。详见 [Android](../android/) 与[电脑端](../desktop/)。
 
 `<数据>` 可以是包含配置内容的 Base64，可以是用于下载配置的 `http(s)://` 地址，也可以是配置文本本身。如果数据看起来像 Base64，则会先解码，否则按原样使用。数据中的 `+` 不会被转换成空格。
 

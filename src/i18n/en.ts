@@ -3,7 +3,7 @@ import type ru from './ru';
 const en: typeof ru = {
   meta: {
     title: 'SKIPI - a secure client for proxies and tunnels',
-    description: 'SKIPI is an open-source client for proxies and tunnels. Links cannot drive the app without your consent, subscriptions are vetted, the source is open. VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Android, Windows, Linux, macOS.',
+    description: 'SKIPI is an open-source client for proxies and tunnels. Links cannot drive the app without your consent, subscription redirects are checked, the source is open. VLESS Reality, Hysteria 2, WireGuard, AmneziaWG. Android, Windows, Linux, macOS.',
   },
   nav: {
     security: 'security',
@@ -18,7 +18,7 @@ const en: typeof ru = {
   },
   hero: {
     title: 'An open-source proxy client\nfor Android, Windows, Linux and macOS',
-    lead: 'SKIPI sends your device traffic through your own proxy servers and tunnels. Links cannot drive the app without your consent, subscriptions are vetted, the source is open.',
+    lead: 'SKIPI sends your device traffic through your own proxy servers and tunnels. Links cannot drive the app without your consent, subscription redirects are checked, the source is open.',
     globe: { you: 'YOU', server: 'SERVER', site: 'SITE' },
     ctaPrimary: 'Download',
     ctaSecondary: 'How it works',
@@ -50,7 +50,7 @@ const en: typeof ru = {
         title: 'Subscription vetting',
         text: 'Redirects while fetching a subscription are checked: https is never downgraded to http, and a jump to an internal network is blocked unless you chose that address.',
       },
-      { title: 'Foreign Xray configs', text: 'Imported configs lose their api, metrics and reverse sections: they open sockets outside the app.' },
+      { title: 'Third-party Xray configs', text: 'Imported configs lose their api, metrics and reverse sections: they open sockets outside the app.' },
       {
         title: 'Local proxy passwords',
         text: 'SOCKS and HTTP are protected separately: the password is generated, typed by hand, taken from JSON or turned off.',
@@ -132,22 +132,14 @@ const en: typeof ru = {
   },
   docs: {
     metaTitle: 'SKIPI documentation',
-    metaDesc: 'SKIPI reference: subscription headers, routing rules and the config format.',
+    metaDesc: 'SKIPI documentation: installing and connecting, subscriptions, routing, configs.',
     title: 'Documentation',
-    lead: 'A reference for SKIPI subscriptions, routing and configs.',
+    lead: 'From the first connection to subscription, routing and config formats.',
     prev: 'Back',
     next: 'Next',
-    soon: 'Soon',
     menu: 'Sections',
     overview: 'Overview',
     home: 'Home',
-    sections: [
-      { title: 'Quick start', text: 'Installation and first connection' },
-      { title: 'Apps', text: 'Per-app tunneling on Android' },
-      { title: 'Windows, Linux, macOS', text: 'TUN, system proxy, tray' },
-      { title: 'Local proxy', text: 'SOCKS and HTTP, authentication' },
-      { title: 'FAQ', text: 'Common problems' },
-    ],
   },
   footer: {
     tagline: 'An open client for proxies and tunnels.',

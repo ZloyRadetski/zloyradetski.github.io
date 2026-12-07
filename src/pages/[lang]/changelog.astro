@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { REPO, formatDate, releases, renderNotes } from '../../lib/releases';
+import { LANGS, META, t, type Lang } from '../../i18n';
+import { x } from '../../i18n/extra';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: Lang };
+const c = x(lang).changelog;
+const all = await releases();
+// все стабильные из последних и предварительные, вышедшие после свежей стабильной
+const firstStable = all.findIndex((r) => !r.prerelease);
+const list = all.filter((r, i) => !r.prerelease || i < firstStable).slice(0, 10);
+---
+
+<Base lang={lang} title={c.metaTitle} description={c.lead} path="changelog/">
+  <Header lang={lang} page="changelog" path="changelog/" />
+  <main class="page wrap">
+    <h1>{c.title}</h1>
+    <p class="docs-lead">{c.lead}</p>
+    {list.length === 0 && <p>{c.none}</p>}
+    {list.map((r, i) => (
+      <details class="rel" open={i === 0}>
+        <summary>
+          <bdi class="rel-tag">{r.tag}</bdi>
+          {r.prerelease && <em>{c.pre}</em>}
+          <time datetime={r.date}>{formatDate(r.date, META[lang].locale)}</time>
+        </summary>
+        <div class="prose" dir="auto" set:html={renderNotes(r.body)} />
+        <p><a class="rel-link" href={r.url} rel="noopener">{c.files}</a></p>
+      </details>
+    ))}
+    <p><a class="btn btn-ghost" href={`${REPO}/releases`} rel="noopener">{c.all}</a></p>
+  </main>
+  <Footer lang={lang} />
+  <script>
+    import '../../scripts/main';
+  </script>
+</Base>

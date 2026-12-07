@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# Сайт SKIPI
+
+Исходники сайта [SKIPI](https://github.com/ZloyRadetski/skipi-box): лендинг, документация, инструменты и история версий на русском, английском, китайском и персидском. Статический сайт на [Astro](https://astro.build), публикуется на GitHub Pages.
+
+## Запуск
+
+Нужен Node.js 22.23.4 или новее.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # http://localhost:4321/
+npm run build     # готовый сайт в dist/
+npm run preview   # посмотреть сборку
+npm run og        # перерисовать картинки предпросмотра (нужен Chrome или Edge)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Что где лежит
 
-## 🚀 Project Structure
+| Путь | Содержимое |
+|---|---|
+| `src/pages` | страницы; `[lang]` - по одной на язык, плюс `404`, `sitemap.xml`, `robots.txt` |
+| `src/components` | блоки страниц |
+| `src/docs/<язык>` | документация в Markdown |
+| `src/i18n` | тексты: `ru.ts` и остальные для лендинга, `extra.ts` для скачивания, поиска, инструментов и 404 |
+| `src/lib/releases.ts` | чтение релизов GitHub во время сборки |
+| `src/lib/profile.ts` | конструктор профиля и ссылки `skipi://` |
+| `src/scripts` | клиентские скрипты |
+| `public` | картинки и значки |
+| `tools` | генератор картинок предпросмотра |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Документация
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Страница - это файл `src/docs/<язык>/<slug>.md`. Один и тот же `slug` должен быть во всех четырёх языках.
+
+```yaml
+---
+title: "Название"
+desc: "Подзаголовок и описание для поисковиков."
+group: app        # start, app или reference
+order: 1          # порядок внутри группы
+---
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Меню, оглавление, поиск и карта сайта собираются сами. После добавления страницы или смены заголовка запустите `npm run og` и закоммитьте картинки.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Перед правкой фактов о приложении сверяйтесь с кодом `skipi-box`: README и подписи в интерфейсе могут отставать.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Релизы и публикация
 
-## 🧞 Commands
+Версия, прямые ссылки, контрольные суммы и страница «Что нового» берутся из релизов `skipi-box` во время сборки. Имена файлов перечислены в `src/components/Download.astro`: если они поменяются в релизе, поправьте список. Если GitHub недоступен, сайт соберётся, а кнопки будут вести на страницу последнего релиза.
 
-All commands are run from the root of the project, from a terminal:
+Публикация идёт из ветки `main` (`.github/workflows/deploy.yml`) и повторяется раз в сутки, чтобы подхватывать новые релизы. GitHub отключает расписание в репозитории без активности за 60 дней; тогда запустите workflow вручную и включите его снова.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Переменные сборки: `SITE_URL` и `SITE_BASE` (свой домен или подпапка), `GITHUB_TOKEN` (повышает лимит запросов к GitHub).

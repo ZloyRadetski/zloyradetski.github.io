@@ -21,7 +21,7 @@ if (burger && mnav) {
   };
   burger.addEventListener('click', () => setMenu(mnav.hidden));
   mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('resize', () => { if (innerWidth > 960) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 1180) setMenu(false); });
 }
 
 /* символы -> буквы */

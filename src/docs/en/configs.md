@@ -1,7 +1,8 @@
 ---
 title: "Configs"
 desc: "The SKIPI profile format: sections, keys, server groups and import links."
-order: 3
+order: 2
+group: reference
 ---
 
 A profile (config) is a single text file with routing rules, server groups, DNS and settings. The format comes from Shadowrocket: sections in square brackets and lines inside them. SKIPI added its own `[SKIPI]` section for everything Shadowrocket lacks. You can write the file by hand, edit it in the app or serve it from a subscription.
@@ -82,10 +83,12 @@ Members are the names of servers from your subscriptions and manual servers (cas
 |---|---|
 | `select` | you choose by hand |
 | `url-test` | picks the server with the best response by itself |
-| `fallback` | goes down the list and uses the first one that works |
-| `least-load` | takes the least loaded one |
+| `fallback` | picks by latency; until there are check results it uses the first server in the list |
+| `least-load` | currently also picks the server with the lowest latency |
 | `load-balance` | a random pick from the list |
 | `round-robin` | one after another |
+
+Aliases: `leastping` for `url-test`, `random` for `load-balance`. An unknown type is read as `select`. All automatic groups of a profile share one health check: the first `url` given and the shortest `interval`. `url-test` and `least-load` use at most the 16 fastest servers.
 
 ### Health check parameters
 
@@ -95,15 +98,14 @@ Needed by all types except `select`:
 |---|---|
 | `url` | the address checked to measure response, for example `https://www.gstatic.com/generate_204` |
 | `interval` | how often to check, in seconds |
-| `timeout` | how long to wait for a response, from 1 to 30 seconds (default 5) |
+| `timeout` | from 1 to 30 seconds (default 5). The value is stored, but Xray currently always waits 5 seconds |
 
 ### SKIPI parameters
 
 | Key | Meaning |
 |---|---|
 | `skipi-display` | where to show the group on the main screen: `never` (default), `always`, `active_config` (only while this profile is active) |
-| `skipi-burst-probe` | `true` (default) or `false`: use the accelerated server health check mode |
-| `skipi-tolerance` | the response difference that still does not trigger a switch, in the form `50ms` (default `50ms`) |
+| `skipi-burst-probe` | `true` (default) or `false`. Stored in the profile, but currently has no effect on the tunnel |
 
 A group can be used as the policy of any rule:
 
@@ -164,10 +166,14 @@ If a key is missing, the app setting is used. When SKIPI saves a profile, it wri
 | `fake-dns` | `false` | FakeDNS: hand out synthetic addresses so the domain can be recovered from them |
 | `fake-dns-ip-pool` | from the core | FakeDNS address range |
 | `fake-dns-pool-size` | from the core | pool size |
-| `resolve-proxy-server-domain` | `true` | resolve the proxy server's domain in advance |
-| `direct-dns-fallback-proxy` | `true` | resolve the server's domain through direct DNS |
+| `resolve-proxy-server-domain` | `true` | kept in the profile, but has no effect at the moment |
+| `direct-dns-fallback-proxy` | `true` | kept in the profile, but has no effect at the moment |
 
 If `proxy-dns` or `direct-dns` are set in `[SKIPI]`, they take priority over `dns-server` from `[General]`.
+
+A domain is resolved through the DNS that matches where the rules send its traffic. A domain from a `DIRECT` rule goes to `direct-dns`; a domain from a rule with a proxy or a group goes to `proxy-dns`. If the rules end with `FINAL,DIRECT`, every other domain is resolved through `direct-dns` as well. Your ISP does not see the names of sites that go through the proxy, and sites that go direct get addresses for your region.
+
+Only domain rules count. If a rule sends only part of a domain's traffic direct (it has a port, a network or a protocol), the domain is still resolved through `proxy-dns`, because some of its connections may go through the proxy.
 
 ### Network
 
@@ -202,6 +208,9 @@ A profile is added by a link that you can put in a QR code, a button on a websit
 | `skipi://import/<address>` | the same |
 | `skipi://open`, `skipi://close` | open the app, close it |
 | `skipi://connect`, `skipi://disconnect`, `skipi://toggle` | turn on, turn off, switch |
+| `skipi://theme/<code>` | add a colour theme (after confirmation) |
+
+On a computer `skipi://close` also requires external control. See [Android](../android/) and [desktop](../desktop/).
 
 `<data>` is Base64 with the profile contents, or an `http(s)://` address the profile is downloaded from, or the text itself. If the data looks like Base64 it is decoded, otherwise it is taken as is. A `+` sign in the data is not turned into a space.
 

@@ -4,6 +4,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import DocsSide from '../../../components/DocsSide.astro';
 import { LANGS, href, t, type Lang } from '../../../i18n';
+import { x } from '../../../i18n/extra';
 import { docsFor } from '../../../lib/docs';
 
 export function getStaticPaths() {
@@ -11,17 +12,20 @@ export function getStaticPaths() {
 }
 const { lang, slug } = Astro.params as { lang: Lang; slug: string };
 const d = t(lang).docs;
+const e = x(lang).docs;
 const pages = docsFor(lang);
 const i = pages.findIndex((p) => p.slug === slug);
 const page = pages[i];
 const prev = pages[i - 1];
 const next = pages[i + 1];
+const toc = page.headings.filter((h) => h.depth === 2 || h.depth === 3);
 const { Content } = page;
+const edit = `https://github.com/zloyradetski/skipi.github.io/edit/main/src/docs/${lang}/${slug}.md`;
 ---
 
-<Base lang={lang} title={`${page.title} - ${d.title} SKIPI`} description={page.desc} path={`docs/${slug}/`}>
+<Base lang={lang} title={`${page.title} - ${d.title} SKIPI`} description={page.desc} path={`docs/${slug}/`} og={`docs-${slug}`}>
   <Header lang={lang} page="docs" path={`docs/${slug}/`} />
-  <main class="docs wrap">
+  <main class="docs wrap" data-copy={e.copy} data-copied={e.copied} data-anchor={e.anchor}>
     <DocsSide lang={lang} current={slug} />
     <article class="docs-main">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -31,7 +35,14 @@ const { Content } = page;
       </nav>
       <h1>{page.title}</h1>
       <p class="docs-lead">{page.desc}</p>
+      {toc.length > 1 && (
+        <details class="toc" open>
+          <summary>{e.toc}</summary>
+          <ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      )}
       <div class="prose"><Content /></div>
+      <p class="doc-edit"><a href={edit} rel="noopener">{e.edit}</a></p>
       <nav class="doc-pager" aria-label="Pager">
         {prev ? <a href={href(`${lang}/docs/${prev.slug}/`)}><small>{d.prev}</small>{prev.title}</a> : <span />}
         {next ? <a class="next" href={href(`${lang}/docs/${next.slug}/`)}><small>{d.next}</small>{next.title}</a> : <span />}
@@ -42,5 +53,6 @@ const { Content } = page;
   <script>
     import '../../../scripts/main';
     import '../../../scripts/sections';
+    import '../../../scripts/docs';
   </script>
 </Base>
