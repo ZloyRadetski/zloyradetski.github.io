@@ -18,6 +18,11 @@ group: app
 
 > Попытки открыть заблокированные сайты напрямую видны провайдеру.
 
+<figure class="doc-shot">
+<img src="../../../shots/checker.webp" alt="Проверка доступности перед запуском" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>Проверка доступности перед запуском</figcaption>
+</figure>
+
 ## Что значит результат
 
 По прямым подключениям SKIPI делает вывод о сети:

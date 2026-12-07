@@ -39,6 +39,11 @@ sniffing = true
 - Edits in the app are surgical: one line changes, comments and the other sections stay where they were.
 - A line that could not be parsed is kept as text, and a warning appears in diagnostics.
 
+<figure class="doc-shot">
+<img src="../../../shots/config_editor.webp" alt="The profile editor in the app" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>The profile editor in the app</figcaption>
+</figure>
+
 ## [General]
 
 | Key | Value |

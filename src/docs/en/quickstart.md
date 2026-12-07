@@ -31,6 +31,11 @@ You can combine servers into a **strategy group**, which picks a server by itsel
 
 You can select several servers in the list and ping, pin or delete them in one go. Pinned servers stay at the top. Multi-select and pins arrive in the release after 0.5.2.
 
+<figure class="doc-shot">
+<img src="../../../shots/server_list.webp" alt="Subscription servers with their latency" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>Subscription servers with their latency</figcaption>
+</figure>
+
 ## Connect
 
 1. Select a server on the home screen.
@@ -46,6 +51,11 @@ You can select several servers in the list and ping, pin or delete them in one g
 ## Check the result
 
 Open "IP Information": the address should be the server's. Settings also offer a speed test and a DNS leak test. Server latency can be measured right in the list.
+
+<figure class="doc-shot">
+<img src="../../../shots/tools.webp" alt="Tools in the settings: speed test, DNS leak test, IP info, site checker" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>Tools in the settings: speed test, DNS leak test, IP info, site checker</figcaption>
+</figure>
 
 ## What to set up next
 

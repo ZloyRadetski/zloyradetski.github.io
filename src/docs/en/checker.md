@@ -18,6 +18,11 @@ With the VPN on, SKIPI opens each site twice: directly and through the tunnel. W
 
 > Trying blocked sites directly is visible to your provider.
 
+<figure class="doc-shot">
+<img src="../../../shots/checker.webp" alt="The site checker before a run" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>The site checker before a run</figcaption>
+</figure>
+
 ## Reading the result
 
 From the direct connections SKIPI draws a conclusion about the network:

@@ -39,6 +39,11 @@ sniffing = true
 - 应用内的修改是精确到行的：只改动一行，注释和其他段保持原位。
 - 无法解析的行会作为文本保留，并在诊断中给出警告。
 
+<figure class="doc-shot">
+<img src="../../../shots/config_editor.webp" alt="应用内的配置编辑器" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>应用内的配置编辑器</figcaption>
+</figure>
+
 ## [General]
 
 | 键 | 值 |

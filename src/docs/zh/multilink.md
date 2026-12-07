@@ -7,6 +7,11 @@ group: app
 
 如果设备有多个互联网连接，SKIPI 可以同时使用它们。新的连接会分配到各条链路上：Wi-Fi、以太网、手机热点、移动数据。该设置位于“多链路合并”，默认关闭。
 
+<figure class="doc-shot">
+<img src="../../../shots/multilink.webp" alt="多链路合并设置" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>多链路合并设置</figcaption>
+</figure>
+
 ## 有什么用
 
 一个连接始终只走一条链路。所以速度叠加只在连接很多的场景下明显：下载工具、种子、开了很多标签页的浏览器。单线程下载不会变快。

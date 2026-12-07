@@ -31,6 +31,11 @@ SKIPI 是一个客户端，本身不提供服务器。你需要来自服务商�
 
 在列表中可以同时选中多个服务器，一次性测延迟、置顶或删除。置顶的服务器始终排在最上面。多选和置顶将在 0.5.2 之后的版本中提供。
 
+<figure class="doc-shot">
+<img src="../../../shots/server_list.webp" alt="订阅中的服务器及其延迟" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>订阅中的服务器及其延迟</figcaption>
+</figure>
+
 ## 连接
 
 1. 在主界面选择服务器。
@@ -46,6 +51,11 @@ SKIPI 是一个客户端，本身不提供服务器。你需要来自服务商�
 ## 检查结果
 
 打开“IP 信息”：显示的地址应为服务器地址。设置中还有测速和 DNS 泄漏测试。节点延迟可直接在列表中测试。
+
+<figure class="doc-shot">
+<img src="../../../shots/tools.webp" alt="设置中的工具：测速、DNS 泄漏测试、IP 信息、可访问性检测" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>设置中的工具：测速、DNS 泄漏测试、IP 信息、可访问性检测</figcaption>
+</figure>
 
 ## 接下来
 

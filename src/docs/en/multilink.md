@@ -7,6 +7,11 @@ group: app
 
 If a device has several internet connections, SKIPI can use all of them at once. New connections are spread across the links: Wi-Fi, Ethernet, a phone hotspot, mobile data. The setting is under "Link merging" and is off by default.
 
+<figure class="doc-shot">
+<img src="../../../shots/multilink.webp" alt="Link merging settings" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>Link merging settings</figcaption>
+</figure>
+
 ## What it gives you
 
 One connection always stays on one link. So speeds add up where there are many connections: download managers, torrents, a browser with lots of tabs. A single-stream download will not get faster.

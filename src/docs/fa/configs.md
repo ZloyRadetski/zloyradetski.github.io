@@ -39,6 +39,11 @@ sniffing = true
 - ویرایش‌ها در برنامه نقطه‌ای هستند: فقط یک خط تغییر می‌کند و کامنت‌ها و بخش‌های دیگر سر جای خود می‌مانند.
 - خطی که تجزیه نشود به‌صورت متن حفظ می‌شود و در تشخیص‌ها هشدار نشان داده می‌شود.
 
+<figure class="doc-shot">
+<img src="../../../shots/config_editor.webp" alt="ویرایشگر پروفایل در برنامه" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>ویرایشگر پروفایل در برنامه</figcaption>
+</figure>
+
 ## [General]
 
 | کلید | مقدار |

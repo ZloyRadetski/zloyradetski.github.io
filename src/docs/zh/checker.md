@@ -18,6 +18,11 @@ VPN 开启时，SKIPI 会把每个网站打开两次：一次直连，一次经�
 
 > 直连尝试打开被封锁网站会被运营商看到。
 
+<figure class="doc-shot">
+<img src="../../../shots/checker.webp" alt="开始检测前的可访问性检测页面" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>开始检测前的可访问性检测页面</figcaption>
+</figure>
+
 ## 结果的含义
 
 SKIPI 根据直连结果判断网络情况：

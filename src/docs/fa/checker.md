@@ -18,6 +18,11 @@ group: app
 
 > تلاش برای باز کردن سایت‌های مسدود به‌صورت مستقیم برای ارائه‌دهندهٔ اینترنت شما قابل مشاهده است.
 
+<figure class="doc-shot">
+<img src="../../../shots/checker.webp" alt="صفحهٔ بررسی دسترسی پیش از اجرا" width="640" height="1428" loading="lazy" decoding="async" />
+<figcaption>صفحهٔ بررسی دسترسی پیش از اجرا</figcaption>
+</figure>
+
 ## معنی نتیجه
 
 SKIPI از روی اتصال‌های مستقیم دربارهٔ شبکه نتیجه می‌گیرد:
