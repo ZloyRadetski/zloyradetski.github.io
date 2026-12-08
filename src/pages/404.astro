@@ -5,8 +5,12 @@ import Pixel from '../components/Pixel.astro';
 import { TUX } from '../lib/sprites';
 import { DEFAULT_LANG, LANGS, META, href } from '../i18n';
 import { x } from '../i18n/extra';
+import { docsFor } from '../lib/docs';
 const tuxPal = { K: '#0b0b0b', W: '#ffffff', Y: '#f6c431', O: '#e8791a' };
 const base = href('');
+// страницы без языкового префикса (/docs/quickstart/) -> в каких языках они есть
+const routes: Record<string, string[]> = { 'docs/': [...LANGS], 'tools/': [...LANGS], 'changelog/': [...LANGS] };
+for (const l of LANGS) for (const p of docsFor(l)) (routes[`docs/${p.slug}/`] ??= []).push(l);
 ---
 
 <!doctype html>
@@ -18,6 +22,26 @@ const base = href('');
     <meta name="robots" content="noindex" />
     <title>404 - SKIPI</title>
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <script is:inline define:vars={{ base, routes }}>
+      // адрес без языка (/docs/quickstart/): уводим на ту же страницу на языке пользователя
+      (function () {
+        var rest = location.pathname.slice(base.length).replace(/\/+$/, '');
+        var key = rest ? rest + '/' : '';
+        var have = routes[key];
+        if (!have) return;
+        var saved = null;
+        try { saved = localStorage.getItem('skipi-lang'); } catch (e) {}
+        var list = [saved].concat(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+        var pick = null;
+        for (var i = 0; i < list.length && !pick; i++) {
+          var code = String(list[i] || '').slice(0, 2).toLowerCase();
+          if (have.indexOf(code) > -1) pick = code;
+        }
+        if (!pick) pick = have.indexOf('en') > -1 ? 'en' : have[0];
+        document.documentElement.style.visibility = 'hidden';
+        location.replace(base + pick + '/' + key + location.search + location.hash);
+      })();
+    </script>
   </head>
   <body>
     <main class="nf">
